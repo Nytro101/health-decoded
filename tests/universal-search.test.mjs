@@ -323,14 +323,15 @@ test("command presentation stays focused while full search retains filters", asy
   assert.match(experience, /View all \{availableResults\.length\} results/);
 });
 
-test("Search is a sidebar action rather than a route", async () => {
-  const [sidebar, routes] = await Promise.all([
-    read("components/layout/sidebar/app-sidebar.tsx"),
+test("Search is visible in the header but absent from permanent navigation", async () => {
+  const [header, routes, bottomNavigation] = await Promise.all([
+    read("components/layout/app-header.tsx"),
     read("lib/routes.ts"),
+    read("components/layout/bottom-navigation.tsx"),
   ]);
-  assert.match(sidebar, /<SearchCommand/);
+  assert.match(header, /SearchCommand/);
   assert.doesNotMatch(routes, /href: "\/search"/);
-  assert.doesNotMatch(sidebar, /href="\/search"/);
+  assert.doesNotMatch(bottomNavigation, /SearchCommand|href="\/search"/);
 });
 
 test("controlled sources cover every requested result type", async () => {

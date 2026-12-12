@@ -14,7 +14,7 @@ const [component, resources, routes, bottomNavigation, styles] = await Promise.a
   read("features/mythbusters/components/diabetes-myth-check.tsx"),
   read("features/resources/components/resources.tsx"),
   read("lib/routes.ts"),
-  read("components/layout/sidebar/app-sidebar.tsx"),
+  read("components/layout/bottom-navigation.tsx"),
   read("features/mythbusters/styles/diabetes-myth-check.module.css"),
 ]);
 

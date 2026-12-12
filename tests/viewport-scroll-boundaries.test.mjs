@@ -4,23 +4,16 @@ import test from "node:test";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
-const [
-  globals,
-  rootLayout,
-  pageContainer,
-  appSidebar,
-  appSidebarStyles,
-  publicLayout,
-  publicHeader,
-] = await Promise.all([
-  read("app/globals.css"),
-  read("app/layout.tsx"),
-  read("components/layout/page-container.tsx"),
-  read("components/layout/sidebar/app-sidebar.tsx"),
-  read("components/layout/sidebar/app-sidebar.module.css"),
-  read("app/(public)/layout.tsx"),
-  read("components/layout/public-header.tsx"),
-]);
+const [globals, rootLayout, pageContainer, appHeader, appHeaderStyles, publicLayout, publicHeader] =
+  await Promise.all([
+    read("app/globals.css"),
+    read("app/layout.tsx"),
+    read("components/layout/page-container.tsx"),
+    read("components/layout/app-header.tsx"),
+    read("components/layout/app-header.module.css"),
+    read("app/(public)/layout.tsx"),
+    read("components/layout/public-header.tsx"),
+  ]);
 
 const fullBleedBackgrounds = Object.fromEntries(
   await Promise.all(
@@ -42,13 +35,10 @@ test("the document is locked to its real scroll boundaries on every device", () 
   assert.match(globals, /html\s*\{[\s\S]*background-color:\s*var\(--background\)/);
 });
 
-test("signed-in brand and public header stay viewport-fixed with layout space reserved", () => {
-  assert.match(appSidebar, /safe-area-top/);
-  assert.match(appSidebarStyles, /\.topBar \{[\s\S]*?position: fixed;/);
-  assert.match(
-    appSidebarStyles,
-    /--shell-top-inset: calc\(7\.75rem \+ env\(safe-area-inset-top\)\)/,
-  );
+test("signed-in and public headers stay viewport-fixed with layout space reserved", () => {
+  assert.match(appHeader, /fixed inset-x-0 top-0/);
+  assert.match(appHeader, /appHeaderSpacer/);
+  assert.match(appHeaderStyles, /calc\(4\.5rem \+ env\(safe-area-inset-top\)\)/);
 
   assert.match(publicHeader, /safe-area-top fixed inset-x-0 top-0/);
   assert.match(publicHeader, /h-\[calc\(4\.5rem\+env\(safe-area-inset-top\)\)\]/);

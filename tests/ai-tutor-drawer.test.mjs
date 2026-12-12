@@ -4,23 +4,35 @@ import test from "node:test";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
-const [routes, shell, sidebar, drawer, trigger, dialogHandle, chat, sourceReport, globals] =
-  await Promise.all([
-    read("lib/routes.ts"),
-    read("components/layout/app-shell.tsx"),
-    read("components/layout/sidebar/app-sidebar.tsx"),
-    read("features/ai/components/ai-tutor-drawer.tsx"),
-    read("features/ai/components/ai-tutor-trigger.tsx"),
-    read("features/ai/components/ai-tutor-dialog.ts"),
-    read("features/ai/components/ai-chat.tsx"),
-    read("features/ai/components/ai-source-report-button.tsx"),
-    read("app/globals.css"),
-  ]);
+const [
+  routes,
+  shell,
+  header,
+  bottomNavigation,
+  drawer,
+  trigger,
+  dialogHandle,
+  chat,
+  sourceReport,
+  globals,
+] = await Promise.all([
+  read("lib/routes.ts"),
+  read("components/layout/app-shell.tsx"),
+  read("components/layout/app-header.tsx"),
+  read("components/layout/bottom-navigation.tsx"),
+  read("features/ai/components/ai-tutor-drawer.tsx"),
+  read("features/ai/components/ai-tutor-trigger.tsx"),
+  read("features/ai/components/ai-tutor-dialog.ts"),
+  read("features/ai/components/ai-chat.tsx"),
+  read("features/ai/components/ai-source-report-button.tsx"),
+  read("app/globals.css"),
+]);
 
 test("Ask is a detached tool instead of a protected navigation destination", () => {
   assert.doesNotMatch(routes, /href: "\/ai", label: "Ask"/);
-  assert.doesNotMatch(sidebar, /DesktopAiTutorTrigger|showAiTutor/);
-  assert.match(shell, /<SidebarLayout preferences=\{preferences\} routes=\{routes\}>/);
+  assert.doesNotMatch(header, /DesktopAiTutorTrigger|showAiTutor/);
+  assert.match(shell, /<AppHeader preferences=\{preferences\} routes=\{routes\} \/>/);
+  assert.match(shell, /: <AppHeader \/>/);
   assert.match(trigger, /<Dialog\.Trigger/);
   assert.match(trigger, /src="\/ai\/your-companion\.png"/);
   assert.match(trigger, />\s*Ask Health Decoded\s*<\/span>/);
@@ -124,16 +136,17 @@ test("each cited source has an accessible client-only report preview", () => {
   );
 });
 
-test("the sidebar reaches every route and the AI trigger clears the page bottom", () => {
-  assert.match(sidebar, /mainRoutes\.map/);
-  assert.match(sidebar, /route\.children\?\.map/);
-  assert.match(sidebar, /profileRoute/);
-  assert.match(globals, /\.ai-companion-trigger\s*\{\s*bottom: calc\(1\.25rem/);
+test("mobile navigation stays single-row while every route remains reachable", () => {
+  assert.match(bottomNavigation, /groupApplicationRoutes\(routes\)/);
+  assert.match(bottomNavigation, /<Dialog\.Trigger/);
+  assert.match(bottomNavigation, />More<\/span>/);
+  assert.match(bottomNavigation, /secondary\.map/);
+  assert.match(globals, /\.ai-companion-trigger\s*\{\s*bottom:/);
   assert.match(
     globals,
-    /\.shell-mobile-offset\s*\{\s*--shell-bottom-inset: calc\(6rem[\s\S]*padding-bottom: var\(--shell-bottom-inset\)/,
+    /\.shell-mobile-offset\s*\{\s*--shell-bottom-inset: calc\(9rem[\s\S]*padding-bottom: var\(--shell-bottom-inset\)/,
   );
-  assert.doesNotMatch(globals, /mobile-bottom-navigation/);
+  assert.doesNotMatch(globals, /\.mobile-bottom-navigation\s*\{\s*display: none/);
 });
 
 test("the standalone AI page has been removed", async () => {

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { buttonVariants } from "@/components/ui/button";
-import headerStyles from "@/components/layout/public-header.module.css";
+import headerStyles from "@/components/layout/app-header.module.css";
 import { cn } from "@/lib/utils";
 
 const headerlessRoutes = new Set(["/privacy", "/terms"]);

@@ -11,14 +11,31 @@ export type ApplicationRoute = {
     | "progress"
     | "resources"
     | "stories";
-  /** Sub-destinations shown when the item expands, such as Resources → Articles and Glossary. */
-  children?: readonly { href: string; label: string }[];
 };
 
 export function isApplicationRouteActive(pathname: string, route: ApplicationRoute) {
   if (route.href === "/") return pathname === route.href;
-  const matches = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  return matches(route.href) || (route.children?.some((child) => matches(child.href)) ?? false);
+  return pathname === route.href || pathname.startsWith(`${route.href}/`);
+}
+
+const compactPrimaryRouteHrefs = ["/journey", "/progress", "/stories", "/resources"] as const;
+
+export function groupApplicationRoutes(routes: readonly ApplicationRoute[]) {
+  if (routes.length <= 5) return { primary: [...routes], secondary: [] };
+
+  const preferredRoutes = compactPrimaryRouteHrefs.flatMap((href) => {
+    const route = routes.find((candidate) => candidate.href === href);
+    return route ? [route] : [];
+  });
+  const preferredHrefs = new Set(preferredRoutes.map((route) => route.href));
+  const remainingRoutes = routes.filter((route) => !preferredHrefs.has(route.href));
+  const primary = [...preferredRoutes, ...remainingRoutes].slice(0, 4);
+  const primaryHrefs = new Set(primary.map((route) => route.href));
+
+  return {
+    primary,
+    secondary: routes.filter((route) => !primaryHrefs.has(route.href)),
+  };
 }
 
 export const applicationRoutes = [
@@ -38,14 +55,7 @@ export const protectedApplicationRoutes = [
   { href: "/caregiver", label: "Caregiver", icon: "caregiver" },
   { href: "/progress", label: "Progress", icon: "progress" },
   { href: "/stories", label: "Stories", icon: "stories" },
-  {
-    href: "/resources",
-    label: "Resources",
-    icon: "resources",
-    children: [
-      { href: "/resources", label: "Articles" },
-      { href: "/glossary", label: "Glossary" },
-    ],
-  },
+  { href: "/resources", label: "Resources", icon: "resources" },
+  { href: "/glossary", label: "Glossary", icon: "glossary" },
   { href: "/profile", label: "Profile", icon: "profile" },
 ] as const satisfies readonly ApplicationRoute[];

@@ -82,7 +82,7 @@ const [page, registry, sources, helper, resources, styles, routes, bottomNav, ne
     read("features/resources/components/resources.tsx"),
     read("features/glossary/styles/medical-glossary.module.css"),
     read("lib/routes.ts"),
-    read("components/layout/sidebar/app-sidebar.tsx"),
+    read("components/layout/bottom-navigation.tsx"),
     read("next.config.ts"),
   ]);
 
@@ -350,5 +350,5 @@ test("primary navigation provides glossary access without a duplicate Resources 
   assert.doesNotMatch(resources, /href="\/glossary"/);
   assert.match(routes, /href: "\/glossary"/);
   assert.match(routes, /label: "Glossary"/);
-  assert.match(bottomNav, /<ExpandableRow pathname=\{pathname\} route=\{route\} \/>/);
+  assert.match(bottomNav, /glossary: BookOpen/);
 });
