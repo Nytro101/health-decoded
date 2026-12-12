@@ -44,10 +44,10 @@ test("the document is locked to its real scroll boundaries on every device", () 
 
 test("signed-in brand and public header stay viewport-fixed with layout space reserved", () => {
   assert.match(appSidebar, /safe-area-top/);
-  assert.match(appSidebarStyles, /\.brand \{[\s\S]*?position: fixed;/);
+  assert.match(appSidebarStyles, /\.topBar \{[\s\S]*?position: fixed;/);
   assert.match(
     appSidebarStyles,
-    /--shell-top-inset: calc\(4\.75rem \+ env\(safe-area-inset-top\)\)/,
+    /--shell-top-inset: calc\(7\.75rem \+ env\(safe-area-inset-top\)\)/,
   );
 
   assert.match(publicHeader, /safe-area-top fixed inset-x-0 top-0/);

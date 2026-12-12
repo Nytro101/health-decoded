@@ -156,3 +156,23 @@ test("sidebar uses hand-drawn symbols on flat, edge-attached liquid glass with n
   assert.doesNotMatch(sidebarStyles, /\.row\[data-active\]::before/);
   assert.doesNotMatch(sidebarStyles, /\.subList::before/);
 });
+
+test("logo-only top bar is separate from the menu button, sidebar is wide sage glass", async () => {
+  const source = await readFile(
+    new URL("../components/layout/sidebar/app-sidebar.tsx", import.meta.url),
+    "utf8",
+  );
+  const styles = await readFile(
+    new URL("../components/layout/sidebar/app-sidebar.module.css", import.meta.url),
+    "utf8",
+  );
+  const topBar = source.match(
+    /<header className=\{cn\("safe-area-top", styles\.topBar\)\}>([\s\S]*?)<\/header>/,
+  );
+  assert.ok(topBar, "top bar header exists");
+  assert.match(topBar[1], /<BrandLogo/);
+  assert.doesNotMatch(topBar[1], /menuButton|MenuIcon|button/);
+  assert.match(styles, /--sidebar-width: 20rem;/);
+  assert.match(styles, /\.sidebar \{[\s\S]*?top: var\(--bar-height\);/);
+  assert.doesNotMatch(styles, /rgb\(250 243 234|rgb\(255 250 243/);
+});

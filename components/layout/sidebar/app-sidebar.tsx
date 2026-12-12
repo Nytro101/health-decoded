@@ -178,24 +178,24 @@ function SidebarLayout({
       data-sidebar-open={(hasNavigation && open) || undefined}
     >
       {chromeless ? null : (
-        <div className={cn("safe-area-top", styles.brand)}>
-          {hasNavigation ? (
-            <button
-              aria-controls="app-sidebar"
-              aria-expanded={open}
-              aria-label={open ? "Close navigation" : "Open navigation"}
-              className={styles.menuButton}
-              ref={menuButtonRef}
-              onClick={toggleFromMenu}
-              onMouseEnter={() => menuIconRef.current?.startAnimation()}
-              onMouseLeave={() => menuIconRef.current?.stopAnimation()}
-              type="button"
-            >
-              <MenuIcon ref={menuIconRef} size={22} />
-            </button>
-          ) : null}
+        <header className={cn("safe-area-top", styles.topBar)}>
           <BrandLogo href={brandHref} />
-        </div>
+        </header>
+      )}
+      {chromeless || !hasNavigation ? null : (
+        <button
+          aria-controls="app-sidebar"
+          aria-expanded={open}
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          className={styles.menuButton}
+          ref={menuButtonRef}
+          onClick={toggleFromMenu}
+          onMouseEnter={() => menuIconRef.current?.startAnimation()}
+          onMouseLeave={() => menuIconRef.current?.stopAnimation()}
+          type="button"
+        >
+          <MenuIcon ref={menuIconRef} size={22} />
+        </button>
       )}
 
       {hasNavigation ? (
