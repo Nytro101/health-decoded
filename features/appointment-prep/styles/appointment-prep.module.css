@@ -681,7 +681,6 @@
     visibility: hidden;
   }
   :global(body):has(.workspace) :global(header.sticky),
-  :global(body):has(.workspace) :global(.mobile-bottom-navigation),
   :global(body):has(.workspace) :global(.ai-companion-trigger) {
     display: none !important;
   }

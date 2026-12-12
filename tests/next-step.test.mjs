@@ -95,7 +95,7 @@ test("Journey contains both compact features without adding navigation", async (
       "utf8",
     ),
     readFile(new URL("../lib/routes.ts", import.meta.url), "utf8"),
-    readFile(new URL("../components/layout/bottom-navigation.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../components/layout/sidebar/app-sidebar.tsx", import.meta.url), "utf8"),
   ]);
   assert.match(journey, /NextStepPanel/);
   assert.match(journey, /LearningStreakPanel/);

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { groupApplicationRoutes, isApplicationRouteActive } from "../lib/routes.ts";
+import { isApplicationRouteActive, protectedApplicationRoutes } from "../lib/routes.ts";
 
 const route = (href) => ({ href, icon: "journey", label: "Route" });
 
@@ -16,45 +16,21 @@ test("navigation does not activate routes that only share a text prefix", () => 
   assert.equal(isApplicationRouteActive("/journey", route("/")), false);
 });
 
-test("compact navigation chooses primary routes by identity rather than array position", () => {
-  const routes = [
-    route("/profile"),
-    route("/resources"),
-    route("/caregiver"),
-    route("/journey"),
-    route("/glossary"),
-    route("/stories"),
-    route("/progress"),
-  ];
-
-  const groups = groupApplicationRoutes(routes);
-
+test("Resources stays active on its Articles and Glossary sub-destinations", () => {
+  const resources = protectedApplicationRoutes.find(({ href }) => href === "/resources");
   assert.deepEqual(
-    groups.primary.map(({ href }) => href),
-    ["/journey", "/progress", "/stories", "/resources"],
+    resources?.children?.map(({ href, label }) => [href, label]),
+    [
+      ["/resources", "Articles"],
+      ["/glossary", "Glossary"],
+    ],
   );
-  assert.deepEqual(
-    groups.secondary.map(({ href }) => href),
-    ["/profile", "/caregiver", "/glossary"],
-  );
-});
-
-test("compact navigation fills missing preferred slots without dropping routes", () => {
-  const routes = [
-    route("/journey"),
-    route("/caregiver"),
-    route("/glossary"),
-    route("/profile"),
-    route("/ai"),
-    route("/other"),
-  ];
-
-  const groups = groupApplicationRoutes(routes);
-
-  assert.equal(groups.primary.length, 4);
-  assert.equal(groups.secondary.length, 2);
-  assert.deepEqual(
-    [...groups.primary, ...groups.secondary].map(({ href }) => href).sort(),
-    routes.map(({ href }) => href).sort(),
+  assert.equal(isApplicationRouteActive("/glossary", resources), true);
+  assert.equal(isApplicationRouteActive("/glossary/a1c", resources), true);
+  assert.equal(isApplicationRouteActive("/journey", resources), false);
+  assert.equal(
+    protectedApplicationRoutes.some(({ href }) => href === "/glossary"),
+    false,
+    "Glossary is reached through Resources, not as its own sidebar item",
   );
 });

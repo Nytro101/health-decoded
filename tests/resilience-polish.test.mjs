@@ -372,7 +372,7 @@ test("long content and mobile-keyboard constraints have structural safeguards", 
   ]);
   assert.match(globals, /overflow-wrap: anywhere/);
   assert.match(globals, /max-height: 32rem/);
-  assert.match(globals, /mobile-bottom-navigation/);
+  assert.match(globals, /shell-mobile-offset/);
   assert.match(profileStyles, /overflow-wrap: anywhere/);
   assert.match(searchStyles, /width: calc\(100% - 1\.5rem\)/);
 });

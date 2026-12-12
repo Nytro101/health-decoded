@@ -64,7 +64,7 @@ const [
   read("app/(app)/journey/page.tsx"),
   read("features/profile/components/profile-content.tsx"),
   read("lib/routes.ts"),
-  read("components/layout/bottom-navigation.tsx"),
+  read("components/layout/sidebar/app-sidebar.tsx"),
   read("features/caregiver/state/caregiver-session-provider.tsx"),
   read("features/mythbusters/components/diabetes-myth-check.tsx"),
   read("features/appointment-prep/components/appointment-prep-page.tsx"),

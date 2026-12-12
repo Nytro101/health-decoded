@@ -1,9 +1,8 @@
 import { Suspense, type ReactNode } from "react";
 
-import { AppHeader } from "@/components/layout/app-header";
-import { BottomNavigation } from "@/components/layout/bottom-navigation";
 import { OfflineStatus } from "@/components/layout/offline-status";
 import { PageContainer } from "@/components/layout/page-container";
+import { SidebarLayout } from "@/components/layout/sidebar/app-sidebar";
 import { RouteMotion } from "@/components/motion/route-motion";
 import { AiTutorDrawer } from "@/features/ai/components/ai-tutor-drawer";
 import { FloatingAiTutorTrigger } from "@/features/ai/components/ai-tutor-trigger";
@@ -32,16 +31,16 @@ function AppShell({
       >
         Skip to main content
       </a>
-      {routes ? <AppHeader preferences={preferences} routes={routes} /> : <AppHeader />}
-      <OfflineStatus />
-      <PageContainer
-        className={cn("flex-1", routes && "shell-mobile-offset")}
-        id="main-content"
-        tabIndex={-1}
-      >
-        <RouteMotion>{children}</RouteMotion>
-      </PageContainer>
-      {routes ? <BottomNavigation preferences={preferences} routes={routes} /> : null}
+      <SidebarLayout preferences={preferences} routes={routes}>
+        <OfflineStatus />
+        <PageContainer
+          className={cn("flex-1", routes && "shell-mobile-offset")}
+          id="main-content"
+          tabIndex={-1}
+        >
+          <RouteMotion>{children}</RouteMotion>
+        </PageContainer>
+      </SidebarLayout>
       {routes ? <FloatingAiTutorTrigger /> : null}
       {routes ? (
         <Suspense fallback={null}>

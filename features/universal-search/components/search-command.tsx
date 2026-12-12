@@ -3,7 +3,7 @@
 import { Search } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { openAiTutor } from "@/features/ai/components/ai-tutor-dialog";
 
@@ -18,7 +18,19 @@ const SearchExperience = lazy(() =>
   loadSearchExperience().then((module) => ({ default: module.SearchExperience })),
 );
 
-export function SearchCommand() {
+/**
+ * Opens the universal search dialog. Pass `children` and `className` to render the trigger as a
+ * custom row, such as the sidebar's Search item; `onOpen` runs when the dialog opens.
+ */
+export function SearchCommand({
+  children,
+  className,
+  onOpen,
+}: {
+  children?: ReactNode;
+  className?: string | undefined;
+  onOpen?: (() => void) | undefined;
+} = {}) {
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -69,19 +81,24 @@ export function SearchCommand() {
   return (
     <>
       <button
-        className={styles.searchTrigger}
+        className={className ?? styles.searchTrigger}
         onClick={() => {
           preloadSearchExperience();
           setOpen(true);
+          onOpen?.();
         }}
         onFocus={preloadSearchExperience}
         onPointerEnter={preloadSearchExperience}
         ref={triggerRef}
         type="button"
       >
-        <Search aria-hidden="true" />
-        <span>Search</span>
-        <kbd aria-hidden="true">⌘ / Ctrl K</kbd>
+        {children ?? (
+          <>
+            <Search aria-hidden="true" />
+            <span>Search</span>
+            <kbd aria-hidden="true">⌘ / Ctrl K</kbd>
+          </>
+        )}
       </button>
       {open
         ? createPortal(

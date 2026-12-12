@@ -1,0 +1,190 @@
+.icon {
+  flex: 0 0 auto;
+  height: 1.35rem;
+  overflow: visible;
+  width: 1.35rem;
+}
+
+/* Journey: a dotted trail draws, then the X is crossed, holds, and fades for the next loop. */
+.trailReveal {
+  animation: trail-draw 5.2s var(--ease-standard, ease) infinite;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.crossA,
+.crossB {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.crossA {
+  animation: cross-a 5.2s ease-out infinite;
+}
+
+.crossB {
+  animation: cross-b 5.2s ease-out infinite;
+}
+
+@keyframes trail-draw {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  42%,
+  88% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  97% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes cross-a {
+  0%,
+  44% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  54%,
+  88% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  97%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cross-b {
+  0%,
+  55% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  65%,
+  88% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  97%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Caregiver: a slow lub-dub. */
+.heart {
+  animation: heart-throb 2.2s ease-in-out infinite;
+  transform-origin: 50% 55%;
+}
+
+@keyframes heart-throb {
+  0%,
+  45%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.13);
+  }
+  24% {
+    transform: scale(1.02);
+  }
+  34% {
+    transform: scale(1.09);
+  }
+}
+
+/* Stories: the right page turns over the spine, then the book rests. */
+.page {
+  animation: page-turn 4.6s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  fill: var(--sidebar-surface, #fffaf3);
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+}
+
+@keyframes page-turn {
+  0%,
+  8% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+  12% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  30% {
+    transform: scaleX(0.05) skewY(-6deg);
+  }
+  48% {
+    opacity: 1;
+    transform: scaleX(-1);
+  }
+  56%,
+  100% {
+    opacity: 0;
+    transform: scaleX(-1);
+  }
+}
+
+/* Resources: a soft outline that dark ink keeps redrawing. */
+.brainSoft {
+  opacity: 0.25;
+}
+
+.brainInk path {
+  animation: brain-redraw 3.4s ease-in-out infinite;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-width: 2.1;
+}
+
+@keyframes brain-redraw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trailReveal,
+  .crossA,
+  .crossB,
+  .heart,
+  .page,
+  .brainInk path {
+    animation: none;
+  }
+
+  .page {
+    opacity: 0;
+  }
+}
+
+[data-reduced-motion="true"] .trailReveal,
+[data-reduced-motion="true"] .crossA,
+[data-reduced-motion="true"] .crossB,
+[data-reduced-motion="true"] .heart,
+[data-reduced-motion="true"] .brainInk path {
+  animation: none !important;
+}
+
+[data-reduced-motion="true"] .page {
+  animation: none !important;
+  opacity: 0;
+}

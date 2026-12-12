@@ -4,8 +4,8 @@ import test from "node:test";
 
 const page = readFileSync("app/(app)/profile/page.tsx", "utf8");
 const component = readFileSync("features/profile/components/profile-content.tsx", "utf8");
-const header = readFileSync("components/layout/app-header.tsx", "utf8");
-const headerStyles = readFileSync("components/layout/app-header.module.css", "utf8");
+const header = readFileSync("components/layout/sidebar/app-sidebar.tsx", "utf8");
+const headerStyles = readFileSync("components/layout/sidebar/app-sidebar.module.css", "utf8");
 const settings = readFileSync("features/profile/components/settings-content.tsx", "utf8");
 const settingsAction = readFileSync("features/profile/actions/profile-settings.actions.ts", "utf8");
 const settingsService = readFileSync(
@@ -162,10 +162,8 @@ test("the hero has one prominent milestone button and the profile photo is not c
   assert.doesNotMatch(component, /Learning settings/);
   assert.match(styles, /\.heroActions[\s\S]*justify-content: center/);
   assert.match(styles, /\.milestonesButton[\s\S]*background: #315b4e/);
-  assert.match(header, /className=\{styles\.profileAvatar\}/);
-  assert.match(header, /role="img"/);
+  assert.match(header, /<ProfileRow/);
   assert.doesNotMatch(header, /<details|<summary|Open profile menu|profileMenuPanel/);
-  assert.match(headerStyles, /\.profileAvatar/);
   assert.doesNotMatch(headerStyles, /\.profileMenu/);
 });
 
