@@ -1,140 +1,81 @@
-/* ---------- Shared 3D tile ---------- */
+.glyph {
+  --glyph-ink: #3d2f29;
+  --glyph-terra: #c0684f;
+  --glyph-sage: #7f9a7a;
+  --glyph-sky: #8fbccb;
+  --glyph-gold: #e2a84b;
 
-.tile {
-  display: inline-block;
-  flex: 0 0 auto;
-  height: 2.15rem;
-  perspective: 140px;
-  position: relative;
-  transform-style: preserve-3d;
-  width: 2.15rem;
-}
-
-.art {
   display: block;
-  filter: drop-shadow(0 3px 4px rgb(61 47 41 / 0.22));
-  height: 100%;
-  pointer-events: none;
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
-  user-select: none;
-  width: 100%;
-}
-
-/* Glossy sheen, masked to the artwork's own silhouette, sweeps across on hover. */
-.tile::after {
-  background: linear-gradient(
-    115deg,
-    transparent 30%,
-    rgb(255 255 255 / 0.85) 48%,
-    rgb(255 255 255 / 0.15) 56%,
-    transparent 70%
-  );
-  background-position: 160% 0;
-  background-size: 260% 100%;
-  content: "";
-  inset: 0;
-  -webkit-mask: var(--icon) center / contain no-repeat;
-  mask: var(--icon) center / contain no-repeat;
-  opacity: 0;
-  pointer-events: none;
-  position: absolute;
-}
-
-:global([data-sidebar-row]:hover) .tile::after,
-:global([data-sidebar-row]:focus-visible) .tile::after {
-  animation: sheen 900ms cubic-bezier(0.3, 0.6, 0.3, 1);
-}
-
-/* Lift toward the viewer on hover. */
-:global([data-sidebar-row]:hover) .art,
-:global([data-sidebar-row]:focus-visible) .art {
-  transform: translateZ(10px) rotateX(8deg) rotateY(-10deg);
-}
-
-.overlay {
-  inset: 0;
+  flex: 0 0 auto;
+  height: 2rem;
   overflow: visible;
-  pointer-events: none;
-  position: absolute;
+  width: 2rem;
 }
 
-@keyframes sheen {
-  0% {
-    background-position: 160% 0;
-    opacity: 1;
-  }
+.fillTerra {
+  fill: var(--glyph-terra);
+}
+
+.fillGold {
+  fill: var(--glyph-gold);
+}
+
+.fillSky {
+  fill: #dcecf1;
+}
+
+/* Little sparkles twinkle on their own clock. */
+.sparkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes twinkle {
+  0%,
+  60%,
   100% {
-    background-position: -60% 0;
+    opacity: 0.25;
+    transform: scale(0.6) rotate(0deg);
+  }
+  75% {
     opacity: 1;
+    transform: scale(1.15) rotate(45deg);
   }
 }
 
-/* ---------- Search: slow scanning sweep ---------- */
+/* ---------- Search: the glass scans in a small loop ---------- */
 
-.search .art {
-  animation: scan 4.8s ease-in-out infinite;
-  transform-origin: 40% 40%;
+.scanner {
+  animation: scan 4.6s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: 13px 13px;
 }
 
 @keyframes scan {
   0%,
-  55%,
+  50%,
   100% {
     transform: translate(0, 0) rotate(0deg);
   }
-  63% {
-    transform: translate(-2px, -2px) rotate(-8deg);
+  60% {
+    transform: translate(-1.2px, -1px) rotate(-7deg);
   }
-  72% {
-    transform: translate(2px, -3px) rotate(4deg);
+  70% {
+    transform: translate(1.2px, -1.4px) rotate(3deg);
   }
-  81% {
-    transform: translate(2px, 1px) rotate(8deg);
+  80% {
+    transform: translate(1.4px, 0.8px) rotate(7deg);
   }
   90% {
-    transform: translate(-1px, 1px) rotate(-2deg);
+    transform: translate(-0.6px, 0.6px) rotate(-2deg);
   }
 }
 
-/* ---------- Journey: tilted map, marching trail, stamped X ---------- */
-
-.journey .art {
-  animation: map-sway 4.8s ease-in-out infinite;
-}
-
-.journey .overlay {
-  animation: map-sway 4.8s ease-in-out infinite;
-}
-
-@keyframes map-sway {
-  0%,
-  100% {
-    transform: rotateX(16deg) rotateY(-12deg) rotateZ(-3deg);
-  }
-  50% {
-    transform: rotateX(10deg) rotateY(8deg) rotateZ(2deg);
-  }
-}
-
-.trail,
-.trailHalo {
-  fill: none;
-  stroke-dasharray: 2 26;
-  stroke-linecap: round;
-}
-
-.trailHalo {
-  stroke: #fff;
-  stroke-width: 26;
-}
-
-.trail {
-  stroke: #d1372b;
-  stroke-width: 15;
-}
+/* ---------- Journey: dotted trail marches, then the X is stamped ---------- */
 
 .trailReveal {
-  animation: trail-draw 4.8s cubic-bezier(0.45, 0, 0.3, 1) infinite;
+  animation: trail-draw 4.6s cubic-bezier(0.45, 0, 0.3, 1) infinite;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
 }
@@ -145,169 +86,106 @@
     opacity: 1;
     stroke-dashoffset: 1;
   }
-  48%,
-  86% {
+  50%,
+  88% {
     opacity: 1;
     stroke-dashoffset: 0;
   }
-  96%,
+  97%,
   100% {
     opacity: 0;
     stroke-dashoffset: 0;
   }
 }
 
-.crossHalo,
-.crossInk {
-  fill: none;
-  stroke-linecap: round;
-}
-
-.crossHalo {
-  stroke: #fff;
-  stroke-width: 30;
-}
-
-.crossInk {
-  stroke: #d1372b;
-  stroke-width: 17;
-}
-
-.cross {
-  animation: x-stamp 4.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+.stamp {
+  animation: stamp 4.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
   transform-box: fill-box;
   transform-origin: center;
 }
 
-@keyframes x-stamp {
+@keyframes stamp {
   0%,
-  50% {
+  52% {
     opacity: 0;
-    transform: scale(2.2) rotate(-20deg);
+    transform: scale(2.4) rotate(-25deg);
   }
-  60%,
-  86% {
+  62%,
+  88% {
     opacity: 1;
     transform: scale(1) rotate(0deg);
   }
-  96%,
+  97%,
   100% {
     opacity: 0;
-    transform: scale(1) rotate(0deg);
+    transform: scale(1);
   }
 }
 
-/* ---------- Caregiver: slow lub-dub with a glow ---------- */
+/* ---------- Caregiver: a slow lub-dub ---------- */
 
-.heart .art {
-  animation: heart-throb 2.4s ease-in-out infinite;
-  transform-origin: 50% 60%;
+.heartbeat {
+  animation: heartbeat 2.4s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: 16px 15px;
 }
 
-@keyframes heart-throb {
+@keyframes heartbeat {
   0%,
   48%,
   100% {
-    filter: drop-shadow(0 3px 4px rgb(61 47 41 / 0.22));
     transform: scale(1);
   }
   12% {
-    filter: drop-shadow(0 0 7px rgb(240 60 90 / 0.6));
-    transform: scale(1.14, 1.1);
+    transform: scale(1.16, 1.12);
   }
   22% {
     transform: scale(0.98, 1.02);
   }
   32% {
-    filter: drop-shadow(0 0 5px rgb(240 60 90 / 0.45));
-    transform: scale(1.08);
+    transform: scale(1.09);
   }
 }
 
-/* ---------- Progress: chart lifts and leans in depth ---------- */
+/* ---------- Stories: the right page turns over the spine (flat flip) ---------- */
 
-.progress .art {
-  animation: chart-lift 3.6s ease-in-out infinite;
-}
-
-@keyframes chart-lift {
-  0%,
-  100% {
-    transform: translateY(0) rotateX(0deg) rotateY(0deg);
-  }
-  50% {
-    transform: translateY(-2px) rotateX(12deg) rotateY(-14deg);
-  }
-}
-
-/* ---------- Stories: a real page turns over the spine ---------- */
-
-.book .art {
-  animation: book-tilt 5s ease-in-out infinite;
-}
-
-@keyframes book-tilt {
-  0%,
-  100% {
-    transform: rotateX(18deg);
-  }
-  50% {
-    transform: rotateX(10deg) rotateY(-6deg);
-  }
-}
-
-.page {
+.turningPage {
   animation: page-turn 5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
-  backface-visibility: visible;
-  background: linear-gradient(90deg, #e9e6ef 0%, #ffffff 35%, #f4f2f7 100%);
-  border-radius: 1px 4px 4px 1px;
-  box-shadow: -1px 1px 3px rgb(61 47 41 / 0.18);
-  height: 50%;
-  left: 50%;
-  position: absolute;
-  top: 25%;
-  transform-origin: left center;
-  width: 35%;
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 16px 16px;
 }
 
 @keyframes page-turn {
   0%,
   10% {
     opacity: 0;
-    transform: rotateX(18deg) rotateY(0deg);
+    transform: scaleX(1);
   }
   14% {
     opacity: 1;
-    transform: rotateX(18deg) rotateY(0deg);
+    transform: scaleX(1);
+  }
+  32% {
+    transform: scaleX(0.04) skewY(-5deg);
   }
   50% {
-    background: linear-gradient(90deg, #ffffff 0%, #d9d5e2 100%);
     opacity: 1;
-    transform: rotateX(18deg) rotateY(-178deg);
+    transform: scaleX(-1);
   }
   58%,
   100% {
     opacity: 0;
-    transform: rotateX(18deg) rotateY(-178deg);
+    transform: scaleX(-1);
   }
 }
 
-/* ---------- Resources: softened 3D brain, dark ink keeps redrawing ---------- */
-
-.brain .art {
-  filter: saturate(0.55) drop-shadow(0 3px 4px rgb(61 47 41 / 0.18));
-  opacity: 0.55;
-}
+/* ---------- Resources: dark ink keeps redrawing the brain ---------- */
 
 .ink {
   animation: ink-redraw 3.6s ease-in-out infinite;
-  fill: none;
-  stroke: #2f241f;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 10;
 }
 
 @keyframes ink-redraw {
@@ -324,79 +202,67 @@
 
 /* ---------- Profile: bob on hover ---------- */
 
-:global([data-sidebar-row]:hover) .profile .art {
-  animation: bob 700ms cubic-bezier(0.34, 1.56, 0.64, 1);
+.bust {
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-@keyframes bob {
-  0% {
-    transform: translateY(0);
-  }
-  40% {
-    transform: translateY(-4px) translateZ(10px);
-  }
-  100% {
-    transform: translateZ(10px) rotateX(8deg) rotateY(-10deg);
-  }
+:global([data-sidebar-row]:hover) .bust,
+:global([data-sidebar-row]:focus-visible) .bust {
+  transform: translateY(-1.5px);
 }
 
-/* ---------- Log out: the door swings open with light behind it ---------- */
+/* ---------- Log out: the door opens, light spills, the arrow slides out ---------- */
 
-.doorway {
-  background: radial-gradient(ellipse at center, #fff6d8 0%, #ffd27a 55%, #f0a64a 100%);
-  border-radius: 2px;
-  bottom: 8%;
-  left: 27%;
+.light {
   opacity: 0;
-  position: absolute;
-  top: 7%;
-  transition: opacity 300ms ease;
-  width: 46%;
-  z-index: -1;
+  transition: opacity 260ms ease;
 }
 
-.door .art {
-  transform-origin: 28% 50%;
+.doorLeaf {
+  transform-box: view-box;
+  transform-origin: 5.5px 16.5px;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-:global([data-sidebar-row]:hover) .door .art,
-:global([data-sidebar-row]:focus-visible) .door .art {
-  transform: rotateY(-62deg);
+.exitArrow {
+  transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-:global([data-sidebar-row]:hover) .door .doorway,
-:global([data-sidebar-row]:focus-visible) .door .doorway {
+:global([data-sidebar-row]:hover) .light,
+:global([data-sidebar-row]:focus-visible) .light {
   opacity: 1;
 }
 
-:global([data-sidebar-row]:hover) .door::after {
-  animation: none;
+:global([data-sidebar-row]:hover) .doorLeaf,
+:global([data-sidebar-row]:focus-visible) .doorLeaf {
+  transform: scaleX(0.45) skewY(-8deg);
 }
 
-/* ---------- Reduced motion: still, fully drawn artwork ---------- */
+:global([data-sidebar-row]:hover) .exitArrow,
+:global([data-sidebar-row]:focus-visible) .exitArrow {
+  transform: translateX(2px);
+}
+
+/* ---------- Reduced motion: still, fully drawn symbols ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .tile *,
-  .tile::after {
+  .glyph *,
+  .glyph {
     animation: none !important;
     transition: none !important;
   }
 
-  .page {
+  .turningPage {
     opacity: 0;
-  }
-
-  :global([data-sidebar-row]:hover) .art {
-    transform: none;
   }
 }
 
-[data-reduced-motion="true"] .tile *,
-[data-reduced-motion="true"] .tile::after {
+[data-reduced-motion="true"] .glyph,
+[data-reduced-motion="true"] .glyph * {
   animation: none !important;
   transition: none !important;
 }
 
-[data-reduced-motion="true"] .page {
+[data-reduced-motion="true"] .turningPage {
   opacity: 0;
 }

@@ -20,14 +20,14 @@ import { cn } from "@/lib/utils";
 
 import styles from "./app-sidebar.module.css";
 import {
-  BrainIcon3D,
-  HeartIcon3D,
-  JourneyIcon3D,
-  LogoutIcon3D,
-  ProfileIcon3D,
-  ProgressIcon3D,
-  SearchIcon3D,
-  StoriesIcon3D,
+  CaregiverIcon,
+  JourneyIcon,
+  LogoutIcon,
+  ProfileIcon,
+  ProgressIcon,
+  ResourcesIcon,
+  SearchIcon,
+  StoriesIcon,
   useCountUp,
 } from "./sidebar-icons";
 
@@ -260,7 +260,7 @@ function SidebarLayout({
                       type="submit"
                     >
                       <span className={styles.iconSlot}>
-                        <LogoutIcon3D />
+                        <LogoutIcon />
                       </span>
                       <span className={styles.label}>Log out</span>
                     </button>
@@ -282,11 +282,11 @@ function SidebarLayout({
 function iconFor(route: ApplicationRoute): ReactNode {
   switch (route.icon) {
     case "journey":
-      return <JourneyIcon3D />;
+      return <JourneyIcon />;
     case "caregiver":
-      return <HeartIcon3D />;
+      return <CaregiverIcon />;
     case "stories":
-      return <StoriesIcon3D />;
+      return <StoriesIcon />;
     default:
       return null;
   }
@@ -349,7 +349,7 @@ function ProgressRow({
     <NavRow
       active={active}
       href={route.href}
-      icon={<ProgressIcon3D />}
+      icon={<ProgressIcon percent={shown} />}
       ariaLabel={value === null ? undefined : `${route.label}, ${value}% complete`}
       label={route.label}
       trailing={
@@ -366,7 +366,7 @@ function SearchRow() {
     <span className={styles.searchWrap} data-sidebar-row="">
       <SearchCommand className={styles.row}>
         <span className={styles.iconSlot}>
-          <SearchIcon3D />
+          <SearchIcon />
         </span>
         <span className={styles.label}>Search</span>
         <kbd aria-hidden="true" className={styles.kbd}>
@@ -378,7 +378,7 @@ function SearchRow() {
 }
 
 function ProfileRow({ active, route }: { active: boolean; route: ApplicationRoute }) {
-  return <NavRow active={active} href={route.href} icon={<ProfileIcon3D />} label={route.label} />;
+  return <NavRow active={active} href={route.href} icon={<ProfileIcon />} label={route.label} />;
 }
 
 function ExpandableRow({ pathname, route }: { pathname: string; route: ApplicationRoute }) {
@@ -402,7 +402,7 @@ function ExpandableRow({ pathname, route }: { pathname: string; route: Applicati
         type="button"
       >
         <span className={styles.iconSlot}>
-          <BrainIcon3D />
+          <ResourcesIcon />
         </span>
         <span className={styles.label}>{route.label}</span>
         <ChevronDown aria-hidden="true" className={styles.chevron} />

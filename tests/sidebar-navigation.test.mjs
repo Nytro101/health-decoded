@@ -72,7 +72,7 @@ test("the shell renders the sidebar instead of the old header and bottom tab bar
   assert.match(sidebarStyles, /@media \(min-width: 64rem\)/);
   assert.match(sidebarStyles, /prefers-reduced-motion: reduce/);
   assert.match(iconStyles, /prefers-reduced-motion: reduce/);
-  assert.match(iconStyles, /\[data-reduced-motion="true"\] \.tile \*/);
+  assert.match(iconStyles, /\[data-reduced-motion="true"\] \.glyph \*/);
 });
 
 test("the old top header and bottom tab bar are gone", async () => {
@@ -133,27 +133,26 @@ test("review fix: caregiver pages clear the floating logo", async () => {
   assert.match(styles, /padding-block-start: calc\(var\(--shell-top-inset, 2rem\) \+ 0\.75rem\)/);
 });
 
-test("sidebar uses the Fluent 3D artwork, liquid glass, and no vertical side lines", async () => {
-  const [icons, sidebarStyles, license] = await Promise.all([
+test("sidebar uses hand-drawn symbols on flat, edge-attached liquid glass with no side lines", async () => {
+  const [icons, sidebarStyles] = await Promise.all([
     read("components/layout/sidebar/sidebar-icons.tsx"),
     read("components/layout/sidebar/app-sidebar.module.css"),
-    read("public/sidebar/LICENSE.md"),
   ]);
-  for (const asset of [
-    "search",
-    "journey-map",
-    "caregiver-heart",
-    "progress-chart",
-    "stories-book",
-    "resources-brain",
-    "profile",
-    "logout-door",
+  for (const name of [
+    "SearchIcon",
+    "JourneyIcon",
+    "CaregiverIcon",
+    "ProgressIcon",
+    "StoriesIcon",
+    "ResourcesIcon",
+    "ProfileIcon",
+    "LogoutIcon",
   ]) {
-    assert.match(icons, new RegExp(`/sidebar/${asset}\\.webp`));
-    await readFile(new URL(`../public/sidebar/${asset}.webp`, import.meta.url));
+    assert.match(icons, new RegExp(`export function ${name}\\(`));
   }
-  assert.match(license, /MIT/);
+  assert.doesNotMatch(icons, /<img|\.webp/);
   assert.match(sidebarStyles, /\.sidebar \{[\s\S]*?backdrop-filter: blur/);
+  assert.match(sidebarStyles, /\.sidebar \{[\s\S]*?border-radius: 0 2rem 2rem 0;[\s\S]*?left: 0;/);
   assert.doesNotMatch(sidebarStyles, /\.row\[data-active\]::before/);
   assert.doesNotMatch(sidebarStyles, /\.subList::before/);
 });
