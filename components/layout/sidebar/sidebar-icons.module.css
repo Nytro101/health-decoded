@@ -108,7 +108,7 @@
 /* Stories: the right page turns over the spine, then the book rests. */
 .page {
   animation: page-turn 4.6s cubic-bezier(0.45, 0, 0.2, 1) infinite;
-  fill: var(--sidebar-surface, #fffaf3);
+  fill: color-mix(in srgb, var(--accent-warm, #b96c55) 16%, var(--sidebar-surface, #fffaf3));
   transform-box: view-box;
   transform-origin: 12px 12px;
 }
