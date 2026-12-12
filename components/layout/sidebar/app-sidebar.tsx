@@ -114,8 +114,22 @@ function SidebarLayout({
 
   useEffect(() => {
     setOpen(initialSidebarOpen(readClosedFlag()));
-    setReady(true);
+    // Enable slide transitions only after the restored state has painted.
+    const frame = window.requestAnimationFrame(() => setReady(true));
+    return () => window.cancelAnimationFrame(frame);
   }, []);
+
+  // Phones and tablets: the sidebar overlays the page and behaves like a modal dialog.
+  const [overlay, setOverlay] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia(DESKTOP_QUERY);
+    const update = () => setOverlay(!query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const sidebarRef = useRef<HTMLElement>(null);
 
   // On phones and tablets the open sidebar covers the page, so it steps aside after navigating.
   const previousPath = useRef(pathname);
@@ -129,17 +143,30 @@ function SidebarLayout({
     if (open) setReplayKey((key) => key + 1);
   }, [open]);
 
-  const setOpenManually = useCallback((next: boolean) => {
-    setOpen(next);
-    writeClosedFlag(!next);
-  }, []);
+  const setOpenManually = useCallback(
+    (next: boolean, { restoreFocus = false }: { restoreFocus?: boolean } = {}) => {
+      setOpen(next);
+      writeClosedFlag(!next);
+      if (!next && restoreFocus) window.requestAnimationFrame(() => menuButtonRef.current?.focus());
+    },
+    [],
+  );
+
+  const toggleFromMenu = () => {
+    const next = !open;
+    setOpenManually(next);
+    if (next && overlay) {
+      window.requestAnimationFrame(() =>
+        sidebarRef.current?.querySelector<HTMLElement>("a[href], button")?.focus(),
+      );
+    }
+  };
 
   useEffect(() => {
     if (!open || !hasNavigation) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !window.matchMedia(DESKTOP_QUERY).matches) {
-        setOpenManually(false);
-      }
+      if (event.defaultPrevented || event.key !== "Escape") return;
+      if (!window.matchMedia(DESKTOP_QUERY).matches) setOpenManually(false, { restoreFocus: true });
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -164,7 +191,8 @@ function SidebarLayout({
               aria-expanded={open}
               aria-label={open ? "Close navigation" : "Open navigation"}
               className={styles.menuButton}
-              onClick={() => setOpenManually(!open)}
+              ref={menuButtonRef}
+              onClick={toggleFromMenu}
               onMouseEnter={() => menuIconRef.current?.startAnimation()}
               onMouseLeave={() => menuIconRef.current?.stopAnimation()}
               type="button"
@@ -181,13 +209,16 @@ function SidebarLayout({
           <div
             aria-hidden="true"
             className={styles.backdrop}
-            onClick={() => setOpenManually(false)}
+            onClick={() => setOpenManually(false, { restoreFocus: true })}
           />
           <aside
             aria-label="Health Decoded sections"
+            aria-modal={overlay || undefined}
             className={styles.sidebar}
             id="app-sidebar"
             inert={!open}
+            ref={sidebarRef}
+            role={overlay ? "dialog" : undefined}
           >
             <nav aria-label="Primary navigation" className={styles.nav}>
               <ul className={styles.list}>
@@ -243,7 +274,9 @@ function SidebarLayout({
         </>
       ) : null}
 
-      <div className={styles.content}>{children}</div>
+      <div className={styles.content} inert={(overlay && open) || undefined}>
+        {children}
+      </div>
     </div>
   );
 }

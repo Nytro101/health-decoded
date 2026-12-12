@@ -1,5 +1,13 @@
 export const SIDEBAR_CLOSED_KEY = "hd.sidebar.closed";
 
+/**
+ * Runs before first paint: marks <html> when the sidebar was closed this session, so a reload
+ * renders it closed straight away instead of sliding it shut.
+ */
+export const sidebarBootScript = `try{if(sessionStorage.getItem(${JSON.stringify(
+  SIDEBAR_CLOSED_KEY,
+)})==="1")document.documentElement.setAttribute("data-sidebar-closed","")}catch(e){}`;
+
 /** Individual lessons and stories are immersive: no logo, menu button or sidebar. */
 export function isChromelessPath(pathname: string) {
   return /^\/lessons\/[^/]+/.test(pathname) || /^\/stories\/[^/]+/.test(pathname);

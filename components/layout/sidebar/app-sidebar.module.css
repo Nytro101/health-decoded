@@ -356,6 +356,23 @@
   pointer-events: auto;
 }
 
+/* Closed this session: render closed from the first paint (set by the boot script). */
+:global(html[data-sidebar-closed]) .frame:not([data-ready]) .sidebar {
+  transform: translateX(calc(-100% - 2rem));
+  visibility: hidden;
+}
+
+:global(html[data-sidebar-closed]) .frame:not([data-ready]) .backdrop {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 64rem) {
+  :global(html[data-sidebar-closed]) .frame:not([data-ready]) .content {
+    padding-left: 0;
+  }
+}
+
 /* ---------- Page content ---------- */
 
 .content {

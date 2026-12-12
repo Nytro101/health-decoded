@@ -113,6 +113,7 @@ export function SearchCommand({
                 onKeyDown={(event) => {
                   if (event.key === "Escape") {
                     event.preventDefault();
+                    event.stopPropagation();
                     close();
                   }
                   if (event.key === "Tab" && dialogRef.current) {

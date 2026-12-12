@@ -168,7 +168,7 @@ export function StandardLessonPlayer({ lesson }: { lesson: LessonPlayerViewModel
         </aside>
       </header>
 
-      <div className="sticky top-[4.5rem] z-20 -mx-5 border-b border-border bg-background px-5 py-3 md:-mx-8 md:px-8 lg:-mx-10 lg:px-10">
+      <div className="sticky top-0 z-20 -mx-5 border-b border-border bg-background px-5 py-3 md:-mx-8 md:px-8 lg:-mx-10 lg:px-10">
         <div className="mx-auto flex max-w-6xl items-center gap-4">
           <div className="min-w-0 flex-1 space-y-1.5">
             <div className="flex justify-between gap-4 text-xs text-muted-foreground">

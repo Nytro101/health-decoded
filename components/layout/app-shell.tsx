@@ -7,6 +7,7 @@ import { RouteMotion } from "@/components/motion/route-motion";
 import { AiTutorDrawer } from "@/features/ai/components/ai-tutor-drawer";
 import { FloatingAiTutorTrigger } from "@/features/ai/components/ai-tutor-trigger";
 import { type ApplicationRoute } from "@/lib/routes";
+import { sidebarBootScript } from "@/lib/sidebar-navigation";
 import type { ProfileSettings } from "@/features/profile/types/profile-settings";
 import { cn } from "@/lib/utils";
 
@@ -31,6 +32,7 @@ function AppShell({
       >
         Skip to main content
       </a>
+      {routes ? <script dangerouslySetInnerHTML={{ __html: sidebarBootScript }} /> : null}
       <SidebarLayout preferences={preferences} routes={routes}>
         <OfflineStatus />
         <PageContainer
