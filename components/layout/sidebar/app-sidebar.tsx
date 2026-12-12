@@ -1,17 +1,10 @@
 "use client";
 
-import { ChevronDown, LogOut } from "lucide-react";
-import {
-  MenuIcon,
-  SearchIcon,
-  UserIcon,
-  type MenuIconHandle,
-  type SearchIconHandle,
-  type UserIconHandle,
-} from "lucide-animated";
+import { ChevronDown } from "lucide-react";
+import { MenuIcon, type MenuIconHandle } from "lucide-animated";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { logoutAction } from "@/features/auth/actions/auth.actions";
 import type { ProfileSettings } from "@/features/profile/types/profile-settings";
@@ -27,15 +20,16 @@ import { cn } from "@/lib/utils";
 
 import styles from "./app-sidebar.module.css";
 import {
-  FlippingBookIcon,
-  JourneyTrailIcon,
-  ProgressRingIcon,
-  RedrawingBrainIcon,
-  ThrobbingHeartIcon,
+  BrainIcon3D,
+  HeartIcon3D,
+  JourneyIcon3D,
+  LogoutIcon3D,
+  ProfileIcon3D,
+  ProgressIcon3D,
+  SearchIcon3D,
+  StoriesIcon3D,
   useCountUp,
 } from "./sidebar-icons";
-
-type AnimatedHandle = { startAnimation: () => void; stopAnimation: () => void };
 
 const DESKTOP_QUERY = "(min-width: 64rem)";
 
@@ -260,9 +254,13 @@ function SidebarLayout({
                 ) : null}
                 <li>
                   <form action={logoutAction}>
-                    <button className={cn(styles.row, styles.logout)} type="submit">
+                    <button
+                      className={cn(styles.row, styles.logout)}
+                      data-sidebar-row=""
+                      type="submit"
+                    >
                       <span className={styles.iconSlot}>
-                        <LogOut aria-hidden="true" className={styles.logoutIcon} />
+                        <LogoutIcon3D />
                       </span>
                       <span className={styles.label}>Log out</span>
                     </button>
@@ -284,11 +282,11 @@ function SidebarLayout({
 function iconFor(route: ApplicationRoute): ReactNode {
   switch (route.icon) {
     case "journey":
-      return <JourneyTrailIcon />;
+      return <JourneyIcon3D />;
     case "caregiver":
-      return <ThrobbingHeartIcon />;
+      return <HeartIcon3D />;
     case "stories":
-      return <FlippingBookIcon />;
+      return <StoriesIcon3D />;
     default:
       return null;
   }
@@ -319,6 +317,7 @@ function NavRow({
       aria-label={ariaLabel}
       className={styles.row}
       data-active={active || undefined}
+      data-sidebar-row=""
       href={href}
       onBlur={onPointerLeave}
       onFocus={onPointerEnter}
@@ -350,7 +349,7 @@ function ProgressRow({
     <NavRow
       active={active}
       href={route.href}
-      icon={<ProgressRingIcon percent={shown} />}
+      icon={<ProgressIcon3D />}
       ariaLabel={value === null ? undefined : `${route.label}, ${value}% complete`}
       label={route.label}
       trailing={
@@ -362,21 +361,12 @@ function ProgressRow({
   );
 }
 
-function useHoverAnimation<T extends AnimatedHandle>(ref: RefObject<T | null>) {
-  return {
-    onPointerEnter: () => ref.current?.startAnimation(),
-    onPointerLeave: () => ref.current?.stopAnimation(),
-  };
-}
-
 function SearchRow() {
-  const iconRef = useRef<SearchIconHandle>(null);
-  const hover = useHoverAnimation(iconRef);
   return (
-    <span className={styles.searchWrap} {...hover}>
+    <span className={styles.searchWrap} data-sidebar-row="">
       <SearchCommand className={styles.row}>
         <span className={styles.iconSlot}>
-          <SearchIcon ref={iconRef} size={21} />
+          <SearchIcon3D />
         </span>
         <span className={styles.label}>Search</span>
         <kbd aria-hidden="true" className={styles.kbd}>
@@ -388,17 +378,7 @@ function SearchRow() {
 }
 
 function ProfileRow({ active, route }: { active: boolean; route: ApplicationRoute }) {
-  const iconRef = useRef<UserIconHandle>(null);
-  const hover = useHoverAnimation(iconRef);
-  return (
-    <NavRow
-      active={active}
-      href={route.href}
-      icon={<UserIcon ref={iconRef} size={21} />}
-      label={route.label}
-      {...hover}
-    />
-  );
+  return <NavRow active={active} href={route.href} icon={<ProfileIcon3D />} label={route.label} />;
 }
 
 function ExpandableRow({ pathname, route }: { pathname: string; route: ApplicationRoute }) {
@@ -417,11 +397,12 @@ function ExpandableRow({ pathname, route }: { pathname: string; route: Applicati
         aria-expanded={expanded}
         className={styles.row}
         data-active={active || undefined}
+        data-sidebar-row=""
         onClick={() => setExpanded((value) => !value)}
         type="button"
       >
         <span className={styles.iconSlot}>
-          <RedrawingBrainIcon />
+          <BrainIcon3D />
         </span>
         <span className={styles.label}>{route.label}</span>
         <ChevronDown aria-hidden="true" className={styles.chevron} />

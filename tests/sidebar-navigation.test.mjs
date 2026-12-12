@@ -72,7 +72,7 @@ test("the shell renders the sidebar instead of the old header and bottom tab bar
   assert.match(sidebarStyles, /@media \(min-width: 64rem\)/);
   assert.match(sidebarStyles, /prefers-reduced-motion: reduce/);
   assert.match(iconStyles, /prefers-reduced-motion: reduce/);
-  assert.match(iconStyles, /\[data-reduced-motion="true"\] \.heart/);
+  assert.match(iconStyles, /\[data-reduced-motion="true"\] \.tile \*/);
 });
 
 test("the old top header and bottom tab bar are gone", async () => {
@@ -131,4 +131,29 @@ test("review fix: the phone overlay manages focus like a dialog", async () => {
 test("review fix: caregiver pages clear the floating logo", async () => {
   const styles = await read("features/caregiver/styles/caregiver-landing.module.css");
   assert.match(styles, /padding-block-start: calc\(var\(--shell-top-inset, 2rem\) \+ 0\.75rem\)/);
+});
+
+test("sidebar uses the Fluent 3D artwork, liquid glass, and no vertical side lines", async () => {
+  const [icons, sidebarStyles, license] = await Promise.all([
+    read("components/layout/sidebar/sidebar-icons.tsx"),
+    read("components/layout/sidebar/app-sidebar.module.css"),
+    read("public/sidebar/LICENSE.md"),
+  ]);
+  for (const asset of [
+    "search",
+    "journey-map",
+    "caregiver-heart",
+    "progress-chart",
+    "stories-book",
+    "resources-brain",
+    "profile",
+    "logout-door",
+  ]) {
+    assert.match(icons, new RegExp(`/sidebar/${asset}\\.webp`));
+    await readFile(new URL(`../public/sidebar/${asset}.webp`, import.meta.url));
+  }
+  assert.match(license, /MIT/);
+  assert.match(sidebarStyles, /\.sidebar \{[\s\S]*?backdrop-filter: blur/);
+  assert.doesNotMatch(sidebarStyles, /\.row\[data-active\]::before/);
+  assert.doesNotMatch(sidebarStyles, /\.subList::before/);
 });

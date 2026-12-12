@@ -1,159 +1,320 @@
-.icon {
+/* ---------- Shared 3D tile ---------- */
+
+.tile {
+  display: inline-block;
   flex: 0 0 auto;
-  height: 1.35rem;
+  height: 2.15rem;
+  perspective: 140px;
+  position: relative;
+  transform-style: preserve-3d;
+  width: 2.15rem;
+}
+
+.art {
+  display: block;
+  filter: drop-shadow(0 3px 4px rgb(61 47 41 / 0.22));
+  height: 100%;
+  pointer-events: none;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  width: 100%;
+}
+
+/* Glossy sheen, masked to the artwork's own silhouette, sweeps across on hover. */
+.tile::after {
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.85) 48%,
+    rgb(255 255 255 / 0.15) 56%,
+    transparent 70%
+  );
+  background-position: 160% 0;
+  background-size: 260% 100%;
+  content: "";
+  inset: 0;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+:global([data-sidebar-row]:hover) .tile::after,
+:global([data-sidebar-row]:focus-visible) .tile::after {
+  animation: sheen 900ms cubic-bezier(0.3, 0.6, 0.3, 1);
+}
+
+/* Lift toward the viewer on hover. */
+:global([data-sidebar-row]:hover) .art,
+:global([data-sidebar-row]:focus-visible) .art {
+  transform: translateZ(10px) rotateX(8deg) rotateY(-10deg);
+}
+
+.overlay {
+  inset: 0;
   overflow: visible;
-  width: 1.35rem;
+  pointer-events: none;
+  position: absolute;
 }
 
-/* Journey: a dotted trail draws, then the X is crossed, holds, and fades for the next loop. */
+@keyframes sheen {
+  0% {
+    background-position: 160% 0;
+    opacity: 1;
+  }
+  100% {
+    background-position: -60% 0;
+    opacity: 1;
+  }
+}
+
+/* ---------- Search: slow scanning sweep ---------- */
+
+.search .art {
+  animation: scan 4.8s ease-in-out infinite;
+  transform-origin: 40% 40%;
+}
+
+@keyframes scan {
+  0%,
+  55%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  63% {
+    transform: translate(-2px, -2px) rotate(-8deg);
+  }
+  72% {
+    transform: translate(2px, -3px) rotate(4deg);
+  }
+  81% {
+    transform: translate(2px, 1px) rotate(8deg);
+  }
+  90% {
+    transform: translate(-1px, 1px) rotate(-2deg);
+  }
+}
+
+/* ---------- Journey: tilted map, marching trail, stamped X ---------- */
+
+.journey .art {
+  animation: map-sway 4.8s ease-in-out infinite;
+}
+
+.journey .overlay {
+  animation: map-sway 4.8s ease-in-out infinite;
+}
+
+@keyframes map-sway {
+  0%,
+  100% {
+    transform: rotateX(16deg) rotateY(-12deg) rotateZ(-3deg);
+  }
+  50% {
+    transform: rotateX(10deg) rotateY(8deg) rotateZ(2deg);
+  }
+}
+
+.trail,
+.trailHalo {
+  fill: none;
+  stroke-dasharray: 2 26;
+  stroke-linecap: round;
+}
+
+.trailHalo {
+  stroke: #fff;
+  stroke-width: 26;
+}
+
+.trail {
+  stroke: #d1372b;
+  stroke-width: 15;
+}
+
 .trailReveal {
-  animation: trail-draw 5.2s var(--ease-standard, ease) infinite;
+  animation: trail-draw 4.8s cubic-bezier(0.45, 0, 0.3, 1) infinite;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-}
-
-.crossA,
-.crossB {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-
-.crossA {
-  animation: cross-a 5.2s ease-out infinite;
-}
-
-.crossB {
-  animation: cross-b 5.2s ease-out infinite;
 }
 
 @keyframes trail-draw {
-  0% {
-    opacity: 1;
-    stroke-dashoffset: 1;
-  }
-  42%,
-  88% {
-    opacity: 1;
-    stroke-dashoffset: 0;
-  }
-  97% {
-    opacity: 0;
-    stroke-dashoffset: 0;
-  }
-  100% {
-    opacity: 0;
-    stroke-dashoffset: 1;
-  }
-}
-
-@keyframes cross-a {
   0%,
-  44% {
+  6% {
     opacity: 1;
     stroke-dashoffset: 1;
   }
-  54%,
-  88% {
+  48%,
+  86% {
     opacity: 1;
     stroke-dashoffset: 0;
   }
-  97%,
+  96%,
   100% {
     opacity: 0;
     stroke-dashoffset: 0;
   }
 }
 
-@keyframes cross-b {
+.crossHalo,
+.crossInk {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.crossHalo {
+  stroke: #fff;
+  stroke-width: 30;
+}
+
+.crossInk {
+  stroke: #d1372b;
+  stroke-width: 17;
+}
+
+.cross {
+  animation: x-stamp 4.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes x-stamp {
   0%,
-  55% {
-    opacity: 1;
-    stroke-dashoffset: 1;
+  50% {
+    opacity: 0;
+    transform: scale(2.2) rotate(-20deg);
   }
-  65%,
-  88% {
+  60%,
+  86% {
     opacity: 1;
-    stroke-dashoffset: 0;
+    transform: scale(1) rotate(0deg);
   }
-  97%,
+  96%,
   100% {
     opacity: 0;
-    stroke-dashoffset: 0;
+    transform: scale(1) rotate(0deg);
   }
 }
 
-/* Caregiver: a slow lub-dub. */
-.heart {
-  animation: heart-throb 2.2s ease-in-out infinite;
-  transform-origin: 50% 55%;
+/* ---------- Caregiver: slow lub-dub with a glow ---------- */
+
+.heart .art {
+  animation: heart-throb 2.4s ease-in-out infinite;
+  transform-origin: 50% 60%;
 }
 
 @keyframes heart-throb {
   0%,
-  45%,
+  48%,
   100% {
+    filter: drop-shadow(0 3px 4px rgb(61 47 41 / 0.22));
     transform: scale(1);
   }
   12% {
-    transform: scale(1.13);
+    filter: drop-shadow(0 0 7px rgb(240 60 90 / 0.6));
+    transform: scale(1.14, 1.1);
   }
-  24% {
-    transform: scale(1.02);
+  22% {
+    transform: scale(0.98, 1.02);
   }
-  34% {
-    transform: scale(1.09);
+  32% {
+    filter: drop-shadow(0 0 5px rgb(240 60 90 / 0.45));
+    transform: scale(1.08);
   }
 }
 
-/* Stories: the right page turns over the spine, then the book rests. */
+/* ---------- Progress: chart lifts and leans in depth ---------- */
+
+.progress .art {
+  animation: chart-lift 3.6s ease-in-out infinite;
+}
+
+@keyframes chart-lift {
+  0%,
+  100% {
+    transform: translateY(0) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-2px) rotateX(12deg) rotateY(-14deg);
+  }
+}
+
+/* ---------- Stories: a real page turns over the spine ---------- */
+
+.book .art {
+  animation: book-tilt 5s ease-in-out infinite;
+}
+
+@keyframes book-tilt {
+  0%,
+  100% {
+    transform: rotateX(18deg);
+  }
+  50% {
+    transform: rotateX(10deg) rotateY(-6deg);
+  }
+}
+
 .page {
-  animation: page-turn 4.6s cubic-bezier(0.45, 0, 0.2, 1) infinite;
-  fill: color-mix(in srgb, var(--accent-warm, #b96c55) 16%, var(--sidebar-surface, #fffaf3));
-  transform-box: view-box;
-  transform-origin: 12px 12px;
+  animation: page-turn 5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  backface-visibility: visible;
+  background: linear-gradient(90deg, #e9e6ef 0%, #ffffff 35%, #f4f2f7 100%);
+  border-radius: 1px 4px 4px 1px;
+  box-shadow: -1px 1px 3px rgb(61 47 41 / 0.18);
+  height: 50%;
+  left: 50%;
+  position: absolute;
+  top: 25%;
+  transform-origin: left center;
+  width: 35%;
 }
 
 @keyframes page-turn {
   0%,
-  8% {
+  10% {
     opacity: 0;
-    transform: scaleX(1);
+    transform: rotateX(18deg) rotateY(0deg);
   }
-  12% {
+  14% {
     opacity: 1;
-    transform: scaleX(1);
+    transform: rotateX(18deg) rotateY(0deg);
   }
-  30% {
-    transform: scaleX(0.05) skewY(-6deg);
-  }
-  48% {
+  50% {
+    background: linear-gradient(90deg, #ffffff 0%, #d9d5e2 100%);
     opacity: 1;
-    transform: scaleX(-1);
+    transform: rotateX(18deg) rotateY(-178deg);
   }
-  56%,
+  58%,
   100% {
     opacity: 0;
-    transform: scaleX(-1);
+    transform: rotateX(18deg) rotateY(-178deg);
   }
 }
 
-/* Resources: a soft outline that dark ink keeps redrawing. */
-.brainSoft {
-  opacity: 0.25;
+/* ---------- Resources: softened 3D brain, dark ink keeps redrawing ---------- */
+
+.brain .art {
+  filter: saturate(0.55) drop-shadow(0 3px 4px rgb(61 47 41 / 0.18));
+  opacity: 0.55;
 }
 
-.brainInk path {
-  animation: brain-redraw 3.4s ease-in-out infinite;
+.ink {
+  animation: ink-redraw 3.6s ease-in-out infinite;
+  fill: none;
+  stroke: #2f241f;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 10;
 }
 
-@keyframes brain-redraw {
+@keyframes ink-redraw {
   0% {
     stroke-dashoffset: 1;
   }
-  50% {
+  55% {
     stroke-dashoffset: 0;
   }
   100% {
@@ -161,30 +322,81 @@
   }
 }
 
+/* ---------- Profile: bob on hover ---------- */
+
+:global([data-sidebar-row]:hover) .profile .art {
+  animation: bob 700ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes bob {
+  0% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-4px) translateZ(10px);
+  }
+  100% {
+    transform: translateZ(10px) rotateX(8deg) rotateY(-10deg);
+  }
+}
+
+/* ---------- Log out: the door swings open with light behind it ---------- */
+
+.doorway {
+  background: radial-gradient(ellipse at center, #fff6d8 0%, #ffd27a 55%, #f0a64a 100%);
+  border-radius: 2px;
+  bottom: 8%;
+  left: 27%;
+  opacity: 0;
+  position: absolute;
+  top: 7%;
+  transition: opacity 300ms ease;
+  width: 46%;
+  z-index: -1;
+}
+
+.door .art {
+  transform-origin: 28% 50%;
+}
+
+:global([data-sidebar-row]:hover) .door .art,
+:global([data-sidebar-row]:focus-visible) .door .art {
+  transform: rotateY(-62deg);
+}
+
+:global([data-sidebar-row]:hover) .door .doorway,
+:global([data-sidebar-row]:focus-visible) .door .doorway {
+  opacity: 1;
+}
+
+:global([data-sidebar-row]:hover) .door::after {
+  animation: none;
+}
+
+/* ---------- Reduced motion: still, fully drawn artwork ---------- */
+
 @media (prefers-reduced-motion: reduce) {
-  .trailReveal,
-  .crossA,
-  .crossB,
-  .heart,
-  .page,
-  .brainInk path {
-    animation: none;
+  .tile *,
+  .tile::after {
+    animation: none !important;
+    transition: none !important;
   }
 
   .page {
     opacity: 0;
   }
+
+  :global([data-sidebar-row]:hover) .art {
+    transform: none;
+  }
 }
 
-[data-reduced-motion="true"] .trailReveal,
-[data-reduced-motion="true"] .crossA,
-[data-reduced-motion="true"] .crossB,
-[data-reduced-motion="true"] .heart,
-[data-reduced-motion="true"] .brainInk path {
+[data-reduced-motion="true"] .tile *,
+[data-reduced-motion="true"] .tile::after {
   animation: none !important;
+  transition: none !important;
 }
 
 [data-reduced-motion="true"] .page {
-  animation: none !important;
   opacity: 0;
 }

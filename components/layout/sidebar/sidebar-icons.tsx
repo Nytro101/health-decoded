@@ -1,105 +1,134 @@
 "use client";
 
 import { animate, useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 import styles from "./sidebar-icons.module.css";
 
 /*
- * Outline paths come from Lucide (ISC licence, https://lucide.dev): brain, heart and book-open.
- * No open-source animation matched the trail-to-X, slow throb, page flip or redrawing brain, so
- * those motions are CSS keyframes on top of the Lucide outlines. Search, menu and profile use
- * `lucide-animated` (MIT) directly in the sidebar.
+ * Artwork: Microsoft Fluent Emoji 3D (MIT), see public/sidebar/LICENSE.md.
+ * Motion: original. Each icon is a 3D-rendered image with depth animation layered on top:
+ * transforms in CSS perspective, SVG overlays for the trail and the brain ink, and a glossy
+ * sheen masked to the artwork's own silhouette.
  */
 
-const svgProps = {
-  "aria-hidden": true,
-  fill: "none",
-  stroke: "currentColor",
-  strokeLinecap: "round",
-  strokeLinejoin: "round",
-  strokeWidth: 2,
-  viewBox: "0 0 24 24",
-} as const;
-
-const TRAIL = "M4 20c3-1 3.5-4 6-5s5 .5 6.5-2.5S16 7 17 6";
-
-/** A dotted trail draws itself across the map, then an X marks the spot at its end. */
-export function JourneyTrailIcon() {
+function Tile({
+  children,
+  className,
+  src,
+}: {
+  children?: ReactNode;
+  className?: string | undefined;
+  src: string;
+}) {
   return (
-    <svg {...svgProps} className={styles.icon}>
-      <defs>
-        <mask id="journey-trail-reveal" maskUnits="userSpaceOnUse">
-          <path
-            className={styles.trailReveal}
-            d={TRAIL}
-            pathLength={1}
-            stroke="#fff"
-            strokeWidth={4}
-          />
-        </mask>
-      </defs>
-      <path
-        d={TRAIL}
-        mask="url(#journey-trail-reveal)"
-        strokeDasharray="1.6 2.4"
-        strokeWidth={1.8}
-      />
-      <path className={styles.crossA} d="M17 2.5l4 4" pathLength={1} />
-      <path className={styles.crossB} d="M21 2.5l-4 4" pathLength={1} />
-    </svg>
+    <span
+      aria-hidden="true"
+      className={`${styles.tile} ${className ?? ""}`}
+      style={{ "--icon": `url(${src})` } as CSSProperties}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- tiny local sprite, no optimisation needed */}
+      <img alt="" className={styles.art} decoding="async" draggable={false} src={src} />
+      {children}
+    </span>
   );
 }
 
-/** Lucide heart with a slow lub-dub throb. */
-export function ThrobbingHeartIcon() {
+/** Magnifying glass that sweeps in a slow scanning loop. */
+export function SearchIcon3D() {
+  return <Tile className={styles.search} src="/sidebar/search.webp" />;
+}
+
+const TRAIL = "M46 206 C78 196 70 160 104 150 S150 160 160 124 S170 92 186 80";
+
+/** A folded 3D map: a dotted trail marches across it, then a red X stamps the spot. */
+export function JourneyIcon3D() {
   return (
-    <svg {...svgProps} className={`${styles.icon} ${styles.heart}`}>
-      <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
-    </svg>
+    <Tile className={styles.journey} src="/sidebar/journey-map.webp">
+      <svg className={styles.overlay} viewBox="0 0 256 256">
+        <defs>
+          <mask id="sidebar-trail-reveal" maskUnits="userSpaceOnUse">
+            <path
+              className={styles.trailReveal}
+              d={TRAIL}
+              fill="none"
+              pathLength={1}
+              stroke="#fff"
+              strokeLinecap="round"
+              strokeWidth={40}
+            />
+          </mask>
+        </defs>
+        <g mask="url(#sidebar-trail-reveal)">
+          <path className={styles.trailHalo} d={TRAIL} />
+          <path className={styles.trail} d={TRAIL} />
+        </g>
+        <g className={styles.cross}>
+          <path className={styles.crossHalo} d="M180 54 L218 92 M218 54 L180 92" />
+          <path className={styles.crossInk} d="M180 54 L218 92 M218 54 L180 92" />
+        </g>
+      </svg>
+    </Tile>
   );
 }
 
-/** Lucide open book whose right page turns over the spine. */
-export function FlippingBookIcon() {
+/** Glossy heart with a slow lub-dub throb and a soft glow. */
+export function HeartIcon3D() {
+  return <Tile className={styles.heart} src="/sidebar/caregiver-heart.webp" />;
+}
+
+/** Rising chart that lifts gently; the percentage beside it counts up live. */
+export function ProgressIcon3D() {
+  return <Tile className={styles.progress} src="/sidebar/progress-chart.webp" />;
+}
+
+/** Open book whose right page turns over the spine in perspective. */
+export function StoriesIcon3D() {
   return (
-    <svg {...svgProps} className={styles.icon}>
-      <path d="M12 7v14" />
-      <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
-      <path
-        className={styles.page}
-        d="M12 7a4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3z"
-      />
-    </svg>
+    <Tile className={styles.book} src="/sidebar/stories-book.webp">
+      <span className={styles.page} />
+    </Tile>
   );
 }
 
-const BRAIN_PATHS = [
-  "M12 18V5",
-  "M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4",
-  "M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5",
-  "M17.997 5.125a4 4 0 0 1 2.526 5.77",
-  "M18 18a4 4 0 0 0 2-7.464",
-  "M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517",
-  "M6 18a4 4 0 0 1-2-7.464",
-  "M6.003 5.125a4 4 0 0 0-2.526 5.77",
+const BRAIN_INK = [
+  "M57 62 L35 84 L22 109 L18 125 L17 143 L19 153 L25 164 L38 174 L47 177 L64 179 L69 184 L76 199 L84 207 L91 211 L106 215 L160 215 L182 238 L188 238 L191 234 L191 216 L211 210 L226 197 L233 183 L237 167 L238 141 L236 128 L230 109 L218 87 L201 68 L188 58 L169 48 L143 41 L121 40 L99 43 L80 49Z",
+  "M75 125 L85 141 L73 157 L67 173 L69 176 L76 160 L90 142",
+  "M194 156 L188 166 L170 173 L160 170 L144 171 L164 174 L168 179 L168 186 L171 189",
+  "M84 73 L65 82 L48 97 L37 118 L34 132 L35 138",
+  "M195 116 L193 117 L208 125 L216 132 L225 145 L226 152",
 ] as const;
 
-/** A soft brain outline that dark strokes keep redrawing. */
-export function RedrawingBrainIcon() {
+/** A softened 3D brain that dark ink keeps redrawing, outline and folds. */
+export function BrainIcon3D() {
   return (
-    <svg {...svgProps} className={styles.icon}>
-      <g className={styles.brainSoft}>
-        {BRAIN_PATHS.map((d) => (
-          <path d={d} key={d} />
+    <Tile className={styles.brain} src="/sidebar/resources-brain.webp">
+      <svg className={styles.overlay} viewBox="0 0 256 256">
+        {BRAIN_INK.map((d, index) => (
+          <path
+            className={styles.ink}
+            d={d}
+            key={d}
+            pathLength={1}
+            style={{ animationDelay: `${index * -0.45}s` }}
+          />
         ))}
-      </g>
-      <g className={styles.brainInk}>
-        {BRAIN_PATHS.map((d, index) => (
-          <path d={d} key={d} pathLength={1} style={{ animationDelay: `${index * -0.35}s` }} />
-        ))}
-      </g>
-    </svg>
+      </svg>
+    </Tile>
+  );
+}
+
+/** Profile bust that bobs up on hover. */
+export function ProfileIcon3D() {
+  return <Tile className={styles.profile} src="/sidebar/profile.webp" />;
+}
+
+/** Door that swings open in 3D on hover, with light spilling out. */
+export function LogoutIcon3D() {
+  return (
+    <Tile className={styles.door} src="/sidebar/logout-door.webp">
+      <span className={styles.doorway} />
+    </Tile>
   );
 }
 
@@ -135,23 +164,4 @@ export function useCountUp(value: number | null, replayKey: number, reducedMotio
   }, [reducedMotion, replayKey, systemReducedMotion, value]);
 
   return shown;
-}
-
-const RING_CIRCUMFERENCE = 2 * Math.PI * 9;
-
-/** A ring that fills to `percent`. */
-export function ProgressRingIcon({ percent }: { percent: number }) {
-  return (
-    <svg {...svgProps} className={styles.icon}>
-      <circle cx="12" cy="12" opacity={0.22} r="9" />
-      <circle
-        cx="12"
-        cy="12"
-        r="9"
-        strokeDasharray={RING_CIRCUMFERENCE}
-        strokeDashoffset={RING_CIRCUMFERENCE * (1 - percent / 100)}
-        transform="rotate(-90 12 12)"
-      />
-    </svg>
-  );
 }
