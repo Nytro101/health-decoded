@@ -14,6 +14,8 @@ type CircuitLayout = {
   bulbLengths: number[];
   /** Vertical positions (container pixels) paired with path lengths, for scroll mapping. */
   anchors: Array<{ length: number; y: number }>;
+  /** Current cannot pass a locked story: it stops just short of that story's bulb. */
+  limit: number;
   stubs: string[];
   total: number;
 };
@@ -181,7 +183,11 @@ export function StoryJourneyPath({ className, layoutKey, markerClassName }: Stor
       anchors.push({ length: total, y: Math.max(lastAnchor.y + 1, height) });
       stubRef.current?.setAttribute("d", stubs.join(""));
 
-      return { anchors, bulbLengths, stubs, total };
+      const firstLocked = rowElements.findIndex((row) => row.dataset.locked === "true");
+      const limit =
+        firstLocked >= 0 ? Math.max(0, bulbLengths[firstLocked]! - Math.min(90, STUB * 4)) : total;
+
+      return { anchors, bulbLengths, limit, stubs, total };
     };
 
     const targetForScroll = (current: CircuitLayout) => {
@@ -234,12 +240,14 @@ export function StoryJourneyPath({ className, layoutKey, markerClassName }: Stor
 
       const moving = Math.abs(target - displayed) > 0.5;
       if (displayed <= 0 || displayed >= total - 1 || reducedMotion()) {
+        marker.dataset.stalled = "false";
         marker.style.opacity = "0";
       } else {
         const point = (wireRefs.current[0] ?? measure).getPointAtLength(displayed);
         marker.style.opacity = "1";
         marker.style.transform = `translate3d(${point.x}px, ${point.y}px, 0) translate(-50%, -50%)`;
         marker.dataset.moving = moving ? "true" : "false";
+        marker.dataset.stalled = !moving && displayed >= layout.limit - 1 ? "true" : "false";
       }
     };
 
@@ -270,12 +278,12 @@ export function StoryJourneyPath({ className, layoutKey, markerClassName }: Stor
       layout = buildLayout();
       if (!layout) return;
       if (reducedMotion()) {
-        target = layout.total;
-        displayed = layout.total;
+        target = layout.limit;
+        displayed = layout.limit;
         render();
         return;
       }
-      target = Math.max(0, targetForScroll(layout));
+      target = clamp(targetForScroll(layout), 0, layout.limit);
       if (displayed > layout.total) displayed = layout.total;
       schedule();
     };
@@ -296,7 +304,7 @@ export function StoryJourneyPath({ className, layoutKey, markerClassName }: Stor
       }
       lastScrollY = scrollY;
       if (!layout || reducedMotion()) return;
-      target = Math.max(0, targetForScroll(layout));
+      target = clamp(targetForScroll(layout), 0, layout.limit);
       schedule();
     };
 

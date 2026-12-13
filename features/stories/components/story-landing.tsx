@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowRight, BookOpen, Check, Clock3 } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Clock3, Lock, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 
 import { StoryJourneyPath } from "@/features/stories/components/story-journey-path";
 import { ashaRiceOnTheTableStory } from "@/features/stories/content/asha-rice-on-the-table";
@@ -15,10 +15,8 @@ import {
   getStoryStorageKey,
   parseStoryProgress,
 } from "@/features/stories/lib/story-progress";
-import {
-  getRecommendedStorySlug,
-  prioritizeStorySlugs,
-} from "@/features/stories/lib/story-recommendation";
+import { getRecommendedStorySlug } from "@/features/stories/lib/story-recommendation";
+import { getUnlockedStorySlugs } from "@/features/stories/lib/story-unlocks";
 import type {
   InteractiveStory,
   StoryPreviewStatus,
@@ -63,34 +61,9 @@ const illustrationByStorySlug: Record<string, { height: number; src: string; wid
   },
 };
 
-/** A wide, many-bumped cloud. Its lowest crease (380, 238) is where the synapse wire hangs. */
+/** A hand-drawn cloud; its lowest point (300, 289) is where the synapse wire hangs. */
 const CLOUD_PATH =
-  "M380 238C377 261 305 257 304 234C298 264 231 254 234 224C227 242 172 227 176 208C163 231 123 211 134 187C110 208 89 185 113 163C91 162 91 138 113 137C92 118 112 95 134 113C125 91 164 71 176 92C169 62 224 46 234 76C233 55 299 45 304 66C305 38 377 35 380 62C383 37 455 40 456 66C462 36 529 46 526 76C533 55 589 71 584 92C598 67 638 87 626 113C644 98 665 121 647 137C679 138 679 162 647 163C662 177 642 200 626 187C637 212 598 232 584 208C589 230 534 246 526 224C529 255 462 265 456 234C455 260 383 263 380 238Z";
-
-const DOODLE_SHAPES = {
-  Coil: "M0 10c2-7 9-9 10-4s-7 6-6 0 8-8 11-3 0 8-3 5",
-  Spring: "M0 9c2-8 8-8 7-2s-6 3-4-2 7-7 9-1-4 6-3 0 8-6 10 0-3 6-4 1",
-  Squiggle: "M0 6c3-6 6-6 9 0s6 6 9 0 6-6 9 0",
-} as const;
-
-/** Squiggles and round coils scattered around the cloud, after the hand-drawn sketch. */
-const SIGN_DOODLES: Array<{ kind: keyof typeof DOODLE_SHAPES; r?: number; x: number; y: number }> =
-  [
-    { kind: "Coil", x: 30, y: 10, r: -20 },
-    { kind: "Squiggle", x: 150, y: -14, r: -12 },
-    { kind: "Spring", x: 300, y: -30 },
-    { kind: "Squiggle", x: 430, y: -32, r: 8 },
-    { kind: "Coil", x: 560, y: -18, r: 15 },
-    { kind: "Spring", x: 705, y: 8, r: 25 },
-    { kind: "Squiggle", x: 760, y: 92, r: 70 },
-    { kind: "Coil", x: 780, y: 190, r: 30 },
-    { kind: "Squiggle", x: 700, y: 268, r: -20 },
-    { kind: "Spring", x: 540, y: 296, r: 180 },
-    { kind: "Squiggle", x: 220, y: 300, r: 10 },
-    { kind: "Coil", x: 90, y: 262, r: -150 },
-    { kind: "Spring", x: -40, y: 196, r: -60 },
-    { kind: "Squiggle", x: -50, y: 100, r: -70 },
-  ];
+  "M112 252C58 254 26 214 44 180 18 158 26 106 72 100 70 54 122 28 166 50 190 14 252 4 290 36 322 4 392 6 416 46 458 24 522 40 526 92 576 102 590 152 560 182 582 222 544 264 494 256 470 286 410 290 380 270 352 292 250 292 220 270 190 290 130 286 112 252Z";
 
 type PreviewState = {
   status: StoryPreviewStatus;
@@ -155,10 +128,14 @@ function StoryBulb() {
 }
 
 function StoryPreview({
+  locked,
+  lockedBehind,
   progress,
   story,
   variant,
 }: {
+  locked: boolean;
+  lockedBehind: string | undefined;
   progress: PreviewState;
   story: InteractiveStory;
   variant: "featured" | "row" | "row-reverse";
@@ -176,9 +153,11 @@ function StoryPreview({
     <article
       className={`${styles.preview} ${styles[variant]}`}
       data-circuit-row
+      data-locked={locked ? "true" : undefined}
       data-side={variant === "row" ? "left" : "right"}
       data-story={story.slug}
       data-theme={story.visualTheme}
+      id={`story-${story.slug}`}
     >
       <div className={styles.illustration}>
         <div className={styles.tv}>
@@ -199,6 +178,11 @@ function StoryPreview({
               ) : null}
             </div>
             <span aria-hidden="true" className={styles.tvFlash} />
+            {locked ? (
+              <span aria-hidden="true" className={styles.tvLock}>
+                <Lock size={28} strokeWidth={1.8} />
+              </span>
+            ) : null}
             <span aria-hidden="true" className={styles.tvGlass} />
           </div>
           <span aria-hidden="true" className={styles.tvLed} />
@@ -222,24 +206,171 @@ function StoryPreview({
               <BookOpen aria-hidden="true" size={16} />
               {lessonLabel}
             </span>
-            <StoryStatus progress={progress} story={story} />
+            {locked ? (
+              <span className={styles.lockedStatus}>
+                <Lock aria-hidden="true" size={14} />
+                Locked
+              </span>
+            ) : (
+              <StoryStatus progress={progress} story={story} />
+            )}
           </div>
         </div>
 
-        <Link
-          aria-label={`${action}: ${story.title}`}
-          className={styles.storyAction}
-          href={storyHref}
-        >
-          {action}
-          <ArrowRight aria-hidden="true" size={18} />
-        </Link>
+        {locked ? (
+          <p className={styles.lockedNote}>
+            <Lock aria-hidden="true" size={16} />
+            Finish {lockedBehind ? `“${lockedBehind}”` : "the story before"} to unlock
+          </p>
+        ) : (
+          <Link
+            aria-label={`${action}: ${story.title}`}
+            className={styles.storyAction}
+            href={storyHref}
+          >
+            {action}
+            <ArrowRight aria-hidden="true" size={18} />
+          </Link>
+        )}
       </div>
 
       <span aria-hidden="true" className={styles.bulb} data-circuit-bulb>
         <StoryBulb />
       </span>
     </article>
+  );
+}
+
+type FinderEntry = {
+  locked: boolean;
+  number: number;
+  progress: PreviewState;
+  story: InteractiveStory;
+};
+
+function jumpToStory(slug: string) {
+  const target = document.getElementById(`story-${slug}`);
+  if (!target) return;
+  const reduceMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    target.closest('[data-reduced-motion="true"]') !== null;
+  target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  target.removeAttribute("data-flash");
+  // Restart the highlight so it plays on every jump.
+  void target.offsetWidth;
+  target.setAttribute("data-flash", "true");
+  window.setTimeout(() => target.removeAttribute("data-flash"), 1600);
+}
+
+function StoryFinder({
+  entries,
+  nextUp,
+}: {
+  entries: FinderEntry[];
+  nextUp: { inProgress: boolean; story: InteractiveStory } | undefined;
+}) {
+  const [query, setQuery] = useState("");
+  const [browsing, setBrowsing] = useState(false);
+  const inputId = useId();
+  const listId = useId();
+  const needle = query.trim().toLowerCase();
+  const matches = needle
+    ? entries.filter(({ story }) =>
+        [story.title, story.topic, story.introduction, story.relatedLessonLabel ?? ""]
+          .join(" ")
+          .toLowerCase()
+          .includes(needle),
+      )
+    : entries;
+  const finished = entries.filter((entry) => entry.progress.status === "completed").length;
+
+  return (
+    <aside
+      aria-label="Find a story"
+      className={styles.finder}
+      data-expanded={browsing || needle ? "true" : "false"}
+    >
+      <label className={styles.finderLabel} htmlFor={inputId}>
+        Find a story
+      </label>
+      <div className={styles.finderTop}>
+        <div className={styles.finderSearch}>
+          <Search aria-hidden="true" size={16} />
+          <input
+            aria-controls={listId}
+            autoComplete="off"
+            id={inputId}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Title, topic, or lesson"
+            type="search"
+            value={query}
+          />
+        </div>
+        <button
+          aria-controls={listId}
+          aria-expanded={browsing || Boolean(needle)}
+          className={styles.finderToggle}
+          onClick={() => setBrowsing((open) => !open)}
+          type="button"
+        >
+          {browsing ? "Hide" : "All stories"}
+        </button>
+      </div>
+
+      {nextUp && !needle ? (
+        <button
+          className={styles.finderNext}
+          onClick={() => jumpToStory(nextUp.story.slug)}
+          type="button"
+        >
+          <span>{nextUp.inProgress ? "Continue" : "Up next"}</span>
+          {nextUp.story.title}
+          <ArrowRight aria-hidden="true" size={15} />
+        </button>
+      ) : null}
+
+      <div className={styles.finderResults} id={listId}>
+        <ol className={styles.finderList}>
+          {matches.map(({ locked, number, progress, story }) => (
+            <li key={story.slug}>
+              <button
+                className={styles.finderItem}
+                data-locked={locked ? "true" : undefined}
+                onClick={() => jumpToStory(story.slug)}
+                type="button"
+              >
+                <span className={styles.finderNumber}>{String(number).padStart(2, "0")}</span>
+                <span className={styles.finderText}>
+                  <span className={styles.finderTitle}>{story.title}</span>
+                  <span className={styles.finderTopic}>{story.topic}</span>
+                </span>
+                <span className={styles.finderState}>
+                  {locked ? (
+                    <Lock aria-label="Locked" size={14} />
+                  ) : progress.status === "completed" ? (
+                    <Check aria-label="Finished" size={15} />
+                  ) : progress.status === "in-progress" ? (
+                    <span aria-label="In progress" className={styles.finderDot} />
+                  ) : null}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        {matches.length === 0 ? (
+          <p className={styles.finderEmpty}>No stories match “{query.trim()}”.</p>
+        ) : null}
+      </div>
+
+      <p className={styles.finderProgress}>
+        <span>
+          {finished} of {entries.length} finished
+        </span>
+        <span aria-hidden="true" className={styles.finderMeter}>
+          <span style={{ width: `${(finished / entries.length) * 100}%` }} />
+        </span>
+      </p>
+    </aside>
   );
 }
 
@@ -264,23 +395,40 @@ export function StoryLanding() {
     }
   }, []);
 
-  const storyBySlug = new Map(stories.map((story) => [story.slug, story]));
-  const orderedSlugs = prioritizeStorySlugs(
-    stories.map((story) => story.slug),
+  // Stories follow one path in a fixed order; each unlocks once the one before is finished.
+  const storySlugs = stories.map((story) => story.slug);
+  const unlockedSlugs = getUnlockedStorySlugs(storySlugs, progressByStory);
+  const isLocked = (slug: string) => !unlockedSlugs.has(slug);
+  const recommendedSlug = getRecommendedStorySlug(
+    storySlugs.filter((slug) => unlockedSlugs.has(slug)),
     progressByStory,
   );
-  const recommendedSlug = getRecommendedStorySlug(orderedSlugs, progressByStory);
-  const recommendedStory = recommendedSlug ? storyBySlug.get(recommendedSlug) : undefined;
+  const recommendedStory = stories.find((story) => story.slug === recommendedSlug);
   const recommendedProgress = recommendedSlug
     ? (progressByStory[recommendedSlug] ?? defaultPreviewState)
     : undefined;
-  const remainingStories = orderedSlugs
-    .filter((slug) => slug !== recommendedSlug)
-    .map((slug) => storyBySlug.get(slug))
-    .filter((story): story is (typeof stories)[number] => story !== undefined);
+  const firstStory = stories[0];
+  const firstProgress = progressByStory[firstStory.slug] ?? defaultPreviewState;
+  const remainingStories = stories.slice(1);
+  const previousTitle = (slug: string) => stories[storySlugs.indexOf(slug) - 1]?.title;
+  const finderEntries: FinderEntry[] = stories.map((story, index) => ({
+    locked: isLocked(story.slug),
+    number: index + 1,
+    progress: progressByStory[story.slug] ?? defaultPreviewState,
+    story,
+  }));
+  const layoutKey = storySlugs.map((slug) => `${slug}:${isLocked(slug) ? 1 : 0}`).join("|");
 
   return (
     <main className={styles.page}>
+      <StoryFinder
+        entries={finderEntries}
+        nextUp={
+          recommendedStory && recommendedProgress
+            ? { inProgress: recommendedProgress.status === "in-progress", story: recommendedStory }
+            : undefined
+        }
+      />
       <div className={styles.journey}>
         <header className={styles.intro}>
           <p className={styles.eyebrow}>Illustrated stories</p>
@@ -289,72 +437,57 @@ export function StoryLanding() {
               aria-hidden="true"
               className={styles.signCloud}
               focusable="false"
-              viewBox="-60 -50 880 380"
+              preserveAspectRatio="none"
+              viewBox="0 0 600 300"
             >
-              <defs>
-                <linearGradient id="stories-cloud-fill" x1="0" x2="1" y1="0" y2="1">
-                  <stop offset="0%" stopColor="#fbf1e2" />
-                  <stop offset="100%" stopColor="#f1dfc7" />
-                </linearGradient>
-              </defs>
-              <g className={styles.signDoodles}>
-                {SIGN_DOODLES.map((doodle, index) => (
-                  <path
-                    className={styles[`doodle${doodle.kind}`]}
-                    d={DOODLE_SHAPES[doodle.kind]}
-                    key={index}
-                    style={{ animationDelay: `${(index % 5) * -1.3}s` }}
-                    transform={`translate(${doodle.x} ${doodle.y}) rotate(${doodle.r ?? 0}) scale(1.6)`}
-                  />
-                ))}
-              </g>
               <path className={styles.signCloudFill} d={CLOUD_PATH} />
-              <path
-                className={styles.signCloudPencil}
-                d={CLOUD_PATH}
-                transform="translate(2.5 -2)"
-              />
               <path
                 className={styles.signCloudStitch}
                 d={CLOUD_PATH}
-                transform="translate(38 15) scale(0.9)"
+                transform="translate(30 15) scale(0.9)"
               />
               <path className={styles.signCurrentSlow} d={CLOUD_PATH} pathLength="100" />
             </svg>
             <h1 className={styles.signTitle}>Stories</h1>
+            <svg
+              aria-hidden="true"
+              className={styles.signFlourish}
+              focusable="false"
+              viewBox="0 0 220 18"
+            >
+              <path d="M4 11c22-8 40-8 58 0s38 8 56 0 38-8 56 0 30 6 42 1" />
+            </svg>
             <p className={styles.signTagline}>Real-life moments with Type 2 diabetes.</p>
             <span aria-hidden="true" className={styles.signTerminal} />
-            <span aria-hidden="true" className={styles.synapse} data-circuit-synapse>
-              <span className={styles.synapseStem} />
-              <span className={styles.synapseNode} data-circuit-synapse-node />
-            </span>
           </div>
+          <span aria-hidden="true" className={styles.synapse} data-circuit-synapse>
+            <span className={styles.synapseStem} />
+            <span className={styles.synapseNode} data-circuit-synapse-node />
+          </span>
         </header>
 
         <StoryJourneyPath
           className={styles.journeyPath}
-          layoutKey={orderedSlugs.join("|")}
+          layoutKey={layoutKey}
           markerClassName={styles.journeyMarker}
         />
 
-        {recommendedStory && recommendedProgress ? (
-          <section
-            aria-labelledby="recommended-story-heading"
-            className={styles.featuredSection}
-            id="recommended-story"
-          >
-            <h2 className={styles.visuallyHidden} id="recommended-story-heading">
-              {recommendedProgress.status === "in-progress"
-                ? "Continue: pick up where you left off"
-                : "Recommended: a moment to begin with"}
-            </h2>
-            <StoryPreview
-              progress={recommendedProgress}
-              story={recommendedStory}
-              variant="featured"
-            />
-          </section>
-        ) : null}
+        <section
+          aria-labelledby="recommended-story-heading"
+          className={styles.featuredSection}
+          id="recommended-story"
+        >
+          <h2 className={styles.visuallyHidden} id="recommended-story-heading">
+            First story
+          </h2>
+          <StoryPreview
+            locked={false}
+            lockedBehind={undefined}
+            progress={firstProgress}
+            story={firstStory}
+            variant="featured"
+          />
+        </section>
 
         <section aria-labelledby="more-stories-heading" className={styles.moreStories}>
           <h2 className={styles.visuallyHidden} id="more-stories-heading">
@@ -364,6 +497,8 @@ export function StoryLanding() {
             {remainingStories.map((story, index) => (
               <div id={`${story.slug}-story`} key={story.slug}>
                 <StoryPreview
+                  locked={isLocked(story.slug)}
+                  lockedBehind={previousTitle(story.slug)}
                   progress={progressByStory[story.slug] ?? defaultPreviewState}
                   story={story}
                   variant={index % 2 === 0 ? "row" : "row-reverse"}
