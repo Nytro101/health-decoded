@@ -63,9 +63,43 @@ const illustrationByStorySlug: Record<string, { height: number; src: string; wid
   },
 };
 
-/** A hand-drawn cloud; its lowest point (300, 289) is where the synapse wire hangs. */
+/** A wide, many-bumped cloud. Its lowest crease (380, 238) is where the synapse wire hangs. */
 const CLOUD_PATH =
-  "M112 252C58 254 26 214 44 180 18 158 26 106 72 100 70 54 122 28 166 50 190 14 252 4 290 36 322 4 392 6 416 46 458 24 522 40 526 92 576 102 590 152 560 182 582 222 544 264 494 256 470 286 410 290 380 270 352 292 250 292 220 270 190 290 130 286 112 252Z";
+  "M380 238C377 261 305 257 304 234C298 264 231 254 234 224C227 242 172 227 176 208C163 231 123 211 134 187C110 208 89 185 113 163C91 162 91 138 113 137C92 118 112 95 134 113C125 91 164 71 176 92C169 62 224 46 234 76C233 55 299 45 304 66C305 38 377 35 380 62C383 37 455 40 456 66C462 36 529 46 526 76C533 55 589 71 584 92C598 67 638 87 626 113C644 98 665 121 647 137C679 138 679 162 647 163C662 177 642 200 626 187C637 212 598 232 584 208C589 230 534 246 526 224C529 255 462 265 456 234C455 260 383 263 380 238Z";
+
+const DOODLE_SHAPES = {
+  Heart:
+    "M7 13 1.5 7.2C-1.6 4 .6-.8 4.4.4 5.8.8 6.6 2 7 3c.4-1 1.2-2.2 2.6-2.6 3.8-1.2 6 3.6 2.9 6.8Z",
+  Curl: "M0 10c2-7 9-9 10-4s-7 6-6 0 8-8 11-3 0 8-3 5",
+  Flick: "M0 8c6-6 14-8 24-6",
+  Sparkle: "M8 0v16M0 8h16M3 3l10 10M13 3 3 13",
+} as const;
+
+/** Pencil doodles scattered around the cloud, after the hand-drawn sketch. */
+const SIGN_DOODLES: Array<{ kind: keyof typeof DOODLE_SHAPES; r?: number; x: number; y: number }> =
+  [
+    { kind: "Heart", x: -18, y: 150 },
+    { kind: "Heart", x: 40, y: 4 },
+    { kind: "Heart", x: 712, y: 10 },
+    { kind: "Heart", x: 772, y: 150, r: 12 },
+    { kind: "Curl", x: 128, y: 0, r: -20 },
+    { kind: "Curl", x: 300, y: -22 },
+    { kind: "Curl", x: 520, y: -18, r: 10 },
+    { kind: "Curl", x: 745, y: 92, r: 20 },
+    { kind: "Curl", x: 18, y: 248, r: -30 },
+    { kind: "Curl", x: 300, y: 292, r: 160 },
+    { kind: "Curl", x: 520, y: 292, r: 200 },
+    { kind: "Curl", x: 700, y: 262, r: 30 },
+    { kind: "Flick", x: -46, y: 92, r: -10 },
+    { kind: "Flick", x: -40, y: 210, r: 20 },
+    { kind: "Flick", x: 420, y: -36, r: 70 },
+    { kind: "Flick", x: 640, y: -10, r: -25 },
+    { kind: "Flick", x: 790, y: 232, r: 30 },
+    { kind: "Flick", x: 100, y: 300, r: -40 },
+    { kind: "Flick", x: 640, y: 300, r: 35 },
+    { kind: "Sparkle", x: 76, y: -34 },
+    { kind: "Sparkle", x: 790, y: 52 },
+  ];
 
 type PreviewState = {
   status: StoryPreviewStatus;
@@ -264,34 +298,46 @@ export function StoryLanding() {
               aria-hidden="true"
               className={styles.signCloud}
               focusable="false"
-              preserveAspectRatio="none"
-              viewBox="0 0 600 300"
+              viewBox="-60 -50 880 380"
             >
+              <defs>
+                <linearGradient id="stories-cloud-fill" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stopColor="#f3e6d1" />
+                  <stop offset="100%" stopColor="#e3e7d8" />
+                </linearGradient>
+              </defs>
+              <g className={styles.signDoodles}>
+                {SIGN_DOODLES.map((doodle, index) => (
+                  <path
+                    className={styles[`doodle${doodle.kind}`]}
+                    d={DOODLE_SHAPES[doodle.kind]}
+                    key={index}
+                    style={{ animationDelay: `${(index % 5) * -1.3}s` }}
+                    transform={`translate(${doodle.x} ${doodle.y}) rotate(${doodle.r ?? 0}) scale(1.6)`}
+                  />
+                ))}
+              </g>
               <path className={styles.signCloudFill} d={CLOUD_PATH} />
+              <path
+                className={styles.signCloudPencil}
+                d={CLOUD_PATH}
+                transform="translate(2.5 -2)"
+              />
               <path
                 className={styles.signCloudStitch}
                 d={CLOUD_PATH}
-                transform="translate(30 15) scale(0.9)"
+                transform="translate(38 15) scale(0.9)"
               />
               <path className={styles.signCurrentSlow} d={CLOUD_PATH} pathLength="100" />
             </svg>
             <h1 className={styles.signTitle}>Stories</h1>
-            <svg
-              aria-hidden="true"
-              className={styles.signFlourish}
-              focusable="false"
-              viewBox="0 0 220 18"
-            >
-              <path d="M4 11c22-8 40-8 58 0s38 8 56 0 38-8 56 0 30 6 42 1" />
-              <circle cx="110" cy="10" r="3" />
-            </svg>
             <p className={styles.signTagline}>Real-life moments with Type 2 diabetes.</p>
             <span aria-hidden="true" className={styles.signTerminal} />
+            <span aria-hidden="true" className={styles.synapse} data-circuit-synapse>
+              <span className={styles.synapseStem} />
+              <span className={styles.synapseNode} data-circuit-synapse-node />
+            </span>
           </div>
-          <span aria-hidden="true" className={styles.synapse} data-circuit-synapse>
-            <span className={styles.synapseStem} />
-            <span className={styles.synapseNode} data-circuit-synapse-node />
-          </span>
         </header>
 
         <StoryJourneyPath
