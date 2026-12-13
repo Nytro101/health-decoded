@@ -748,20 +748,17 @@
   padding: 0.45rem 0.95rem;
 }
 
-/* The spark waits at the end of the live wire, before a locked story. */
+/* The spark rests, dimmed, at the end of the live wire before a locked story. */
 .journeyMarker[data-stalled="true"] {
-  animation: spark-wait 1.8s ease-in-out infinite;
+  filter: saturate(0.55);
+  /* Beats the inline opacity the circuit sets while the spark is travelling. */
+  opacity: 0.45 !important;
+  transition: opacity 400ms ease;
 }
 
-@keyframes spark-wait {
-  0%,
-  100% {
-    scale: 0.8;
-  }
-
-  50% {
-    scale: 1.1;
-  }
+.journeyMarker[data-stalled="true"]::before,
+.journeyMarker[data-stalled="true"]::after {
+  animation: none;
 }
 
 /* ── The bulb ── */
@@ -1165,10 +1162,6 @@
   }
 
   .preview[data-powered="true"] .tvFlash,
-  .journeyMarker[data-stalled="true"] {
-    animation: none;
-  }
-
   .preview[data-powered="true"] .bulbRays {
     opacity: 1;
     transform: none;
