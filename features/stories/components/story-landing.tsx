@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, BookOpen, Check, Clock3, Lock, Search } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Clock3, Lock, Search, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
@@ -270,9 +270,10 @@ function StoryFinder({
   nextUp: { inProgress: boolean; story: InteractiveStory } | undefined;
 }) {
   const [query, setQuery] = useState("");
-  const [browsing, setBrowsing] = useState(false);
+  // Only used where the finder is folded into a button (narrower screens).
+  const [open, setOpen] = useState(false);
   const inputId = useId();
-  const listId = useId();
+  const panelId = useId();
   const needle = query.trim().toLowerCase();
   const matches = needle
     ? entries.filter(({ story }) =>
@@ -283,60 +284,66 @@ function StoryFinder({
       )
     : entries;
   const finished = entries.filter((entry) => entry.progress.status === "completed").length;
+  const jump = (slug: string) => {
+    setOpen(false);
+    jumpToStory(slug);
+  };
 
   return (
     <aside
       aria-label="Find a story"
       className={styles.finder}
-      data-expanded={browsing || needle ? "true" : "false"}
+      data-open={open ? "true" : "false"}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setOpen(false);
+      }}
     >
-      <label className={styles.finderLabel} htmlFor={inputId}>
-        Find a story
-      </label>
-      <div className={styles.finderTop}>
+      <button
+        aria-controls={panelId}
+        aria-expanded={open}
+        className={styles.finderLauncher}
+        onClick={() => setOpen((current) => !current)}
+        type="button"
+      >
+        {open ? <X aria-hidden="true" size={16} /> : <Search aria-hidden="true" size={16} />}
+        <span>{open ? "Close" : "Find a story"}</span>
+      </button>
+
+      <div className={styles.finderPanel} id={panelId}>
+        <label className={styles.finderLabel} htmlFor={inputId}>
+          Find a story
+        </label>
         <div className={styles.finderSearch}>
           <Search aria-hidden="true" size={16} />
           <input
-            aria-controls={listId}
             autoComplete="off"
             id={inputId}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Title, topic, or lesson"
+            placeholder="Search stories"
             type="search"
             value={query}
           />
         </div>
-        <button
-          aria-controls={listId}
-          aria-expanded={browsing || Boolean(needle)}
-          className={styles.finderToggle}
-          onClick={() => setBrowsing((open) => !open)}
-          type="button"
-        >
-          {browsing ? "Hide" : "All stories"}
-        </button>
-      </div>
 
-      {nextUp && !needle ? (
-        <button
-          className={styles.finderNext}
-          onClick={() => jumpToStory(nextUp.story.slug)}
-          type="button"
-        >
-          <span>{nextUp.inProgress ? "Continue" : "Up next"}</span>
-          {nextUp.story.title}
-          <ArrowRight aria-hidden="true" size={15} />
-        </button>
-      ) : null}
+        {nextUp && !needle ? (
+          <button
+            className={styles.finderNext}
+            onClick={() => jump(nextUp.story.slug)}
+            type="button"
+          >
+            <span>{nextUp.inProgress ? "Continue" : "Up next"}</span>
+            <strong className={styles.finderNextTitle}>{nextUp.story.title}</strong>
+            <ArrowRight aria-hidden="true" size={15} />
+          </button>
+        ) : null}
 
-      <div className={styles.finderResults} id={listId}>
         <ol className={styles.finderList}>
           {matches.map(({ locked, number, progress, story }) => (
             <li key={story.slug}>
               <button
                 className={styles.finderItem}
                 data-locked={locked ? "true" : undefined}
-                onClick={() => jumpToStory(story.slug)}
+                onClick={() => jump(story.slug)}
                 type="button"
               >
                 <span className={styles.finderNumber}>{String(number).padStart(2, "0")}</span>
@@ -360,16 +367,16 @@ function StoryFinder({
         {matches.length === 0 ? (
           <p className={styles.finderEmpty}>No stories match “{query.trim()}”.</p>
         ) : null}
-      </div>
 
-      <p className={styles.finderProgress}>
-        <span>
-          {finished} of {entries.length} finished
-        </span>
-        <span aria-hidden="true" className={styles.finderMeter}>
-          <span style={{ width: `${(finished / entries.length) * 100}%` }} />
-        </span>
-      </p>
+        <p className={styles.finderProgress}>
+          <span>
+            {finished} of {entries.length} finished
+          </span>
+          <span aria-hidden="true" className={styles.finderMeter}>
+            <span style={{ width: `${(finished / entries.length) * 100}%` }} />
+          </span>
+        </p>
+      </div>
     </aside>
   );
 }

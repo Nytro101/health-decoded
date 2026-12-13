@@ -48,76 +48,86 @@
 
 /* ───────────────────────── Story finder ───────────────────────── */
 
+/*
+ * Pinned to the top-left corner of the page, out of the layout: it scrolls away with the
+ * header and never pushes the page down.
+ */
 .finder {
-  background: rgb(253 248 239 / 0.8);
+  left: calc(50% - 50vw + 1.25rem);
+  position: absolute;
+  top: 0;
+  width: 14.5rem;
+  z-index: 5;
+}
+
+.finderPanel {
+  background: rgb(253 248 239 / 0.92);
   border: 2px dotted rgb(169 99 79 / 0.4);
   border-radius: 1.25rem;
-  margin: 0 auto 1.75rem;
-  max-width: 34rem;
-  padding: 0.95rem 1rem;
-  position: relative;
-  z-index: 3;
+  padding: 0.8rem 0.75rem 0.75rem;
 }
 
-/* Wide screens: the finder sits in its own column to the left and follows the reader. */
-@media (min-width: 84rem) {
-  .page {
-    column-gap: 2.5rem;
-    display: grid;
-    grid-template-columns: 15.5rem minmax(0, 1fr);
-    max-width: 84rem;
-  }
-
-  .finderToggle {
-    display: none;
-  }
-
-  .finder[data-expanded="false"] .finderResults {
-    display: block;
-  }
-
-  .finder {
-    align-self: start;
-    margin: 0;
-    max-height: calc(100vh - 8rem);
-    max-width: none;
-    overflow-y: auto;
-    position: sticky;
-    top: 6.5rem;
-  }
-}
-
-.finderTop {
+.finderLauncher {
   align-items: center;
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 0.6rem;
-}
-
-.finderTop .finderSearch {
-  flex: 1;
-  margin-top: 0;
-  min-width: 0;
-}
-
-.finderToggle {
-  border: 1.5px dashed rgb(169 99 79 / 0.45);
+  background: rgb(253 248 239 / 0.92);
+  border: 2px dotted rgb(169 99 79 / 0.45);
   border-radius: 999px;
   color: #8a5643;
-  flex: none;
-  font-size: 0.78rem;
-  font-weight: 700;
-  min-height: 2.6rem;
-  padding: 0 0.9rem;
+  display: none;
+  font-size: 0.8rem;
+  font-weight: 750;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 1rem;
 }
 
-.finderToggle:focus-visible {
+.finderLauncher:focus-visible {
   outline: 3px solid rgb(169 99 79 / 0.3);
 }
 
-/* Narrow screens keep the finder compact until the reader searches or browses. */
-.finder[data-expanded="false"] .finderResults {
-  display: none;
+/* Narrower screens: the finder folds into a button and opens over the page. */
+@media (max-width: 71.99rem) {
+  .finder {
+    width: auto;
+  }
+
+  .finderLauncher {
+    display: inline-flex;
+  }
+
+  .finderPanel {
+    background: #fbf5ea;
+    box-shadow: 0 1.25rem 2.5rem -1rem rgb(52 64 58 / 0.35);
+    display: none;
+    left: 0;
+    margin-top: 0.5rem;
+    max-height: min(32rem, calc(100vh - 10rem));
+    overflow-y: auto;
+    position: absolute;
+    top: 100%;
+    width: min(20rem, calc(100vw - 2.5rem));
+  }
+
+  .finder[data-open="true"] .finderPanel {
+    display: block;
+  }
+}
+
+@media (max-width: 42rem) {
+  .finderLauncher span {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  .finderLauncher {
+    justify-content: center;
+    padding: 0;
+    width: 44px;
+  }
 }
 
 .finderLabel {
@@ -172,9 +182,9 @@
   font-family: var(--font-serif);
   font-size: 0.98rem;
   gap: 0.1rem 0.5rem;
-  margin-top: 0.85rem;
+  margin-top: 0.7rem;
   min-height: 44px;
-  padding: 0.55rem 0.85rem;
+  padding: 0.5rem 0.8rem;
   text-align: left;
   transition: background-color 160ms ease;
   width: 100%;
@@ -190,7 +200,17 @@
   text-transform: uppercase;
 }
 
+.finderNextTitle {
+  flex: 1;
+  font-weight: 400;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .finderNext svg {
+  flex: none;
   margin-left: auto;
 }
 
@@ -198,7 +218,7 @@
   display: grid;
   gap: 0.2rem;
   list-style: none;
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
   padding: 0;
 }
 
@@ -210,7 +230,7 @@
   gap: 0.65rem;
   grid-template-columns: auto minmax(0, 1fr) auto;
   min-height: 44px;
-  padding: 0.45rem 0.55rem;
+  padding: 0.3rem 0.5rem;
   text-align: left;
   transition: background-color 140ms ease;
   width: 100%;
@@ -239,8 +259,11 @@
 
 .finderTitle {
   font-family: var(--font-serif);
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .finderTopic {
@@ -266,16 +289,6 @@
   width: 0.5rem;
 }
 
-.finder[data-expanded="false"] .finderProgress {
-  display: none;
-}
-
-@media (min-width: 84rem) {
-  .finder[data-expanded="false"] .finderProgress {
-    display: grid;
-  }
-}
-
 .finderEmpty {
   color: #7d8781;
   font-size: 0.85rem;
@@ -289,8 +302,8 @@
   display: grid;
   font-size: 0.75rem;
   gap: 0.4rem;
-  margin-top: 0.85rem;
-  padding: 0.75rem 0.55rem 0;
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.5rem 0;
 }
 
 .finderMeter {
@@ -316,18 +329,6 @@
 
   .finderNext:hover {
     background: #345449;
-  }
-}
-
-@media (max-width: 83.99rem) {
-  .finderList {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 32rem) {
-  .finderList {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
