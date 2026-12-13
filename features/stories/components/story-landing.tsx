@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowRight, BookOpen, Check, Clock3, Lock, Search, X } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Clock3, Lock } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { StoryJourneyPath } from "@/features/stories/components/story-journey-path";
 import { ashaRiceOnTheTableStory } from "@/features/stories/content/asha-rice-on-the-table";
@@ -241,146 +241,6 @@ function StoryPreview({
   );
 }
 
-type FinderEntry = {
-  locked: boolean;
-  number: number;
-  progress: PreviewState;
-  story: InteractiveStory;
-};
-
-function jumpToStory(slug: string) {
-  const target = document.getElementById(`story-${slug}`);
-  if (!target) return;
-  const reduceMotion =
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    target.closest('[data-reduced-motion="true"]') !== null;
-  target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-  target.removeAttribute("data-flash");
-  // Restart the highlight so it plays on every jump.
-  void target.offsetWidth;
-  target.setAttribute("data-flash", "true");
-  window.setTimeout(() => target.removeAttribute("data-flash"), 1600);
-}
-
-function StoryFinder({
-  entries,
-  nextUp,
-}: {
-  entries: FinderEntry[];
-  nextUp: { inProgress: boolean; story: InteractiveStory } | undefined;
-}) {
-  const [query, setQuery] = useState("");
-  // Only used where the finder is folded into a button (narrower screens).
-  const [open, setOpen] = useState(false);
-  const inputId = useId();
-  const panelId = useId();
-  const needle = query.trim().toLowerCase();
-  const matches = needle
-    ? entries.filter(({ story }) =>
-        [story.title, story.topic, story.introduction, story.relatedLessonLabel ?? ""]
-          .join(" ")
-          .toLowerCase()
-          .includes(needle),
-      )
-    : entries;
-  const finished = entries.filter((entry) => entry.progress.status === "completed").length;
-  const jump = (slug: string) => {
-    setOpen(false);
-    jumpToStory(slug);
-  };
-
-  return (
-    <aside
-      aria-label="Find a story"
-      className={styles.finder}
-      data-open={open ? "true" : "false"}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") setOpen(false);
-      }}
-    >
-      <button
-        aria-controls={panelId}
-        aria-expanded={open}
-        className={styles.finderLauncher}
-        onClick={() => setOpen((current) => !current)}
-        type="button"
-      >
-        {open ? <X aria-hidden="true" size={16} /> : <Search aria-hidden="true" size={16} />}
-        <span>{open ? "Close" : "Find a story"}</span>
-      </button>
-
-      <div className={styles.finderPanel} id={panelId}>
-        <label className={styles.finderLabel} htmlFor={inputId}>
-          Find a story
-        </label>
-        <div className={styles.finderSearch}>
-          <Search aria-hidden="true" size={16} />
-          <input
-            autoComplete="off"
-            id={inputId}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search stories"
-            type="search"
-            value={query}
-          />
-        </div>
-
-        {nextUp && !needle ? (
-          <button
-            className={styles.finderNext}
-            onClick={() => jump(nextUp.story.slug)}
-            type="button"
-          >
-            <span>{nextUp.inProgress ? "Continue" : "Up next"}</span>
-            <strong className={styles.finderNextTitle}>{nextUp.story.title}</strong>
-            <ArrowRight aria-hidden="true" size={15} />
-          </button>
-        ) : null}
-
-        <ol className={styles.finderList}>
-          {matches.map(({ locked, number, progress, story }) => (
-            <li key={story.slug}>
-              <button
-                className={styles.finderItem}
-                data-locked={locked ? "true" : undefined}
-                onClick={() => jump(story.slug)}
-                type="button"
-              >
-                <span className={styles.finderNumber}>{String(number).padStart(2, "0")}</span>
-                <span className={styles.finderText}>
-                  <span className={styles.finderTitle}>{story.title}</span>
-                  <span className={styles.finderTopic}>{story.topic}</span>
-                </span>
-                <span className={styles.finderState}>
-                  {locked ? (
-                    <Lock aria-label="Locked" size={14} />
-                  ) : progress.status === "completed" ? (
-                    <Check aria-label="Finished" size={15} />
-                  ) : progress.status === "in-progress" ? (
-                    <span aria-label="In progress" className={styles.finderDot} />
-                  ) : null}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ol>
-        {matches.length === 0 ? (
-          <p className={styles.finderEmpty}>No stories match “{query.trim()}”.</p>
-        ) : null}
-
-        <p className={styles.finderProgress}>
-          <span>
-            {finished} of {entries.length} finished
-          </span>
-          <span aria-hidden="true" className={styles.finderMeter}>
-            <span style={{ width: `${(finished / entries.length) * 100}%` }} />
-          </span>
-        </p>
-      </div>
-    </aside>
-  );
-}
-
 export function StoryLanding() {
   const [progressByStory, setProgressByStory] = useState<Record<string, PreviewState>>({
     [marcusParkingLotStory.slug]: defaultPreviewState,
@@ -418,24 +278,10 @@ export function StoryLanding() {
   const firstProgress = progressByStory[firstStory.slug] ?? defaultPreviewState;
   const remainingStories = stories.slice(1);
   const previousTitle = (slug: string) => stories[storySlugs.indexOf(slug) - 1]?.title;
-  const finderEntries: FinderEntry[] = stories.map((story, index) => ({
-    locked: isLocked(story.slug),
-    number: index + 1,
-    progress: progressByStory[story.slug] ?? defaultPreviewState,
-    story,
-  }));
   const layoutKey = storySlugs.map((slug) => `${slug}:${isLocked(slug) ? 1 : 0}`).join("|");
 
   return (
     <main className={styles.page}>
-      <StoryFinder
-        entries={finderEntries}
-        nextUp={
-          recommendedStory && recommendedProgress
-            ? { inProgress: recommendedProgress.status === "in-progress", story: recommendedStory }
-            : undefined
-        }
-      />
       <div className={styles.journey}>
         <header className={styles.intro}>
           <p className={styles.eyebrow}>Illustrated stories</p>
@@ -487,6 +333,12 @@ export function StoryLanding() {
           <h2 className={styles.visuallyHidden} id="recommended-story-heading">
             First story
           </h2>
+          {recommendedStory && recommendedProgress ? (
+            <p className={styles.visuallyHidden}>
+              {recommendedProgress.status === "in-progress" ? "Continue" : "Up next"}:{" "}
+              {recommendedStory.title}
+            </p>
+          ) : null}
           <StoryPreview
             locked={false}
             lockedBehind={undefined}
