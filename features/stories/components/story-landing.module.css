@@ -15,7 +15,7 @@
 .page::before {
   /* Matches the bottom edge of the artwork so long pages run on seamlessly. */
   background-color: #f7ebda;
-  background-image: url("/stories/landing/stories-page-background-v3.webp");
+  background-image: url("/stories/landing/stories-page-background-v4.webp");
   background-position: center top;
   background-repeat: no-repeat;
   background-size: 100% auto;
@@ -1058,7 +1058,7 @@
   .page::before {
     background-image:
       linear-gradient(rgb(249 240 227 / 35%), rgb(249 240 227 / 35%)),
-      url("/stories/landing/stories-page-background-v3.webp");
+      url("/stories/landing/stories-page-background-v4.webp");
     background-size: 100% auto;
   }
 
