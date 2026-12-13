@@ -100,18 +100,11 @@
 }
 
 .signCurrentSlow {
-  animation: sign-current 3.4s linear infinite;
-  filter: drop-shadow(0 0 4px rgb(242 180 60 / 0.9));
+  animation: sign-current 14s linear infinite;
+  filter: drop-shadow(0 0 2px rgb(242 180 60 / 0.45));
+  opacity: 0.7;
   stroke: var(--circuit-current);
-  stroke-dasharray: 14 36;
-  stroke-width: 3px;
-}
-
-.signCurrentFast {
-  animation: sign-current 2.1s linear infinite reverse;
-  filter: drop-shadow(0 0 3px rgb(255 243 196 / 0.95));
-  stroke: var(--circuit-current-hot);
-  stroke-dasharray: 4 21;
+  stroke-dasharray: 8 92;
   stroke-width: 2px;
 }
 
@@ -126,22 +119,7 @@
 }
 
 .signTitle {
-  animation:
-    sign-surge 4.6s cubic-bezier(0.45, 0, 0.25, 1) infinite,
-    sign-flicker 7s steps(1, end) infinite;
-  background-clip: text;
-  background-image: linear-gradient(
-    100deg,
-    #2f4d43 0%,
-    #2f4d43 40%,
-    #e9a52c 46%,
-    #fff3c4 50%,
-    #e9a52c 54%,
-    #2f4d43 60%,
-    #2f4d43 100%
-  );
-  background-size: 320% 100%;
-  color: transparent;
+  color: #2f4d43;
   font-family: var(--font-serif);
   font-size: clamp(3.6rem, 8vw, 6.35rem);
   font-optical-sizing: auto;
@@ -149,40 +127,8 @@
     "opsz" 72,
     "SOFT" 62;
   font-weight: 420;
-  -webkit-background-clip: text;
   letter-spacing: -0.045em;
   line-height: 0.94;
-  padding-inline: 0.06em;
-}
-
-@keyframes sign-surge {
-  0% {
-    background-position: 100% 0;
-  }
-
-  55%,
-  100% {
-    background-position: 0% 0;
-  }
-}
-
-@keyframes sign-flicker {
-  0%,
-  100% {
-    filter: drop-shadow(0 0 0.4rem rgb(242 180 60 / 0.28));
-  }
-
-  62% {
-    filter: drop-shadow(0 0 0.9rem rgb(242 180 60 / 0.6));
-  }
-
-  63% {
-    filter: drop-shadow(0 0 0.2rem rgb(242 180 60 / 0.15));
-  }
-
-  64% {
-    filter: drop-shadow(0 0 1rem rgb(242 180 60 / 0.65));
-  }
 }
 
 .signTagline {
@@ -213,7 +159,7 @@
 }
 
 .synapseStem {
-  animation: stem-current 0.9s linear infinite;
+  animation: stem-current 2.6s linear infinite;
   background: repeating-linear-gradient(
     to bottom,
     var(--circuit-current-hot) 0 4px,
@@ -242,8 +188,8 @@
   border: 2px solid #3f6055;
   border-radius: 999px;
   box-shadow:
-    0 0 0 4px rgb(242 180 60 / 0.18),
-    0 0 1.1rem rgb(242 180 60 / 0.7);
+    0 0 0 3px rgb(242 180 60 / 0.14),
+    0 0 0.6rem rgb(242 180 60 / 0.4);
   height: 1.15rem;
   margin-top: -1px;
   width: 1.15rem;
@@ -255,7 +201,7 @@
 
 .synapse[data-bounce="true"] .synapseStem {
   animation:
-    stem-current 0.9s linear infinite,
+    stem-current 2.6s linear infinite,
     stem-stretch 620ms cubic-bezier(0.3, 0.7, 0.4, 1);
 }
 
@@ -325,7 +271,7 @@
 }
 
 .journeyPath :global(.circuitFlow) {
-  animation: circuit-flow 0.8s linear infinite;
+  animation: circuit-flow 2.6s linear infinite;
   stroke: var(--circuit-current-hot);
 }
 
@@ -510,7 +456,7 @@
     inset 0 -0.35rem 0 rgb(0 0 0 / 0.18),
     0 1.6rem 2.6rem -1.6rem rgb(34 52 45 / 0.65);
   margin-inline: auto;
-  max-width: 30rem;
+  max-width: 22rem;
   padding: clamp(0.7rem, 1.4vw, 1rem) clamp(0.7rem, 1.4vw, 1rem) clamp(1.5rem, 2.4vw, 1.9rem);
   position: relative;
 }
@@ -618,26 +564,30 @@
 
 .tvHum {
   background: no-repeat center / 100% 100%
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 60'%3E%3Cpath d='M5 2c-4 4 4 8 0 12s4 8 0 12 4 8 0 12 4 8 0 12' fill='none' stroke='%236f887d' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
-  height: 32%;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 60'%3E%3Cpath d='M5 2c-4 4 4 8 0 12s4 8 0 12 4 8 0 12 4 8 0 12' fill='none' stroke='%236f887d' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  height: 58%;
   opacity: 0;
   position: absolute;
-  top: 34%;
+  top: 21%;
   transition: opacity 400ms ease;
-  width: 0.65rem;
+  width: 1.15rem;
 }
 
 .tvHumLeft {
-  left: -1.35rem;
+  left: -2rem;
 }
 
 .tvHumRight {
-  right: -1.35rem;
+  right: -2rem;
 }
 
 /* Powered on: the bulb has received current. */
 .preview[data-powered="true"] .tvPicture {
   animation: crt-on 760ms cubic-bezier(0.2, 0.75, 0.25, 1) 240ms forwards;
+}
+
+.preview[data-powered="false"] .tvPicture {
+  animation: crt-off 420ms cubic-bezier(0.55, 0, 0.8, 0.3) forwards;
 }
 
 .preview[data-powered="true"] .tvFlash {
@@ -694,6 +644,26 @@
   100% {
     opacity: 0;
     transform: translate(-50%, -50%) scaleX(1) scaleY(30);
+  }
+}
+
+@keyframes crt-off {
+  0% {
+    filter: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  55% {
+    filter: brightness(2.4) saturate(0);
+    opacity: 1;
+    transform: scale(1, 0.01);
+  }
+
+  100% {
+    filter: brightness(3);
+    opacity: 0;
+    transform: scale(0, 0.004);
   }
 }
 
@@ -843,17 +813,18 @@
 
 .previewDetails {
   align-items: stretch;
-  column-gap: 1rem;
+  column-gap: 1.25rem;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 38ch) auto;
+  justify-content: start;
   margin-top: 1rem;
 }
 
 .previewIntroduction {
   color: #596961;
-  font-size: 0.96rem;
+  font-size: clamp(1.05rem, 1.4vw, 1.18rem);
   line-height: 1.6;
-  max-width: 34ch;
+  max-width: 38ch;
 }
 
 .metadata {
@@ -888,7 +859,7 @@
   font-weight: 760;
   gap: 0.6rem;
   justify-content: center;
-  margin-top: 1.3rem;
+  margin-top: 0.85rem;
   min-height: 44px;
   padding: 0.55rem 0.05rem;
   transition:
@@ -963,7 +934,7 @@
   }
 
   .tv {
-    max-width: 34rem;
+    max-width: 24rem;
   }
 
   .bulb {
@@ -1082,7 +1053,6 @@
   }
 
   .signCurrentSlow,
-  .signCurrentFast,
   .signTitle,
   .synapseStem,
   .synapse[data-bounce="true"] .synapseNode,
@@ -1123,7 +1093,6 @@
 }
 
 :global([data-reduced-motion="true"]) .signCurrentSlow,
-:global([data-reduced-motion="true"]) .signCurrentFast,
 :global([data-reduced-motion="true"]) .signTitle,
 :global([data-reduced-motion="true"]) .synapseStem,
 :global([data-reduced-motion="true"]) .synapseNode,

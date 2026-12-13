@@ -30,7 +30,8 @@ function clamp(value: number, min: number, max: number) {
  * Draws the storybook "circuit": a dashed wire that starts at the synapse under the
  * Stories sign and snakes around alternating sides of the page, touching a bulb beside
  * every story. Scrolling sends current along the wire; when it reaches a bulb, that row
- * is marked `data-powered="true"` so its bulb lights and its TV switches on.
+ * is marked `data-powered="true"` so its bulb lights and its TV switches on; when the
+ * current draws back past it, the row is marked `"false"` and both switch off again.
  */
 export function StoryJourneyPath({ className, layoutKey, markerClassName }: StoryJourneyPathProps) {
   const maskId = `story-circuit-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
@@ -216,9 +217,14 @@ export function StoryJourneyPath({ className, layoutKey, markerClassName }: Stor
 
       const rowElements = rows();
       bulbLengths.forEach((length, index) => {
-        if (displayed >= length - 2 && !powered.has(index)) {
+        const reached = displayed >= length - 2;
+        if (reached && !powered.has(index)) {
           powered.add(index);
           rowElements[index]?.setAttribute("data-powered", "true");
+        } else if (!reached && powered.has(index)) {
+          // Current has drawn back past this bulb: it goes dark and the TV switches off.
+          powered.delete(index);
+          rowElements[index]?.setAttribute("data-powered", "false");
         }
       });
       litStubRef.current?.setAttribute(
@@ -247,7 +253,7 @@ export function StoryJourneyPath({ className, layoutKey, markerClassName }: Stor
         lastFrameTime = 0;
       } else {
         // Current travels at a steady pace, catching up faster when it falls far behind.
-        const speed = Math.min(3200, 700 + Math.abs(difference) * 3);
+        const speed = Math.min(1100, 260 + Math.abs(difference) * 0.9);
         const step = Math.min(Math.abs(difference), speed * elapsed);
         displayed += Math.sign(difference) * step;
         lastFrameTime = time;

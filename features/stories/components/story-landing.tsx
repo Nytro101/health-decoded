@@ -264,13 +264,6 @@ export function StoryLanding() {
                 rx="18"
                 width="100%"
               />
-              <rect
-                className={styles.signCurrentFast}
-                height="100%"
-                pathLength="100"
-                rx="18"
-                width="100%"
-              />
             </svg>
             <h1 className={styles.signTitle}>Stories</h1>
             <p className={styles.signTagline}>Real-life moments with Type 2 diabetes.</p>
