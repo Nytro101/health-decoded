@@ -26,53 +26,48 @@ const stories = [
   devonNumberScreenStory,
 ];
 
-test("the landing hierarchy has one feature and a continuous editorial story journey", () => {
+test("the landing is one electric circuit from the Stories sign through every story", () => {
   assert.match(landing, /variant="featured"/);
   assert.match(landing, /"row" : "row-reverse"/);
   assert.match(landing, /getRecommendedStorySlug/);
   assert.match(landing, /recommendedProgress\.status === "in-progress"/);
   assert.match(landing, /StoryJourneyPath/);
   assert.match(landing, /markerClassName=\{styles\.journeyMarker\}/);
+  assert.match(landing, /data-circuit-synapse/);
+  assert.match(landing, /data-circuit-row/);
+  assert.match(landing, /data-circuit-bulb/);
+  assert.match(landing, /className=\{styles\.tv\}/);
   assert.match(journeyPath, /getPointAtLength/);
   assert.match(journeyPath, /requestAnimationFrame/);
   assert.match(journeyPath, /ResizeObserver/);
   assert.match(journeyPath, /addEventListener\("scroll"/);
   assert.match(journeyPath, /document\.documentElement\.scrollHeight - window\.innerHeight/);
+  assert.match(journeyPath, /setAttribute\("data-powered", "true"\)/);
+  assert.match(journeyPath, /setAttribute\("data-bounce", "true"\)/);
   assert.doesNotMatch(journeyPath, /data-journey-obstacle|intersectsContent/);
   assert.doesNotMatch(landing, /data-journey-obstacle/);
   assert.match(landingStyles, /\.journeyMarker \{[\s\S]*z-index: 0/);
-  assert.match(journeyPath, /M500 15C470 155/);
-  assert.match(journeyPath, /s55 245 30 443-55 250-30 469/);
   assert.match(
     landingStyles,
-    /\.featured \{[\s\S]*grid-template-areas: "art \. copy"[\s\S]*clamp\(10rem, 16vw, 12rem\)/,
+    /\.featured,\n\.row-reverse \{[\s\S]*grid-template-areas: "copy art bulb"/,
   );
-  assert.match(landingStyles, /\.row \{[\s\S]*grid-template-areas: "art \. copy"/);
-  assert.match(landingStyles, /\.row-reverse \{[\s\S]*grid-template-areas: "copy \. art"/);
+  assert.match(landingStyles, /\.row \{[\s\S]*grid-template-areas: "bulb art copy"/);
+  assert.match(
+    landingStyles,
+    /\.preview\[data-powered="true"\] \.tvPicture \{[\s\S]*animation: crt-on/,
+  );
+  assert.match(landingStyles, /\.synapse\[data-bounce="true"\] \.synapseNode/);
+  assert.match(landingStyles, /@keyframes sign-current/);
   assert.doesNotMatch(landingStyles, /\.previewBody \{[^}]*box-shadow:/);
   assert.doesNotMatch(landingStyles, /\.illustration \{[^}]*box-shadow:/);
   assert.match(landingStyles, /\.journey \{[\s\S]*padding-bottom: clamp\(4rem, 7vw, 6rem\)/);
-  assert.match(landingStyles, /\.featured[\s\S]*grid-template-columns/);
-  assert.match(
-    landingStyles,
-    /\.row \.previewBody \{[\s\S]*padding-left: clamp\(1\.5rem, 2\.5vw, 2\.25rem\)/,
-  );
-  assert.match(
-    landingStyles,
-    /\.row-reverse \.previewBody \{[\s\S]*padding-right: clamp\(1\.5rem, 2\.5vw, 2\.25rem\)/,
-  );
   assert.match(landingStyles, /\.storyImage \{[\s\S]*max-height: 27rem/);
-  assert.match(landingStyles, /\.featured \{[\s\S]*min-height: clamp\(23rem, 40vw, 27rem\)/);
-  assert.match(landingStyles, /\.featured \.previewBody \{[\s\S]*align-self: center/);
   assert.match(landing, /data-story=\{story\.slug\}/);
-  assert.match(landingStyles, /\.storyRows \{[\s\S]*gap: clamp\(4\.5rem, 8vw, 7rem\)/);
-  assert.match(landingStyles, /\.moreStories \{[\s\S]*margin-top: clamp\(1\.75rem, 3vw, 2\.5rem\)/);
-  assert.doesNotMatch(landingStyles, /\.storyRows > div \{[\s\S]*border-top/);
+  assert.doesNotMatch(landingStyles, /\.storyRows > div \{[^}]*border-top/);
 });
 
 test("generated raster artwork replaces code-drawn landing illustrations", async () => {
   for (const asset of [
-    "stories-hero-illustration.webp",
     "marcus-parking-lot-illustration.png",
     "asha-sunday-dinner-illustration.webp",
     "nora-prescription-bag-illustration.webp",
@@ -86,10 +81,9 @@ test("generated raster artwork replaces code-drawn landing illustrations", async
   assert.match(landing, /alt=""/);
   assert.doesNotMatch(landing, /StorySketch|StoriesHeroSketch/);
   assert.match(journeyPath, /aria-hidden="true"/);
-  assert.match(journeyPath, /strokeDasharray="2 12"/);
+  assert.match(journeyPath, /strokeDasharray="9 9"/);
   assert.match(landingStyles, /\.journeyPath \{[\s\S]*pointer-events: none/);
   assert.match(landingStyles, /\.storyImage \{[\s\S]*object-fit: contain/);
-  assert.match(landingStyles, /\.row-reverse \{[\s\S]*grid-template-areas: "copy \. art"/);
   assert.doesNotMatch(landing, /story\.imagePath/);
 });
 

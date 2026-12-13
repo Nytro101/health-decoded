@@ -108,7 +108,7 @@ test("loading feedback is concise and respects reduced motion", () => {
 test("story landing typography and action focus remain readable", () => {
   assert.doesNotMatch(landing, /replace\(" to ", "[\u2013\u2014]"\)/);
   assert.match(landingStyles, /\.storyAction:focus-visible/);
-  assert.match(landingStyles, /\.intro h1[\s\S]*letter-spacing: -0\.045em/);
+  assert.match(landingStyles, /\.signTitle \{[^}]*letter-spacing: -0\.045em/);
 });
 
 test("story UI and authored copy contain no en dash, em dash, or ellipsis characters", () => {

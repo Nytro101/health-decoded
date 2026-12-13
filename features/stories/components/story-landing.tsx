@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Check, Clock3 } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Clock3 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -105,6 +105,26 @@ function StoryStatus({ progress, story }: { progress: PreviewState; story: Inter
   return <span>New</span>;
 }
 
+function StoryBulb() {
+  return (
+    <svg aria-hidden="true" className={styles.bulbIcon} focusable="false" viewBox="-14 -14 68 80">
+      <g className={styles.bulbRays}>
+        <path d="M20 -11v7M-6 19h-7M46 19h7M1.6 0.6l-5-5M38.4 0.6l5-5M2 35l-5 4.5M38 35l5 4.5" />
+      </g>
+      <path
+        className={styles.bulbGlass}
+        d="M20 3C10.6 3 4 10 4 19c0 6.3 3.3 10.4 6.4 13.7 2 2.1 3.1 4.3 3.4 7.3h12.4c.3-3 1.4-5.2 3.4-7.3C32.7 29.4 36 25.3 36 19 36 10 29.4 3 20 3Z"
+      />
+      <path className={styles.bulbFilament} d="M16 40v-8l2.2-5.5 1.8 3.5 1.8-3.5L24 32v8" />
+      <path
+        className={styles.bulbBase}
+        d="M13.5 41h13v4h-13zM14 45h12v4H14zM16.5 49h7l-1.4 4h-4.2z"
+      />
+      <path className={styles.bulbLead} d="M20 53v13" />
+    </svg>
+  );
+}
+
 function StoryPreview({
   progress,
   story,
@@ -114,7 +134,9 @@ function StoryPreview({
   story: InteractiveStory;
   variant: "featured" | "row" | "row-reverse";
 }) {
-  const timeLabel = (story.estimatedTimeLabel ?? "5 to 7 minutes").replace(" minutes", " min");
+  const timeLabel = (story.estimatedTimeLabel ?? "5 to 7 minutes")
+    .replace(/^About /, "")
+    .replace(" minutes", " min");
   const lessonLabel = story.relatedLessonLabel ?? "Lesson 1";
   const action = actionByStatus[progress.status];
   const storyHref =
@@ -124,37 +146,55 @@ function StoryPreview({
   return (
     <article
       className={`${styles.preview} ${styles[variant]}`}
+      data-circuit-row
+      data-side={variant === "row" ? "left" : "right"}
       data-story={story.slug}
       data-theme={story.visualTheme}
     >
       <div className={styles.illustration}>
-        {illustration ? (
-          <Image
-            alt=""
-            aria-hidden="true"
-            className={styles.storyImage}
-            height={illustration.height}
-            sizes="(max-width: 960px) 90vw, 42vw"
-            src={illustration.src}
-            width={illustration.width}
-          />
-        ) : null}
+        <div className={styles.tv}>
+          <span aria-hidden="true" className={`${styles.tvHum} ${styles.tvHumLeft}`} />
+          <span aria-hidden="true" className={`${styles.tvHum} ${styles.tvHumRight}`} />
+          <div className={styles.tvScreen}>
+            <div className={styles.tvPicture}>
+              {illustration ? (
+                <Image
+                  alt=""
+                  aria-hidden="true"
+                  className={styles.storyImage}
+                  height={illustration.height}
+                  sizes="(max-width: 960px) 90vw, 34vw"
+                  src={illustration.src}
+                  width={illustration.width}
+                />
+              ) : null}
+            </div>
+            <span aria-hidden="true" className={styles.tvFlash} />
+            <span aria-hidden="true" className={styles.tvGlass} />
+          </div>
+          <span aria-hidden="true" className={styles.tvLed} />
+        </div>
       </div>
 
       <div className={styles.previewBody}>
         <div className={styles.previewMain}>
           <p className={styles.topic}>{story.topic}</p>
           <h3>{story.title}</h3>
-          <p className={styles.previewIntroduction}>{story.introduction}</p>
         </div>
 
-        <div className={styles.metadata}>
-          <span>
-            <Clock3 aria-hidden="true" size={16} />
-            {timeLabel}
-          </span>
-          <span>{lessonLabel}</span>
-          <StoryStatus progress={progress} story={story} />
+        <div className={styles.previewDetails}>
+          <p className={styles.previewIntroduction}>{story.introduction}</p>
+          <div className={styles.metadata}>
+            <span>
+              <Clock3 aria-hidden="true" size={16} />
+              {timeLabel}
+            </span>
+            <span>
+              <BookOpen aria-hidden="true" size={16} />
+              {lessonLabel}
+            </span>
+            <StoryStatus progress={progress} story={story} />
+          </div>
         </div>
 
         <Link
@@ -166,6 +206,10 @@ function StoryPreview({
           <ArrowRight aria-hidden="true" size={18} />
         </Link>
       </div>
+
+      <span aria-hidden="true" className={styles.bulb} data-circuit-bulb>
+        <StoryBulb />
+      </span>
     </article>
   );
 }
@@ -208,28 +252,41 @@ export function StoryLanding() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.intro}>
-        <div className={styles.introCopy}>
-          <p className={styles.eyebrow}>Illustrated stories</p>
-          <h1>Stories</h1>
-          <p>Real-life moments with Type 2 diabetes.</p>
-        </div>
-        <div className={styles.heroIllustration}>
-          <Image
-            alt=""
-            aria-hidden="true"
-            className={styles.heroImage}
-            height={809}
-            priority
-            sizes="(max-width: 672px) 100vw, 62vw"
-            src="/stories/landing/stories-hero-illustration.webp"
-            width={1942}
-          />
-        </div>
-      </header>
-
       <div className={styles.journey}>
-        <StoryJourneyPath className={styles.journeyPath} markerClassName={styles.journeyMarker} />
+        <header className={styles.intro}>
+          <p className={styles.eyebrow}>Illustrated stories</p>
+          <div className={styles.sign}>
+            <svg aria-hidden="true" className={styles.signCurrent} focusable="false">
+              <rect
+                className={styles.signCurrentSlow}
+                height="100%"
+                pathLength="100"
+                rx="18"
+                width="100%"
+              />
+              <rect
+                className={styles.signCurrentFast}
+                height="100%"
+                pathLength="100"
+                rx="18"
+                width="100%"
+              />
+            </svg>
+            <h1 className={styles.signTitle}>Stories</h1>
+            <p className={styles.signTagline}>Real-life moments with Type 2 diabetes.</p>
+            <span aria-hidden="true" className={styles.signTerminal} />
+          </div>
+          <span aria-hidden="true" className={styles.synapse} data-circuit-synapse>
+            <span className={styles.synapseStem} />
+            <span className={styles.synapseNode} data-circuit-synapse-node />
+          </span>
+        </header>
+
+        <StoryJourneyPath
+          className={styles.journeyPath}
+          layoutKey={orderedSlugs.join("|")}
+          markerClassName={styles.journeyMarker}
+        />
 
         {recommendedStory && recommendedProgress ? (
           <section
@@ -254,10 +311,9 @@ export function StoryLanding() {
         ) : null}
 
         <section aria-labelledby="more-stories-heading" className={styles.moreStories}>
-          <header className={`${styles.sectionHeading} ${styles.moreHeading}`}>
-            <p>More stories</p>
-            <h2 id="more-stories-heading">More moments</h2>
-          </header>
+          <h2 className={styles.visuallyHidden} id="more-stories-heading">
+            More stories
+          </h2>
           <div className={styles.storyRows}>
             {remainingStories.map((story, index) => (
               <div id={`${story.slug}-story`} key={story.slug}>
