@@ -63,6 +63,10 @@ const illustrationByStorySlug: Record<string, { height: number; src: string; wid
   },
 };
 
+/** A hand-drawn cloud; its lowest point (300, 289) is where the synapse wire hangs. */
+const CLOUD_PATH =
+  "M112 252C58 254 26 214 44 180 18 158 26 106 72 100 70 54 122 28 166 50 190 14 252 4 290 36 322 4 392 6 416 46 458 24 522 40 526 92 576 102 590 152 560 182 582 222 544 264 494 256 470 286 410 290 380 270 352 292 250 292 220 270 190 290 130 286 112 252Z";
+
 type PreviewState = {
   status: StoryPreviewStatus;
   scene: number;
@@ -256,16 +260,31 @@ export function StoryLanding() {
         <header className={styles.intro}>
           <p className={styles.eyebrow}>Illustrated stories</p>
           <div className={styles.sign}>
-            <svg aria-hidden="true" className={styles.signCurrent} focusable="false">
-              <rect
-                className={styles.signCurrentSlow}
-                height="100%"
-                pathLength="100"
-                rx="18"
-                width="100%"
+            <svg
+              aria-hidden="true"
+              className={styles.signCloud}
+              focusable="false"
+              preserveAspectRatio="none"
+              viewBox="0 0 600 300"
+            >
+              <path className={styles.signCloudFill} d={CLOUD_PATH} />
+              <path
+                className={styles.signCloudStitch}
+                d={CLOUD_PATH}
+                transform="translate(30 15) scale(0.9)"
               />
+              <path className={styles.signCurrentSlow} d={CLOUD_PATH} pathLength="100" />
             </svg>
             <h1 className={styles.signTitle}>Stories</h1>
+            <svg
+              aria-hidden="true"
+              className={styles.signFlourish}
+              focusable="false"
+              viewBox="0 0 220 18"
+            >
+              <path d="M4 11c22-8 40-8 58 0s38 8 56 0 38-8 56 0 30 6 42 1" />
+              <circle cx="110" cy="10" r="3" />
+            </svg>
             <p className={styles.signTagline}>Real-life moments with Type 2 diabetes.</p>
             <span aria-hidden="true" className={styles.signTerminal} />
           </div>
@@ -287,14 +306,11 @@ export function StoryLanding() {
             className={styles.featuredSection}
             id="recommended-story"
           >
-            <header className={styles.sectionHeading}>
-              <p>{recommendedProgress.status === "in-progress" ? "Continue" : "Recommended"}</p>
-              <h2 id="recommended-story-heading">
-                {recommendedProgress.status === "in-progress"
-                  ? "Pick up where you left off"
-                  : "A moment to begin with"}
-              </h2>
-            </header>
+            <h2 className={styles.visuallyHidden} id="recommended-story-heading">
+              {recommendedProgress.status === "in-progress"
+                ? "Continue: pick up where you left off"
+                : "Recommended: a moment to begin with"}
+            </h2>
             <StoryPreview
               progress={recommendedProgress}
               story={recommendedStory}
