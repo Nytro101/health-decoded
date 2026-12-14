@@ -372,7 +372,7 @@
   position: relative;
 }
 
-/* The coiled trunk the phases branch off (drawn by RoughCoil). */
+/* The coiled trunk the phases branch off (drawn by TreeCoil). */
 .treeWrap {
   --trunk: 0.85rem;
 
@@ -389,7 +389,7 @@
 }
 
 .trunk {
-  left: calc(var(--trunk) - 6px);
+  left: calc(var(--trunk) - 3px);
 }
 
 .trunk svg,
@@ -402,11 +402,13 @@
   animation: phase-arrive 420ms var(--ease-standard, ease) both;
 }
 
-/* A curved branch arrow (RoughArrow) from the trunk to a phase or lesson. */
+/* A branch arrow (TreeArrow) from the trunk to a phase or lesson. Its drop
+   sits on the trunk line, 3px in from its left edge. */
 .branch {
   align-self: center;
   flex: none;
-  height: 1.05rem;
+  height: 26px;
+  margin-left: -3px;
   overflow: visible;
   width: 2.75rem;
 }
@@ -541,7 +543,7 @@
 }
 
 .subTrunk {
-  left: calc(var(--sub-trunk) - 6px);
+  left: calc(var(--sub-trunk) - 3px);
 }
 
 .lessonList {
@@ -738,7 +740,6 @@
   }
   100% {
     opacity: 0;
-    transform: translateY(-6px);
   }
 }
 

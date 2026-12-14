@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import sketch from "@/features/journeys/components/journey-sketch.module.css";
 import styles from "@/features/progress/components/journey-progress-experience.module.css";
-import { RoughArrow, RoughCoil } from "@/features/progress/components/rough-tree-lines";
+import { TreeArrow, TreeCoil } from "@/features/progress/components/tree-lines";
 import type {
   CompletedLessonHistoryEntry,
   ProgressMilestone,
@@ -183,7 +183,7 @@ function LessonRow({
   const canOpen = milestone.state !== "locked";
   const content = (
     <>
-      <RoughArrow className={styles.branch} group="lesson" />
+      <TreeArrow className={styles.branch} group="lesson" />
       <span className={styles.lessonCopy}>
         <span className={cn(styles.lessonTitle, !canOpen && styles.quiet)}>
           <span className={styles.lessonDay}>Day {milestone.dayNumber}</span>
@@ -394,7 +394,7 @@ export function JourneyProgressExperience({
         </div>
 
         <div className={styles.treeWrap}>
-          <RoughCoil className={styles.trunk} group="phase" />
+          <TreeCoil className={styles.trunk} group="phase" />
           <ol className={styles.tree}>
             {phases.map((phase, index) => {
               const phaseMilestones = data.milestones.filter(
@@ -424,7 +424,7 @@ export function JourneyProgressExperience({
                     onClick={() => setOpenPhase(open ? 0 : phase.number)}
                     type="button"
                   >
-                    <RoughArrow className={styles.branch} group="phase" />
+                    <TreeArrow className={styles.branch} group="phase" />
                     <span className={styles.phaseNumber}>
                       {phaseComplete ? <Check aria-hidden="true" /> : `0${phase.number}`}
                     </span>
@@ -440,7 +440,7 @@ export function JourneyProgressExperience({
                   <div className={styles.phaseReveal} data-open={open ? "true" : "false"}>
                     <div>
                       <div className={styles.lessonWrap}>
-                        <RoughCoil className={styles.subTrunk} group="lesson" />
+                        <TreeCoil className={styles.subTrunk} group="lesson" />
                         <ol className={styles.lessonList} id={`learning-phase-${phase.number}`}>
                           {phaseMilestones.map((milestone) => (
                             <LessonRow
