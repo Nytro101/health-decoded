@@ -98,7 +98,9 @@ export default async function JourneyPage({
   const nextStepSelection = nextStep.ok ? nextStep.data : fallbackNextStepForJourney(journey.data);
   const supportTools = (
     <section aria-labelledby="journey-tools" className="motion-reveal space-y-6">
-      <SketchSectionHeader id="journey-tools">Support for what&apos;s next.</SketchSectionHeader>
+      <SketchSectionHeader id="journey-tools" tone="sage">
+        Support for what&apos;s next.
+      </SketchSectionHeader>
       <div className="grid gap-8 px-1 sm:grid-cols-[1fr_auto_1fr] sm:gap-10 sm:px-4">
         <section aria-labelledby="journey-tools-learning">
           <h3
@@ -184,7 +186,9 @@ export default async function JourneyPage({
 
   const thisWeek = (
     <section aria-labelledby="journey-this-week" className="motion-reveal space-y-6">
-      <SketchSectionHeader id="journey-this-week">This week</SketchSectionHeader>
+      <SketchSectionHeader id="journey-this-week" tone="ochre">
+        This week
+      </SketchSectionHeader>
       <div className="grid items-stretch gap-6 lg:grid-cols-[minmax(17rem,0.8fr)_minmax(0,1.6fr)] lg:gap-10">
         {learningStreak.ok ? <LearningStreakPanel streak={learningStreak.data} /> : null}
         {week.ok ? <JourneyWeekActivity week={week.data} /> : null}

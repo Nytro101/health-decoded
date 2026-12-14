@@ -354,7 +354,7 @@ export function JourneyProgressExperience({
               </span>
               <Link
                 aria-label={`Continue day ${currentLesson.dayNumber}: ${currentLesson.lessonTitle}`}
-                className={styles.pillLink}
+                className={cn(styles.pillLink, styles.pillPrimary)}
                 href={`/lessons/${currentLesson.dayNumber}`}
               >
                 Continue

@@ -5,7 +5,15 @@
   --progress-ink: var(--sketch-ink, #3f352f);
   --progress-soft: var(--sketch-soft, rgb(63 53 47 / 0.55));
   --progress-faint: var(--sketch-faint, rgb(63 53 47 / 0.28));
-  --progress-warm: #c97b4f;
+  --progress-warm: var(--accent-warm, #b96c55);
+  --progress-warm-tint: #f6e4db;
+  /* Deeper terracotta for filled buttons and small text (contrast above 4.5:1). */
+  --progress-warm-strong: #a65a44;
+  --progress-warm-text: #9c523d;
+  --progress-sage: var(--success, #6f947a);
+  --progress-sage-tint: #e5ece4;
+  --progress-ochre: var(--warning, #c28a49);
+  --progress-ochre-tint: #f7ead6;
   --progress-paper: #fffaf2;
 
   color: var(--progress-ink);
@@ -17,12 +25,12 @@
 
 .overview {
   align-items: center;
-  background: color-mix(in srgb, var(--progress-paper) 72%, transparent);
+  background: color-mix(in srgb, var(--progress-paper) 85%, transparent);
   border: 2px solid var(--progress-ink);
   border-radius: 2.25rem;
   box-shadow:
-    0 0 0 6px color-mix(in srgb, var(--progress-paper) 72%, transparent),
-    0 0 0 7.5px var(--progress-faint);
+    0 0 0 6px color-mix(in srgb, var(--progress-sage-tint) 80%, transparent),
+    0 0 0 7.5px color-mix(in srgb, var(--progress-sage) 45%, transparent);
   display: grid;
   gap: clamp(1.25rem, 3vw, 2.5rem);
   grid-template-columns: auto minmax(0, 1fr);
@@ -52,12 +60,12 @@
 }
 
 .ringTrack {
-  stroke: color-mix(in srgb, var(--progress-ink) 12%, transparent);
+  stroke: var(--progress-sage-tint);
   stroke-width: 9;
 }
 
 .ringValue {
-  stroke: var(--progress-ink);
+  stroke: var(--progress-sage);
   stroke-dasharray: 100 100;
   stroke-linecap: round;
   stroke-width: 9;
@@ -65,6 +73,7 @@
 }
 
 .ringNumber {
+  color: var(--progress-ink);
   font-family: var(--font-serif);
   font-size: clamp(2.1rem, 4.5vw, 2.85rem);
   line-height: 1;
@@ -131,7 +140,8 @@
 
 .xpNumber {
   align-items: center;
-  border: 2px solid var(--progress-ink);
+  background: var(--progress-ochre-tint);
+  border: 2px solid var(--progress-ochre);
   border-radius: 999px;
   display: inline-flex;
   font-family: var(--font-serif);
@@ -177,7 +187,7 @@
 }
 
 .progressValue {
-  background: var(--progress-ink);
+  background: var(--progress-sage);
   display: block;
   height: 100%;
   transform-origin: left center;
@@ -208,7 +218,18 @@
 }
 
 .pillLink:hover {
-  background: #f6e7d6;
+  background: var(--progress-warm-tint);
+}
+
+/* The main call to action: filled in the app's terracotta. */
+.pillPrimary {
+  background: var(--progress-warm-strong);
+  border-color: var(--progress-warm-strong);
+  color: var(--accent-warm-foreground, #fffaf3);
+}
+
+.pillPrimary:hover {
+  background: color-mix(in srgb, var(--progress-warm-strong) 85%, #3f352f);
 }
 
 .pillLink:hover svg {
@@ -239,6 +260,7 @@
 }
 
 .continueEyebrow {
+  color: var(--progress-warm-text);
   display: inline-block;
   font-size: 0.85rem;
   font-weight: 600;
@@ -288,12 +310,14 @@
 }
 
 .continueTime svg {
+  color: var(--progress-warm);
   height: 1.1rem;
   width: 1.1rem;
 }
 
 .phaseCompletion {
-  border: 2px solid var(--progress-ink);
+  background: var(--progress-sage-tint);
+  border: 2px solid var(--progress-sage);
   border-radius: 1rem;
   display: grid;
   gap: 0.6rem;
@@ -433,8 +457,15 @@
 }
 
 .phase[data-state="completed"] .phaseNumber {
-  background: var(--progress-ink);
+  background: var(--progress-sage);
+  border-color: var(--progress-sage);
   color: var(--progress-paper);
+}
+
+.phase[data-state="current"] .phaseNumber {
+  background: var(--progress-warm-tint);
+  border-color: var(--progress-warm);
+  color: var(--progress-warm-text);
 }
 
 .phaseHeadingCopy {
@@ -460,7 +491,7 @@
 }
 
 .phaseMeta em {
-  color: var(--progress-ink);
+  color: var(--progress-warm-text);
   font-style: normal;
   font-weight: 600;
   text-decoration: underline;
@@ -537,7 +568,7 @@
 }
 
 .lessonLink:hover {
-  background: color-mix(in srgb, var(--progress-paper) 75%, transparent);
+  background: color-mix(in srgb, var(--progress-warm-tint) 60%, transparent);
 }
 
 .lessonLink:focus-visible {
@@ -596,8 +627,21 @@
 }
 
 .lessonMarker[data-state="completed"] {
-  background: var(--progress-ink);
+  background: var(--progress-sage);
+  border-color: var(--progress-sage);
   color: var(--progress-paper);
+}
+
+.lessonMarker[data-state="current"] {
+  background: var(--progress-warm);
+  border-color: var(--progress-warm);
+  color: var(--progress-paper);
+}
+
+.lessonMarker[data-state="available"] {
+  background: var(--progress-ochre-tint);
+  border-color: var(--progress-ochre);
+  color: var(--progress-ochre);
 }
 
 .lessonMarker[data-state="locked"] {

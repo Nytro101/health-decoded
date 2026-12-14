@@ -34,7 +34,9 @@ export function LearningStreakPanel({ streak }: { streak: LearningStreak }) {
       aria-labelledby="learning-streak-heading"
       className={`${styles.ink} ${styles.box} flex h-full flex-col p-5 text-[#3f352f] sm:p-6`}
     >
-      <p className="text-sm font-bold uppercase tracking-[0.14em]">Learning streak</p>
+      <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#8a5a26]">
+        Learning streak
+      </p>
       <div className="mt-3 flex items-center gap-3">
         <StreakFlame active={streak.isStreakActive} />
         <h3

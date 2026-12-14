@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
@@ -10,15 +10,13 @@ const [page, styles, journeyStyles, experience] = await Promise.all([
   read("features/progress/components/journey-progress-experience.tsx"),
 ]);
 
-test("progress uses the generated artwork as a decorative responsive background", async () => {
-  await access(new URL("../public/progress/progress-background-v1.png", import.meta.url));
-  assert.match(styles, /url\("\/progress\/progress-background-v1\.png"\)/);
+test("progress uses a soft, original doodled backdrop like Journey", async () => {
+  const artwork = new URL("../public/progress/progress-page-background-v2.webp", import.meta.url);
+  assert.ok((await stat(artwork)).size < 250_000);
+  assert.match(styles, /url\("\/progress\/progress-page-background-v2\.webp"\)/);
   assert.match(styles, /background-position:\s*center top/);
   assert.match(styles, /background-repeat:\s*repeat-y/);
-  assert.match(styles, /--progress-art-height:\s*56\.28vw/);
-  assert.match(styles, /background-size:\s*100% var\(--progress-art-height\)/);
-  assert.match(styles, /mask-repeat:\s*repeat-y/);
-  assert.match(styles, /mask-size:\s*100% var\(--progress-art-height\)/);
+  assert.match(styles, /background-size:\s*100% auto/);
   assert.doesNotMatch(page, /progressBackdrop|next\/image/);
 });
 
@@ -26,7 +24,7 @@ test("progress artwork fills the viewport without distortion or blocked interact
   assert.match(styles, /\.progressPage\s*\{[\s\S]*width:\s*100vw/);
   assert.match(styles, /\.progressPage::before\s*\{[\s\S]*inset:\s*0/);
   assert.match(styles, /\.progressPage::before\s*\{[\s\S]*pointer-events:\s*none/);
-  assert.match(styles, /\.progressContent\s*\{[\s\S]*max-width:\s*64rem/);
+  assert.match(styles, /\.progressContent\s*\{[\s\S]*max-width:\s*74rem/);
   assert.match(styles, /\.progressContent::before\s*\{[\s\S]*var\(--background\) 92%/);
   assert.doesNotMatch(styles, /background-size:\s*100% 100%/);
 });

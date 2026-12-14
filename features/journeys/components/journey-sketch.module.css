@@ -5,6 +5,15 @@
   --sketch-soft: color-mix(in srgb, #3f352f 55%, transparent);
   --sketch-faint: color-mix(in srgb, #3f352f 28%, transparent);
   --sketch-warm: var(--accent-warm, #b96c55);
+  --sketch-warm-tint: #f6e4db;
+  /* Deeper terracotta for filled buttons and small text, so contrast stays above 4.5:1. */
+  --sketch-warm-strong: #a65a44;
+  --sketch-warm-text: #9c523d;
+  --sketch-sage: var(--success, #6f947a);
+  --sketch-sage-tint: #e5ece4;
+  --sketch-ochre: var(--warning, #c28a49);
+  --sketch-ochre-tint: #f7ead6;
+  --sketch-card: color-mix(in srgb, var(--card, #fffaf3) 88%, transparent);
 }
 
 /* ---------- Greeting ---------- */
@@ -16,7 +25,7 @@
 }
 
 .greetingTitle::after {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cpath d='M0 5 Q 6 0 12 5 T 24 5' fill='none' stroke='%233f352f' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cpath d='M0 5 Q 6 0 12 5 T 24 5' fill='none' stroke='%23b96c55' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")
     repeat-x left center / 24px 10px;
   bottom: -0.35rem;
   content: "";
@@ -55,6 +64,18 @@
   transform: rotate(-0.6deg);
 }
 
+.tag[data-tone="warm"] {
+  background: var(--sketch-warm-tint);
+}
+
+.tag[data-tone="ochre"] {
+  background: var(--sketch-ochre-tint);
+}
+
+.tag[data-tone="sage"] {
+  background: var(--sketch-sage-tint);
+}
+
 .rule {
   border-top: 2.5px dotted var(--sketch-ink);
   flex: 1;
@@ -64,6 +85,7 @@
 /* ---------- Dashed boxes and dividers ---------- */
 
 .box {
+  background: var(--sketch-card);
   border: 2px solid var(--sketch-ink);
   border-radius: 6px;
 }
@@ -123,20 +145,20 @@
 }
 
 .wavyLine {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8' viewBox='0 0 20 8'%3E%3Cpath d='M0 4 Q 5 0 10 4 T 20 4' fill='none' stroke='%233f352f' stroke-opacity='.7' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8' viewBox='0 0 20 8'%3E%3Cpath d='M0 4 Q 5 0 10 4 T 20 4' fill='none' stroke='%236f947a' stroke-opacity='.85' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E")
     repeat-x left center / 20px 8px;
   height: 8px;
   width: 100%;
 }
 
 .wavyLineVertical {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='20' viewBox='0 0 8 20'%3E%3Cpath d='M4 0 Q 0 5 4 10 T 4 20' fill='none' stroke='%233f352f' stroke-opacity='.7' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='20' viewBox='0 0 8 20'%3E%3Cpath d='M4 0 Q 0 5 4 10 T 4 20' fill='none' stroke='%236f947a' stroke-opacity='.85' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E")
     repeat-y center top / 8px 20px;
   width: 8px;
 }
 
 .wavyUnderline {
-  text-decoration-color: var(--sketch-ink);
+  text-decoration-color: var(--sketch-warm);
   text-decoration-line: underline;
   text-decoration-skip-ink: none;
   text-decoration-style: wavy;
@@ -145,6 +167,7 @@
 }
 
 .plainUnderline {
+  text-decoration-color: var(--sketch-sage);
   text-decoration-line: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.25em;
@@ -154,11 +177,11 @@
 
 .continueButton {
   align-items: center;
-  background: #fffaf2;
-  border: 2px solid var(--sketch-ink);
+  background: var(--sketch-warm-strong);
+  border: 2px solid var(--sketch-warm-strong);
   border-radius: 999px 960px 999px 940px / 60px 70px 60px 66px;
   box-shadow: 2px 3px 0 var(--sketch-faint);
-  color: var(--sketch-ink);
+  color: var(--accent-warm-foreground, #fffaf3);
   display: inline-flex;
   font-family: var(--font-serif);
   font-size: 1.2rem;
@@ -172,7 +195,7 @@
 }
 
 .continueButton:hover {
-  background: #f6e7d6;
+  background: color-mix(in srgb, var(--sketch-warm-strong) 85%, #3f352f);
   box-shadow: 3px 4px 0 var(--sketch-soft);
   transform: translate(-1px, -1px);
 }
@@ -322,7 +345,9 @@
 /* ---------- This week ---------- */
 
 .freezeCount {
-  border: 2px solid var(--sketch-ink);
+  background: var(--sketch-sage-tint);
+  border: 2px solid var(--sketch-sage);
+  color: var(--sketch-ink);
   border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
   display: inline-flex;
   flex-shrink: 0;
@@ -385,7 +410,7 @@
 }
 
 .supportStar {
-  color: var(--sketch-ink);
+  color: var(--sketch-warm);
   flex-shrink: 0;
   font-size: 1.1rem;
 }
@@ -402,6 +427,7 @@
 }
 
 .supportArrow {
+  color: var(--sketch-warm);
   flex-shrink: 0;
   transition: transform var(--duration-fast, 150ms) var(--ease-standard, ease);
 }

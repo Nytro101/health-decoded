@@ -88,7 +88,7 @@ export function JourneyWeekActivity({ week }: { week: JourneyWeek }) {
             {column.map(([label, value]) => (
               <div className="flex items-baseline justify-between gap-4" key={label}>
                 <dt className="text-base sm:text-lg">{label}:</dt>
-                <dd className="font-serif-display text-2xl tabular-nums">
+                <dd className="font-serif-display text-2xl tabular-nums text-[#9c523d]">
                   {value ?? <span aria-label="Not available right now">–</span>}
                 </dd>
               </div>
