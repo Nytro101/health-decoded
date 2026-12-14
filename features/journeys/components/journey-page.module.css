@@ -18,7 +18,7 @@
 /* The same kind of backdrop as Stories: a cream wash with small journey
    doodles (flames, calendars, books, drops) running down both margins. */
 .journeyPage::before {
-  background-image: url("/journey/journey-page-background-v7.webp");
+  background-image: url("/journey/journey-page-background-v8.webp");
   background-position: center top;
   background-repeat: repeat-y;
   background-size: 100% auto;
@@ -39,7 +39,7 @@
 
 /* Translucent parchment: the doodled backdrop shows faintly through it. */
 .parchment {
-  background-color: rgb(251 242 223 / 0.7);
+  background-color: rgb(251 243 226 / 0.58);
   border-radius: 1.25rem;
   padding: clamp(1.5rem, 4vw, 3.75rem) clamp(1.25rem, 4.5vw, 4.5rem);
   position: relative;

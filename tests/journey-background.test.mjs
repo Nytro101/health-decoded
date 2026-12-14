@@ -11,9 +11,9 @@ const [page, styles, sheet, outline] = await Promise.all([
 ]);
 
 test("journey uses a lightweight doodled backdrop like Stories, without blocking content", async () => {
-  const artwork = new URL("../public/journey/journey-page-background-v7.webp", import.meta.url);
+  const artwork = new URL("../public/journey/journey-page-background-v8.webp", import.meta.url);
   assert.ok((await stat(artwork)).size < 250_000);
-  assert.match(styles, /journey-page-background-v7\.webp/);
+  assert.match(styles, /journey-page-background-v8\.webp/);
   assert.doesNotMatch(styles, /animation:|filter:/);
   assert.match(styles, /background-size:\s*100% auto/);
   assert.match(styles, /background-position:\s*center top/);
@@ -31,15 +31,17 @@ test("journey background is full-bleed while page content remains centered and r
 
 test("journey content sits on translucent parchment with a hand-drawn wavy edge", async () => {
   assert.match(page, /<ParchmentSheet>/);
-  assert.match(sheet, /stopOpacity="0\.[0-8]\d*"/);
+  assert.match(sheet, /fillOpacity="0\.[0-6]\d*"/);
+  assert.doesNotMatch(sheet, /Gradient|feTurbulence/);
   assert.match(sheet, /ResizeObserver/);
   assert.match(sheet, /aria-hidden="true"/);
   assert.match(styles, /\.parchment\s*\{[\s\S]*background-color:\s*rgb\(251 242 223 \/ 0\.\d+\)/);
 
   const { wavyOutline } = await import("../features/journeys/lib/wavy-outline.ts");
-  const first = wavyOutline(800, 1200, { seed: 3 });
-  assert.equal(first, wavyOutline(800, 1200, { seed: 3 }));
+  const first = wavyOutline(800, 1200);
+  assert.equal(first, wavyOutline(800, 1200));
   assert.match(first, /^M[\d.]+ [\d.]+(C[\d. -]+)+Z$/);
   assert.equal(wavyOutline(10, 10), "");
-  assert.match(outline, /seededRandom/);
+  assert.match(outline, /Math\.round\(length \/ wavelength\)/);
+  assert.doesNotMatch(outline, /random/i);
 });
