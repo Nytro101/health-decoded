@@ -10,10 +10,8 @@
   --progress-gold-tint: #f8ecd0;
   /* Dark gold for small text (contrast above 4.5:1 on the paper). */
   --progress-gold-text: #7f5418;
-  --progress-gold-wash: #fbf3e1;
   --progress-blue: #5e7896;
   --progress-blue-tint: #e1e8f1;
-  --progress-blue-wash: #eef2f7;
   --progress-blue-text: #46607e;
   --progress-ochre: var(--warning, #c28a49);
   --progress-ochre-tint: #f7ead6;
@@ -28,11 +26,16 @@
 
 .overview {
   align-items: center;
-  background: var(--progress-blue-wash);
+  /* Liquid glass: a clear, frosted pane over the doodled background. */
+  -webkit-backdrop-filter: blur(14px) saturate(1.35);
+  backdrop-filter: blur(14px) saturate(1.35);
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.22));
   border: 2px solid var(--progress-ink);
   border-radius: 2.25rem;
   box-shadow:
-    0 0 0 6px var(--progress-blue-tint),
+    inset 0 1.5px 0 rgb(255 255 255 / 0.85),
+    inset 0 -10px 24px rgb(255 255 255 / 0.18),
+    0 0 0 6px #fbf7f0,
     0 0 0 8px var(--progress-ink);
   display: grid;
   gap: clamp(1.25rem, 3vw, 2.5rem);
@@ -270,10 +273,14 @@
 
 .continueSection {
   align-items: center;
-  background: var(--progress-gold-wash);
+  -webkit-backdrop-filter: blur(14px) saturate(1.35);
+  backdrop-filter: blur(14px) saturate(1.35);
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.22));
   border: 2px solid var(--progress-ink);
   border-radius: 1.75rem;
-  box-shadow: 3px 4px 0 var(--progress-ink);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.85),
+    3px 4px 0 var(--progress-ink);
   display: grid;
   gap: 1.25rem 2.5rem;
   grid-template-columns: minmax(0, 1fr) auto auto;
@@ -365,9 +372,15 @@
 
 /* ---------- Learning record tree ---------- */
 
+/* The learning record sits in a curved, dotted box. It grows smoothly as phases
+   open, because each phase's reveal animates its own height. */
 .record {
+  background: rgb(255 255 255 / 0.18);
+  border: 2.5px dotted var(--progress-ink);
+  border-radius: 2rem;
   display: grid;
   gap: 1.75rem;
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 3vw, 2.25rem);
 }
 
 .recordHeading {
