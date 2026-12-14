@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
+import { SketchLinkContent, sketchLinkClassName } from "@/components/shared/sketch-link";
 import { cn } from "@/lib/utils";
 
 type ActionRowProps = {
@@ -9,6 +10,8 @@ type ActionRowProps = {
   href: string;
   title: string;
   className?: string;
+  /** "sketch" renders a starred, underlined notebook-style link. */
+  variant?: "row" | "sketch";
 };
 
 export function ActionRow({
@@ -17,7 +20,17 @@ export function ActionRow({
   description,
   href,
   title,
+  variant = "row",
 }: ActionRowProps) {
+  if (variant === "sketch") {
+    return (
+      <Link className={cn(sketchLinkClassName, className)} href={href}>
+        <SketchLinkContent title={title} />
+        <span className="sr-only">. {description}</span>
+      </Link>
+    );
+  }
+
   return (
     <Link
       className={cn(

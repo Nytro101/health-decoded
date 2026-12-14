@@ -21,9 +21,11 @@ type JourneyReviewPrompt = {
 export function JourneySpacedReview({
   compact = false,
   prompt,
+  variant = "row",
 }: {
   compact?: boolean;
   prompt: JourneyReviewPrompt | null;
+  variant?: "row" | "sketch";
 }) {
   const [open, setOpen] = useState(false);
   const promptToken = useRef<string | null>(null);
@@ -53,6 +55,7 @@ export function JourneySpacedReview({
         description="Bring back one useful concept. Health Decoded will choose it for you."
         href="/explain-it-back?mode=spaced-review"
         title="Review something"
+        variant={variant}
       />
       {prompt ? (
         <Modal

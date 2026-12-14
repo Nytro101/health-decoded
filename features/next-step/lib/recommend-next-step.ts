@@ -114,6 +114,7 @@ export function recommendNextStep(progress: RecommendationProgress): NextStepSel
         ? "You started this lesson earlier."
         : "This is the next lesson in your current section.",
       actionLabel: inProgress ? "Continue lesson" : "Start lesson",
+      subject: progress.currentLesson.title,
       route: `/lessons/${progress.currentLesson.dayNumber}`,
       estimatedMinutes: progress.currentLesson.estimatedMinutes,
       priority: inProgress ? 10 : 20,

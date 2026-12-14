@@ -10,6 +10,8 @@ export type NextStepRecommendation = {
     | "concept-practice"
     | "spaced-review";
   title: string;
+  /** The bare lesson title, when the recommendation is a lesson. */
+  subject?: string;
   reason: string;
   actionLabel: string;
   route: string;

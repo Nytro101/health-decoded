@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 
+import styles from "@/features/journeys/components/journey-sketch.module.css";
 import {
   acknowledgeLearningStreakNoticeAction,
   captureBrowserTimezoneAction,
@@ -31,29 +32,37 @@ export function LearningStreakPanel({ streak }: { streak: LearningStreak }) {
   return (
     <section
       aria-labelledby="learning-streak-heading"
-      className="border-y border-border py-5 lg:mt-4"
+      className={`${styles.ink} ${styles.dashedBox} flex h-full flex-col p-5 text-[#3f352f] sm:p-6`}
     >
-      <div className="flex items-center gap-3">
+      <p className="text-sm font-bold uppercase tracking-[0.14em]">Learning streak</p>
+      <div className="mt-3 flex items-center gap-3">
         <StreakFlame active={streak.isStreakActive} />
-        <div>
-          <p className="editorial-eyebrow">Learning streak</p>
-          <h2 className="mt-1 font-serif-display text-2xl" id="learning-streak-heading">
-            {streakHeading}
-          </h2>
-        </div>
+        <h3
+          className="font-serif-display text-xl leading-7 sm:text-2xl"
+          id="learning-streak-heading"
+        >
+          {streakHeading}
+        </h3>
       </div>
-      <p className="mt-2 text-sm leading-6 text-muted-foreground">
+      <p className="mt-2 text-sm leading-6 text-[#3f352f]/70">
         {streak.currentStreak === 0
           ? "You’re at the start. Nothing is behind, and there is no deadline."
           : "This reflects activity in Health Decoded, not your health or treatment progress."}
       </p>
-      <div className="mt-4 border-t border-border pt-3">
-        <p className="text-sm font-medium">
-          {streak.freezeBalance} streak {freezeLabel} available
-        </p>
-        <p className="mt-1 text-sm leading-6 text-muted-foreground">
-          A freeze is used automatically when it can protect a missed day.
-        </p>
+      <span aria-hidden="true" className={`${styles.wavyLine} my-4`} />
+      <div className="flex items-start gap-3">
+        <span aria-hidden="true" className={styles.freezeCount}>
+          {streak.freezeBalance}
+        </span>
+        <div>
+          <p className={`${styles.plainUnderline} text-base font-medium`}>
+            <span className="sr-only">{streak.freezeBalance} </span>
+            Streak {freezeLabel} available
+          </p>
+          <p className="mt-1 text-sm leading-6 text-[#3f352f]/70">
+            A freeze is used automatically to protect a missed day.
+          </p>
+        </div>
       </div>
       {streak.pendingNotice ? (
         <p aria-live="polite" className="mt-4 text-sm font-medium" role="status">

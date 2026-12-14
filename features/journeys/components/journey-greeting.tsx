@@ -1,3 +1,5 @@
+import styles from "@/features/journeys/components/journey-sketch.module.css";
+
 type JourneyGreetingProps = {
   completedLessons: number;
   currentLessonStatus: "not_started" | "in_progress" | "completed" | undefined;
@@ -28,12 +30,20 @@ export function JourneyGreeting({
           : "Your first lesson is ready. There is no deadline.";
 
   return (
-    <header className="motion-cascade space-y-4 border-b border-border pb-8">
-      <p className="editorial-eyebrow">Today&apos;s Journey</p>
-      <h1 className="break-words font-serif-display text-[length:var(--text-page-title)] font-normal leading-[0.96] text-balance">
+    <header className={`${styles.ink} motion-cascade space-y-6`}>
+      <p className="sr-only">Today&apos;s Journey</p>
+      <h1
+        className={`${styles.greetingTitle} break-words font-serif-display text-[length:var(--text-page-title)] font-normal leading-[1.02] text-balance text-[#3f352f]`}
+      >
         {title}
       </h1>
-      <p className="max-w-2xl text-pretty text-lg leading-8 text-muted-foreground">{message}</p>
+      <div>
+        <p
+          className={`${styles.savedNote} max-w-3xl text-pretty text-lg leading-7 text-[#3f352f]/80`}
+        >
+          {message}
+        </p>
+      </div>
     </header>
   );
 }

@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 
+import { SketchLinkContent, sketchLinkClassName } from "@/components/shared/sketch-link";
 import { aiTutorDialog } from "@/features/ai/components/ai-tutor-dialog";
 import { cn } from "@/lib/utils";
 
@@ -46,12 +47,23 @@ function AiTutorActionRow({
   compact = false,
   description,
   title,
+  variant = "row",
 }: {
   className?: string;
   compact?: boolean;
   description: string;
   title: string;
+  variant?: "row" | "sketch";
 }) {
+  if (variant === "sketch") {
+    return (
+      <AiTutorTrigger className={cn(sketchLinkClassName, className)}>
+        <SketchLinkContent title={title} />
+        <span className="sr-only">. {description}</span>
+      </AiTutorTrigger>
+    );
+  }
+
   return (
     <AiTutorTrigger
       className={cn(

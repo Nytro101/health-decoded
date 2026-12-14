@@ -1,17 +1,20 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 
-import { SunCupIllustration } from "@/components/illustrations/editorial-illustrations";
 import { ActionRow } from "@/components/shared/action-row";
 import { buttonVariants } from "@/components/ui/button";
 import { AiTutorActionRow } from "@/features/ai/components/ai-tutor-trigger";
 import { JourneyCompleteState } from "@/features/journeys/components/journey-complete-state";
 import { JourneyGreeting } from "@/features/journeys/components/journey-greeting";
 import styles from "@/features/journeys/components/journey-page.module.css";
-import { JourneyProgressSummary } from "@/features/journeys/components/journey-progress-summary";
+import sketch from "@/features/journeys/components/journey-sketch.module.css";
 import { JourneyUnavailableState } from "@/features/journeys/components/journey-unavailable-state";
+import { JourneyWeekActivity } from "@/features/journeys/components/journey-week-activity";
 import { LessonCompletionArrival } from "@/features/journeys/components/lesson-completion-arrival";
+import { SketchSectionHeader } from "@/features/journeys/components/sketch-section-header";
+import { WhyThisMatters } from "@/features/journeys/components/why-this-matters";
 import { getJourneyHomeData } from "@/features/journeys/services/journey-home.server";
+import { getJourneyWeek } from "@/features/journeys/services/journey-week.server";
 import { NextStepPanel } from "@/features/next-step/components/next-step-panel";
 import { getNextStep } from "@/features/next-step/services/next-step.server";
 import { fallbackNextStepForJourney } from "@/features/next-step/lib/recommend-next-step";
@@ -73,6 +76,12 @@ export default async function JourneyPage({
     );
   }
 
+  const week = await settleResult(
+    () => getJourneyWeek(learningStreak.ok ? learningStreak.data.timezone : null),
+    unexpectedError(),
+    () => logger.error("journey.week_rejected"),
+  );
+
   const completedDay = Number(completed);
   const showCompletionArrival =
     Number.isInteger(completedDay) &&
@@ -87,66 +96,97 @@ export default async function JourneyPage({
   );
   const nextStepSelection = nextStep.ok ? nextStep.data : fallbackNextStepForJourney(journey.data);
   const supportTools = (
-    <section aria-labelledby="journey-tools" className="motion-reveal border-y border-border py-5">
-      <div className="grid gap-2 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:items-baseline sm:gap-8">
-        <h2
-          className="font-serif-display text-2xl tracking-[-0.015em] sm:text-3xl"
-          id="journey-tools"
-        >
-          Support for what&apos;s next.
-        </h2>
-        <p className="max-w-xl text-sm leading-6 text-muted-foreground">
-          Review, prepare, or get a little more guidance.
-        </p>
-      </div>
-      <div className="mt-5 grid gap-6 border-t border-border pt-5 sm:grid-cols-2 sm:gap-10">
+    <section aria-labelledby="journey-tools" className="motion-reveal space-y-6">
+      <SketchSectionHeader id="journey-tools">Support for what&apos;s next.</SketchSectionHeader>
+      <div className="grid gap-8 px-1 sm:grid-cols-[1fr_auto_1fr] sm:gap-10 sm:px-4">
         <section aria-labelledby="journey-tools-learning">
-          <h3 className="editorial-eyebrow mb-2" id="journey-tools-learning">
+          <h3
+            className={`${sketch.plainUnderline} mb-3 font-serif-display text-xl text-[#3f352f]`}
+            id="journey-tools-learning"
+          >
             Keep learning
           </h3>
-          <div className="divide-y divide-border border-y border-border">
-            <JourneySpacedReview
-              compact
-              prompt={
-                !showCompletionArrival &&
-                welcome !== "1" &&
-                spacedReview.ok &&
-                spacedReview.data.automaticEligible &&
-                spacedReview.data.candidate &&
-                spacedReview.data.promptCopy
-                  ? {
-                      challengeId: spacedReview.data.candidate.challengeId,
-                      copy: spacedReview.data.promptCopy,
-                    }
-                  : null
-              }
-            />
-            <ActionRow
-              compact
-              description="Revisit completed lessons and milestones."
-              href="/progress"
-              title="Open your learning record"
-            />
-          </div>
+          <ul className="flex flex-col gap-1">
+            <li>
+              <JourneySpacedReview
+                prompt={
+                  !showCompletionArrival &&
+                  welcome !== "1" &&
+                  spacedReview.ok &&
+                  spacedReview.data.automaticEligible &&
+                  spacedReview.data.candidate &&
+                  spacedReview.data.promptCopy
+                    ? {
+                        challengeId: spacedReview.data.candidate.challengeId,
+                        copy: spacedReview.data.promptCopy,
+                      }
+                    : null
+                }
+                variant="sketch"
+              />
+            </li>
+            <li>
+              <ActionRow
+                description="Revisit completed lessons and milestones."
+                href="/progress"
+                title="Open your learning record"
+                variant="sketch"
+              />
+            </li>
+            <li>
+              <ActionRow
+                description="Find trusted diabetes education and support."
+                href="/resources"
+                title="Resources"
+                variant="sketch"
+              />
+            </li>
+          </ul>
         </section>
+        <span aria-hidden="true" className={`${sketch.wavyLineVertical} hidden sm:block`} />
         <section aria-labelledby="journey-tools-support">
-          <h3 className="editorial-eyebrow mb-2" id="journey-tools-support">
+          <h3
+            className={`${sketch.plainUnderline} mb-3 font-serif-display text-xl text-[#3f352f]`}
+            id="journey-tools-support"
+          >
             Get support
           </h3>
-          <div className="divide-y divide-border border-y border-border">
-            <AiTutorActionRow
-              compact
-              description="Get plain-language answers about Type 2 diabetes."
-              title="Ask your AI guide"
-            />
-            <ActionRow
-              compact
-              description="Gather questions before a visit."
-              href="/appointment-prep"
-              title="Prepare for an appointment"
-            />
-          </div>
+          <ul className="flex flex-col gap-1">
+            <li>
+              <ActionRow
+                description="Gather questions before a visit."
+                href="/appointment-prep"
+                title="Prepare for an appointment"
+                variant="sketch"
+              />
+            </li>
+            <li>
+              <AiTutorActionRow
+                description="Get plain-language answers about Type 2 diabetes."
+                title="Ask your AI guide"
+                variant="sketch"
+              />
+            </li>
+            <li>
+              <ActionRow
+                description="Update your name and learning preferences."
+                href="/profile"
+                title="Customize your profile"
+                variant="sketch"
+              />
+            </li>
+          </ul>
         </section>
+      </div>
+    </section>
+  );
+
+  const thisWeek = (
+    <section aria-labelledby="journey-this-week" className="motion-reveal space-y-6">
+      <SketchSectionHeader id="journey-this-week">This week</SketchSectionHeader>
+      <div className="grid items-stretch gap-6 lg:grid-cols-[minmax(17rem,0.8fr)_minmax(0,1.6fr)] lg:gap-10">
+        {learningStreak.ok ? <LearningStreakPanel streak={learningStreak.data} /> : null}
+        {week.ok ? <JourneyWeekActivity week={week.data} /> : null}
       </div>
     </section>
   );
@@ -165,10 +205,14 @@ export default async function JourneyPage({
           totalLessons={journey.data.progress.totalDays}
         />
 
-        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.7fr)_minmax(15rem,0.7fr)] lg:gap-10">
-          <NextStepPanel selection={nextStepSelection} />
-          {learningStreak.ok ? <LearningStreakPanel streak={learningStreak.data} /> : null}
-        </div>
+        <NextStepPanel
+          aside={
+            journey.data.kind === "ready" ? (
+              <WhyThisMatters text={journey.data.currentLesson.whyItMatters} />
+            ) : undefined
+          }
+          selection={nextStepSelection}
+        />
 
         {showCompletionArrival ? (
           <LessonCompletionArrival
@@ -178,41 +222,11 @@ export default async function JourneyPage({
           />
         ) : null}
 
-        {journey.data.kind === "complete" ? (
-          <>
-            {supportTools}
-            <JourneyCompleteState journey={journey.data} />
-          </>
-        ) : (
-          <>
-            <section
-              aria-labelledby="why-this-matters"
-              className="motion-reveal grid items-start gap-5 border-y border-border py-6 sm:grid-cols-[0.55fr_1.45fr] sm:items-center sm:gap-10"
-            >
-              <div className="min-w-0">
-                <h2 className="editorial-eyebrow" id="why-this-matters">
-                  Why this matters today
-                </h2>
-                <div
-                  aria-hidden="true"
-                  className="mt-4 w-full overflow-hidden rounded-[1rem] bg-[#f5eee6] sm:mt-5 sm:max-w-[15rem] sm:rounded-[1.25rem]"
-                >
-                  <SunCupIllustration className="block h-auto w-full [aspect-ratio:16/7] sm:[aspect-ratio:24/13]" />
-                </div>
-              </div>
-              <p className="max-w-3xl text-pretty font-serif-display text-2xl font-normal leading-9 text-foreground sm:text-3xl">
-                {journey.data.currentLesson.whyItMatters}
-              </p>
-            </section>
+        {thisWeek}
 
-            <JourneyProgressSummary
-              journeyTitle={journey.data.journeyTitle}
-              progress={journey.data.progress}
-            />
-          </>
-        )}
+        {supportTools}
 
-        {journey.data.kind !== "complete" ? supportTools : null}
+        {journey.data.kind === "complete" ? <JourneyCompleteState journey={journey.data} /> : null}
 
         <footer className="flex flex-col items-start gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-6 text-muted-foreground">
