@@ -3,10 +3,11 @@ import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
-const [page, styles, journeyStyles] = await Promise.all([
+const [page, styles, journeyStyles, experience] = await Promise.all([
   read("app/(app)/progress/page.tsx"),
   read("features/progress/components/progress-page.module.css"),
   read("features/progress/components/journey-progress-experience.module.css"),
+  read("features/progress/components/journey-progress-experience.tsx"),
 ]);
 
 test("progress uses the generated artwork as a decorative responsive background", async () => {
@@ -30,13 +31,28 @@ test("progress artwork fills the viewport without distortion or blocked interact
   assert.doesNotMatch(styles, /background-size:\s*100% 100%/);
 });
 
-test("progress header offers a direct, accessible route to milestones", () => {
-  assert.match(page, /href="\/milestones"/);
-  assert.match(page, /View milestones/);
-  assert.match(page, /aria-label="View all milestones"/);
-  assert.match(page, /buttonVariants\(\{ fullWidth: false, variant: "secondary" \}\)/);
-  assert.match(styles, /\.progressHeader/);
-  assert.match(styles, /\.milestonesLink/);
+test("progress overview offers a direct, accessible route to milestones", () => {
+  assert.match(page, /<h1 className=\{styles\.progressTitle\}>Your progress<\/h1>/);
+  assert.match(styles, /\.progressTitle::after/);
+  assert.match(experience, /href="\/milestones"/);
+  assert.match(experience, /View milestones/);
+  assert.match(experience, /aria-label="View all milestones"/);
+  assert.match(journeyStyles, /\.pillLink:focus-visible/);
+});
+
+test("progress follows the sketch: overview box, continue row, and a branching learning record", () => {
+  assert.match(experience, /Your \{data\.totalLessons\}-day journey/);
+  assert.match(experience, /Learning XP/);
+  assert.match(experience, /Continue your journey/);
+  assert.match(experience, /Your learning record/);
+  assert.match(experience, /Follow the path, revisit completed lessons, or open what comes next\./);
+  assert.match(experience, /className=\{styles\.branch\}/);
+  assert.match(experience, /className=\{styles\.leader\}/);
+  assert.match(experience, /LockKeyhole/);
+  assert.match(journeyStyles, /\.tree::before\s*\{[^}]*border-left:\s*2px solid/);
+  assert.match(journeyStyles, /\.lessonList::before\s*\{[^}]*border-left:\s*2px solid/);
+  assert.match(journeyStyles, /\.leader\s*\{[^}]*border-top:\s*2px dashed/);
+  assert.match(journeyStyles, /prefers-reduced-motion: reduce/);
 });
 
 test("learning phase toggles replace the full-row focus overlay with a compact indicator", () => {

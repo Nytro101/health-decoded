@@ -1,383 +1,397 @@
+/* Progress page in the Journey notebook language, kept clean: one ink colour,
+   serif headings, solid lines, smooth waves, and a branching record. */
+
 .experience {
+  --progress-ink: var(--sketch-ink, #3f352f);
+  --progress-soft: var(--sketch-soft, rgb(63 53 47 / 0.55));
+  --progress-faint: var(--sketch-faint, rgb(63 53 47 / 0.28));
+  --progress-warm: #c97b4f;
+  --progress-paper: #fffaf2;
+
+  color: var(--progress-ink);
   display: grid;
-  gap: 3rem;
+  gap: clamp(2rem, 4vw, 2.75rem);
 }
+
+/* ---------- Overview box ---------- */
 
 .overview {
   align-items: center;
-  border-block: 1px solid var(--border);
+  background: color-mix(in srgb, var(--progress-paper) 72%, transparent);
+  border: 2px solid var(--progress-ink);
+  border-radius: 2.25rem;
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--progress-paper) 72%, transparent),
+    0 0 0 7.5px var(--progress-faint);
   display: grid;
-  gap: 2.5rem;
-  grid-template-columns: 11rem minmax(0, 1fr);
-  padding-block: 2.5rem;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  grid-template-columns: auto minmax(0, 1fr);
+  margin: 7.5px;
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3.5vw, 2.5rem);
 }
 
 .ring {
-  align-items: center;
   aspect-ratio: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   position: relative;
-  width: 11rem;
-  contain: paint;
+  width: clamp(7.5rem, 14vw, 9.5rem);
 }
 
 .ringSvg {
+  height: 100%;
   inset: 0;
   position: absolute;
   transform: rotate(-90deg);
+  width: 100%;
 }
 
-.ringTrack,
-.ringValue {
-  stroke-width: 5;
+.ringInner {
+  stroke: var(--progress-faint);
+  stroke-width: 1.5;
 }
 
 .ringTrack {
-  stroke: color-mix(in srgb, var(--border) 58%, var(--background));
+  stroke: color-mix(in srgb, var(--progress-ink) 12%, transparent);
+  stroke-width: 9;
 }
 
 .ringValue {
-  stroke: var(--accent-warm);
-  stroke-dasharray: 100;
+  stroke: var(--progress-ink);
+  stroke-dasharray: 100 100;
   stroke-linecap: round;
-  transition: stroke-dashoffset 950ms var(--ease-standard);
+  stroke-width: 9;
+  transition: stroke-dashoffset 950ms var(--ease-standard, ease);
 }
 
 .ringNumber {
-  color: var(--foreground);
   font-family: var(--font-serif);
-  font-size: 3rem;
-  font-variation-settings:
-    "opsz" 52,
-    "SOFT" 55;
-  font-weight: 400;
-  letter-spacing: -0.055em;
+  font-size: clamp(2.1rem, 4.5vw, 2.85rem);
   line-height: 1;
+  margin-top: -0.6rem;
+  position: relative;
 }
 
-.ringNumberValue,
-.xpNumber {
+.ringNumberValue {
   font-variant-numeric: tabular-nums;
 }
 
-.ringLabel,
-.lessonMeta,
-.continueMeta,
-.phaseMeta {
-  color: var(--muted-foreground);
-  font-size: 0.7rem;
+.ringLabel {
+  bottom: 27%;
+  color: var(--progress-soft);
+  font-size: 0.65rem;
   font-weight: 700;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.14em;
+  position: absolute;
   text-transform: uppercase;
 }
 
-.ringLabel {
-  margin-top: 0.55rem;
-}
-
-.overviewCopy {
+.overviewBody {
+  display: grid;
+  gap: 1rem;
   min-width: 0;
 }
 
-.overviewHeadingRow {
-  align-items: end;
-  display: flex;
-  gap: 2rem;
-  justify-content: space-between;
-  margin-top: 0.8rem;
+.overviewTop {
+  align-items: center;
+  display: grid;
+  gap: 1rem 1.5rem;
+  grid-template-columns: minmax(0, 1fr) auto auto;
 }
 
-.overviewTitle,
-.recordTitle {
+.overviewHeading {
+  min-width: 0;
+}
+
+.overviewTitle {
   font-family: var(--font-serif);
-  font-size: var(--text-section-title);
-  font-variation-settings:
-    "opsz" 28,
-    "SOFT" 65;
-  font-weight: 550;
-  letter-spacing: -0.025em;
-  line-height: 1.12;
-}
-
-.journeyTitle,
-.recordHeading p,
-.overviewFoot > p {
-  color: var(--muted-foreground);
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
-
-.journeyTitle {
-  margin-top: 0.3rem;
+  font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+  line-height: 1.15;
 }
 
 .lessonCount {
-  flex: none;
-  font-size: 0.875rem;
-  font-weight: 650;
+  color: var(--progress-soft);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin-top: 0.3rem;
 }
 
-.progressTrack {
-  background: var(--muted);
-  height: 0.35rem;
-  margin-top: 1.5rem;
-  overflow: hidden;
-  width: 100%;
-}
-
-.progressValue {
-  background: var(--accent-warm);
-  display: block;
-  height: 100%;
-  transform-origin: left;
-  transition: transform 950ms var(--ease-standard);
-  width: 100%;
-}
-
-.overviewFoot {
-  align-items: center;
-  display: flex;
-  gap: 2rem;
-  justify-content: space-between;
-  margin-top: 1.25rem;
+.overviewDivider {
+  align-self: stretch;
+  border-left: 2.5px dotted var(--progress-ink);
+  min-height: 2.75rem;
 }
 
 .xp {
   align-items: center;
   display: flex;
-  flex: none;
-  gap: 0.65rem;
+  gap: 0.75rem;
   position: relative;
 }
 
 .xpNumber {
-  color: var(--success);
+  align-items: center;
+  border: 2px solid var(--progress-ink);
+  border-radius: 999px;
+  display: inline-flex;
   font-family: var(--font-serif);
-  font-size: 2rem;
-  font-variation-settings:
-    "opsz" 32,
-    "SOFT" 65;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  min-width: 2.5ch;
-  text-align: right;
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+  height: 3.1rem;
+  justify-content: center;
+  min-width: 3.1rem;
+  padding-inline: 0.5rem;
 }
 
-.xp strong,
-.xp small {
-  display: block;
+.xpCopy {
+  display: grid;
+  gap: 0.1rem;
 }
 
-.xp strong {
+.xpCopy strong {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.xpCopy small {
+  color: var(--progress-soft);
   font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.xp small {
-  color: var(--muted-foreground);
-  font-size: 0.7rem;
-  margin-top: 0.15rem;
 }
 
 .xpGain {
-  animation: xp-gain 1.25s var(--ease-standard) both;
-  color: var(--success);
-  font-size: 0.75rem;
-  font-weight: 750;
+  animation: xp-gain 1.6s var(--ease-standard, ease) both;
+  color: var(--progress-warm);
+  font-weight: 700;
+  left: 1.7rem;
   position: absolute;
-  right: 0;
-  top: -1.2rem;
+  top: -1.1rem;
 }
+
+.progressTrack {
+  background: var(--progress-paper);
+  border: 2px solid var(--progress-ink);
+  border-radius: 999px;
+  height: 1rem;
+  overflow: hidden;
+}
+
+.progressValue {
+  background: var(--progress-ink);
+  display: block;
+  height: 100%;
+  transform-origin: left center;
+  transition: transform 950ms var(--ease-standard, ease);
+  width: 100%;
+}
+
+.pillLink {
+  align-items: center;
+  background: var(--progress-paper);
+  border: 2px solid var(--progress-ink);
+  border-radius: 999px;
+  display: inline-flex;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.4rem;
+  transition:
+    background-color var(--duration-fast, 150ms) ease,
+    transform var(--duration-fast, 150ms) ease;
+}
+
+.pillLink svg {
+  height: 1rem;
+  transition: transform var(--duration-fast, 150ms) ease;
+  width: 1rem;
+}
+
+.pillLink:hover {
+  background: #f6e7d6;
+}
+
+.pillLink:hover svg {
+  transform: translateX(0.2rem);
+}
+
+.pillLink:focus-visible {
+  outline: 2px solid var(--progress-ink);
+  outline-offset: 3px;
+}
+
+.milestonesLink {
+  justify-self: center;
+}
+
+/* ---------- Continue your journey ---------- */
 
 .continueSection {
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 0.75rem;
+  align-items: center;
+  display: grid;
+  gap: 1.25rem 2.5rem;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  padding-inline: clamp(0rem, 2vw, 1rem);
 }
 
-.continueRow {
-  align-items: end;
-  border-top: 1px solid var(--border);
-  display: flex;
-  gap: 2rem;
-  justify-content: space-between;
-  margin-top: 1rem;
-  min-height: 9rem;
-  padding: 1.4rem 0.75rem 1.4rem 0;
-  transition:
-    background-color 200ms ease,
-    border-color 200ms ease,
-    transform 200ms var(--ease-standard);
+.continueCopy {
+  min-width: 0;
 }
 
-.continueCopy span,
-.continueAction span,
-.continueAction strong {
-  display: block;
+.continueEyebrow {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3em;
+}
+
+.continueMeta {
+  color: var(--progress-soft);
+  font-size: 0.9rem;
+  margin-top: 0.75rem;
 }
 
 .continueTitle {
   font-family: var(--font-serif);
-  font-size: clamp(1.65rem, 4vw, 2.25rem);
-  font-variation-settings:
-    "opsz" 36,
-    "SOFT" 65;
-  font-weight: 520;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
-  margin-top: 0.45rem;
+  font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+  line-height: 1.12;
+  margin-top: 0.2rem;
 }
 
 .continueDescription {
-  color: var(--muted-foreground);
-  font-size: 0.9rem;
-  line-height: 1.65;
-  margin-top: 0.65rem;
-  max-width: 42rem;
+  color: var(--progress-soft);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  margin-top: 0.5rem;
+  max-width: 40rem;
+}
+
+.continueDivider {
+  align-self: stretch;
+  border-left: 2.5px dotted var(--progress-ink);
 }
 
 .continueAction {
-  color: var(--muted-foreground);
-  flex: none;
-  font-size: 0.8rem;
-  text-align: right;
+  align-items: flex-start;
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
 }
 
-.continueAction strong {
+.continueTime {
   align-items: center;
-  color: var(--foreground);
-  display: flex;
-  font-size: 0.875rem;
-  gap: 0.4rem;
-  margin-top: 0.75rem;
+  display: inline-flex;
+  font-size: 0.95rem;
+  gap: 0.45rem;
 }
 
-.continueAction svg,
-.phaseCompletion svg {
-  height: 1rem;
-  transition: transform 200ms var(--ease-standard);
-  width: 1rem;
+.continueTime svg {
+  height: 1.1rem;
+  width: 1.1rem;
 }
 
 .phaseCompletion {
-  border-block: 1px solid color-mix(in srgb, var(--success) 40%, var(--border));
-  padding: 1.5rem 0;
-}
-
-.phaseCompletion > p:not(:first-child) {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  line-height: 1.45;
-  margin-top: 0.6rem;
-  max-width: 42rem;
+  border: 2px solid var(--progress-ink);
+  border-radius: 1rem;
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.25rem 1.5rem;
 }
 
 .phaseCompletion a {
   align-items: center;
   display: inline-flex;
-  font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   gap: 0.4rem;
-  margin-top: 1rem;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--accent-warm) 45%, transparent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.3rem;
+  text-underline-offset: 0.25em;
 }
 
+.phaseCompletion a svg {
+  height: 1rem;
+  width: 1rem;
+}
+
+/* ---------- Learning record tree ---------- */
+
 .record {
-  padding-top: 0.5rem;
+  display: grid;
+  gap: 1.75rem;
 }
 
 .recordHeading {
-  margin-bottom: 2rem;
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
 }
 
 .recordTitle {
-  color: var(--success);
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+  line-height: 1.15;
 }
 
 .recordHeading p {
-  margin-top: 0.45rem;
+  border-left: 2px solid var(--progress-ink);
+  color: var(--progress-soft);
+  font-size: 0.95rem;
+  padding-left: 1rem;
 }
 
-.timeline {
-  padding-left: 3rem;
+.tree {
+  --trunk: 0.85rem;
+
+  display: grid;
+  gap: 0.5rem;
+  padding-left: var(--trunk);
   position: relative;
 }
 
-.timelineTrack,
-.timelineValue {
-  bottom: 2.5rem;
-  left: 0.94rem;
+/* The main trunk the phases branch off. */
+.tree::before {
+  border-left: 2px solid var(--progress-ink);
+  bottom: 2.15rem;
+  content: "";
+  left: var(--trunk);
   position: absolute;
-  top: 1.25rem;
-  width: 1px;
-}
-
-.timelineTrack {
-  background: var(--border);
-}
-
-.timelineValue {
-  background: var(--success);
-  transform-origin: top;
-  transition: transform 950ms var(--ease-standard);
+  top: 0;
 }
 
 .phase {
-  animation: phase-arrive 360ms var(--ease-standard) both;
-  border-top: 1px solid var(--border);
+  animation: phase-arrive 420ms var(--ease-standard, ease) both;
+}
+
+/* A horizontal branch ending in an arrowhead. */
+.branch {
+  align-self: center;
+  border-top: 2px solid var(--progress-ink);
+  flex: none;
   position: relative;
+  width: 2.75rem;
 }
 
-.phase:last-child {
-  border-bottom: 1px solid var(--border);
-}
-
-.phaseNode {
-  align-items: center;
-  background: var(--background);
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  display: flex;
-  height: 1.1rem;
-  justify-content: center;
-  left: -2.61rem;
+.branch::after {
+  border-right: 2px solid var(--progress-ink);
+  border-top: 2px solid var(--progress-ink);
+  content: "";
+  height: 0.5rem;
   position: absolute;
-  top: 1.8rem;
-  width: 1.1rem;
-  z-index: 1;
-}
-
-.phaseNode svg {
-  height: 0.72rem;
-  stroke-width: 2.5;
-  width: 0.72rem;
-}
-
-.phase[data-state="completed"] .phaseNode {
-  background: var(--success);
-  border-color: var(--success);
-  color: var(--success-foreground);
-}
-
-.phase[data-state="current"] .phaseNode {
-  animation: current-node 700ms var(--ease-standard) 280ms both;
-  background: var(--accent-warm);
-  border-color: var(--accent-warm);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-warm) 13%, transparent);
+  right: 0;
+  top: -1px;
+  transform: translateY(-50%) rotate(45deg);
+  width: 0.5rem;
 }
 
 .phaseButton {
   align-items: center;
-  cursor: pointer;
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  min-height: 5.75rem;
+  border-radius: 0.75rem;
+  color: inherit;
+  display: flex;
+  gap: 0.9rem;
+  padding: 0.6rem 0.75rem 0.6rem 0;
   text-align: left;
   width: 100%;
 }
@@ -389,62 +403,77 @@
 
 .phaseButton:focus-visible .phaseTitle {
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--accent-warm) 58%, transparent);
   text-decoration-thickness: 2px;
-  text-underline-offset: 0.32rem;
+  text-underline-offset: 0.2em;
 }
 
 .phaseButton:focus-visible .chevron {
-  border-radius: 0.2rem;
-  color: var(--accent-warm);
-  outline: 2px solid color-mix(in srgb, var(--accent-warm) 58%, transparent);
-  outline-offset: 0.25rem;
+  border-radius: 999px;
+  outline: 2px solid var(--progress-ink);
+  outline-offset: 3px;
 }
 
 .phaseNumber {
-  color: color-mix(in srgb, var(--success) 78%, var(--background));
+  align-items: center;
+  background: var(--progress-paper);
+  border: 2px solid var(--progress-ink);
+  border-radius: 999px;
+  display: inline-flex;
+  flex: none;
   font-family: var(--font-serif);
-  font-size: 2.5rem;
-  font-weight: 350;
-  letter-spacing: -0.05em;
-  line-height: 1;
+  font-size: 1.3rem;
+  height: 3.25rem;
+  justify-content: center;
+  width: 3.25rem;
+}
+
+.phaseNumber svg {
+  height: 1.35rem;
+  width: 1.35rem;
+}
+
+.phase[data-state="completed"] .phaseNumber {
+  background: var(--progress-ink);
+  color: var(--progress-paper);
+}
+
+.phaseHeadingCopy {
+  display: grid;
+  flex: 1;
+  gap: 0.15rem;
+  min-width: 0;
 }
 
 .phaseTitle {
-  display: block;
   font-family: var(--font-serif);
-  font-size: 1.45rem;
-  font-variation-settings:
-    "opsz" 28,
-    "SOFT" 65;
-  font-weight: 580;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
   line-height: 1.15;
 }
 
 .phaseMeta {
-  align-items: center;
+  align-items: baseline;
+  color: var(--progress-soft);
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-top: 0.35rem;
+  font-size: 0.88rem;
+  gap: 0.6rem;
 }
 
 .phaseMeta em {
-  color: var(--accent-warm);
+  color: var(--progress-ink);
   font-style: normal;
-}
-
-.phase[data-state="future"] .phaseNumber,
-.phase[data-state="future"] .phaseTitle {
-  color: var(--muted-foreground);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.25em;
 }
 
 .chevron {
-  color: var(--muted-foreground);
-  height: 1.15rem;
-  transition: transform 280ms var(--ease-standard);
-  width: 1.15rem;
+  color: var(--progress-soft);
+  flex: none;
+  height: 1.25rem;
+  transition: transform var(--duration-normal, 250ms) var(--ease-standard, ease);
+  width: 1.25rem;
 }
 
 .phaseButton[aria-expanded="true"] .chevron {
@@ -456,7 +485,7 @@
   grid-template-rows: 0fr;
   opacity: 0;
   transition:
-    grid-template-rows 300ms var(--ease-standard),
+    grid-template-rows 300ms var(--ease-standard, ease),
     opacity 220ms ease;
 }
 
@@ -469,285 +498,208 @@
   opacity: 1;
 }
 
+/* Lessons branch off a second, smaller trunk under their phase. */
 .lessonList {
-  border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
-  padding: 0.35rem 0 1rem;
-}
+  --sub-trunk: 4.2rem;
 
-.lessonItem {
-  margin-left: 0.3rem;
+  display: grid;
+  margin: 0.15rem 0 0.75rem;
+  padding-left: var(--sub-trunk);
   position: relative;
 }
 
-.lessonItem:not(:last-child)::after {
-  background: var(--border);
+.lessonList::before {
+  border-left: 2px solid var(--progress-ink);
+  bottom: 1.6rem;
   content: "";
-  height: calc(100% - 1.5rem);
-  left: 0.65rem;
+  left: var(--sub-trunk);
   position: absolute;
-  top: 2.25rem;
-  width: 1px;
+  top: 0;
+}
+
+.lessonList .branch {
+  width: 2rem;
 }
 
 .lessonLink,
 .lessonLocked {
-  align-items: start;
-  display: grid;
-  gap: 0.85rem;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  min-height: 4.6rem;
-  padding: 0.9rem 0.7rem;
+  align-items: center;
+  border-radius: 0.6rem;
+  color: inherit;
+  display: flex;
+  gap: 0.75rem;
+  min-height: 3.2rem;
+  padding: 0.45rem 0.5rem 0.45rem 0;
 }
 
 .lessonLink {
-  transition:
-    background-color 180ms ease,
-    transform 180ms var(--ease-standard);
+  transition: background-color var(--duration-fast, 150ms) ease;
 }
 
-.lessonMarker {
-  align-items: center;
-  background: var(--background);
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  color: var(--accent-warm);
-  display: flex;
-  height: 1.35rem;
-  justify-content: center;
-  margin-top: 0.1rem;
-  position: relative;
-  width: 1.35rem;
-  z-index: 1;
+.lessonLink:hover {
+  background: color-mix(in srgb, var(--progress-paper) 75%, transparent);
 }
 
-.lessonMarker svg {
-  height: 0.8rem;
-  stroke-width: 2.5;
-  width: 0.8rem;
+.lessonLink:focus-visible {
+  outline: 2px solid var(--progress-ink);
+  outline-offset: 2px;
 }
 
-.lessonMarker[data-achievement="true"] svg path {
-  animation: check-draw 460ms var(--ease-standard) 180ms both;
-  stroke-dasharray: 24;
-}
-
-.lessonMarkerComplete {
-  background: var(--success);
-  border-color: var(--success);
-  color: var(--success-foreground);
-}
-
-.lessonCopy span {
-  display: block;
+.lessonCopy {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
 }
 
 .lessonTitle {
   font-family: var(--font-serif);
-  font-size: 1.05rem;
-  font-variation-settings:
-    "opsz" 20,
-    "SOFT" 65;
-  font-weight: 570;
-  line-height: 1.35;
-  margin-top: 0.2rem;
+  font-size: 1.08rem;
+  line-height: 1.3;
+}
+
+.lessonDay {
+  font-weight: 600;
+  margin-right: 0.55rem;
 }
 
 .lessonDetail {
-  color: var(--muted-foreground);
-  font-size: 0.7rem;
-  margin-top: 0.25rem;
+  color: var(--progress-soft);
+  font-size: 0.78rem;
 }
 
 .quiet {
-  color: var(--muted-foreground);
-  font-weight: 470;
+  color: var(--progress-soft);
 }
 
-.rowArrow {
-  color: var(--muted-foreground);
-  height: 0.95rem;
-  margin-top: 0.2rem;
-  transition: transform 180ms var(--ease-standard);
-  width: 0.95rem;
+/* The dashed leader that runs from a lesson to its status. */
+.leader {
+  align-self: center;
+  border-top: 2px dashed var(--progress-faint);
+  flex: 1;
+  min-width: 1.5rem;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .continueRow:hover {
-    background: color-mix(in srgb, var(--card) 55%, transparent);
-    border-top-color: color-mix(in srgb, var(--accent-warm) 42%, var(--border));
-    transform: translateY(-1px);
-  }
-
-  .continueRow:hover .continueAction svg,
-  .phaseCompletion a:hover svg,
-  .lessonLink:hover .rowArrow {
-    transform: translateX(0.22rem);
-  }
-
-  .lessonLink:hover {
-    background: color-mix(in srgb, var(--muted) 45%, transparent);
-    transform: translateY(-1px);
-  }
-
-  .phaseButton:hover .phaseTitle {
-    color: var(--accent-warm);
-  }
+.lessonMarker {
+  align-items: center;
+  border: 2px solid var(--progress-ink);
+  border-radius: 999px;
+  display: inline-flex;
+  flex: none;
+  height: 2.1rem;
+  justify-content: center;
+  width: 2.1rem;
 }
 
-@media (max-width: 40rem) {
-  .experience {
-    gap: 2.5rem;
-  }
-
-  .overview {
-    align-items: start;
-    gap: 1.25rem;
-    grid-template-columns: 7rem minmax(0, 1fr);
-    padding-block: 1.6rem;
-  }
-
-  .ring {
-    position: sticky;
-    top: 5rem;
-    width: 7rem;
-  }
-
-  .ringNumber {
-    font-size: 2.15rem;
-  }
-
-  .ringLabel {
-    font-size: 0.6rem;
-  }
-
-  .overviewCopy {
-    width: 100%;
-  }
-
-  .overviewHeadingRow,
-  .continueRow {
-    align-items: start;
-    flex-direction: column;
-  }
-
-  .overviewHeadingRow {
-    gap: 1rem;
-  }
-
-  .overviewFoot {
-    align-items: start;
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .lessonCount {
-    order: -1;
-  }
-
-  .continueRow {
-    display: flex;
-    gap: 1.25rem;
-    min-height: 0;
-    padding-block: 1.25rem;
-  }
-
-  .continueAction {
-    align-items: center;
-    display: flex;
-    justify-content: space-between;
-    text-align: left;
-    width: 100%;
-  }
-
-  .continueAction strong {
-    margin-top: 0;
-  }
-
-  .timeline {
-    padding-left: 2.25rem;
-  }
-
-  .timelineTrack,
-  .timelineValue {
-    left: 0.6rem;
-  }
-
-  .phaseNode {
-    left: -2.19rem;
-  }
-
-  .phaseButton {
-    gap: 0.7rem;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-
-  .phaseNumber {
-    font-size: 2rem;
-  }
-
-  .phaseTitle {
-    font-size: 1.25rem;
-  }
-
-  .lessonLink,
-  .lessonLocked {
-    padding-inline: 0.25rem;
-  }
+.lessonMarker svg {
+  height: 1rem;
+  width: 1rem;
 }
 
-@media (max-width: 24rem) {
+.lessonMarker[data-state="completed"] {
+  background: var(--progress-ink);
+  color: var(--progress-paper);
+}
+
+.lessonMarker[data-state="locked"] {
+  border-color: var(--progress-faint);
+  color: var(--progress-soft);
+}
+
+.lessonMarker[data-achievement="true"] svg path {
+  animation: check-draw 700ms 300ms var(--ease-standard, ease) both;
+  stroke-dasharray: 30;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 48rem) {
   .overview {
     grid-template-columns: 1fr;
     justify-items: center;
   }
 
-  .ring {
-    position: relative;
-    top: auto;
-    width: 8.5rem;
+  .overviewBody {
+    width: 100%;
   }
 
-  .overviewCopy {
-    width: 100%;
+  .overviewTop {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .overviewDivider {
+    border-left: 0;
+    border-top: 2.5px dotted var(--progress-ink);
+    min-height: 0;
+  }
+
+  .xp {
+    justify-content: center;
+  }
+
+  .continueSection {
+    grid-template-columns: 1fr;
+  }
+
+  .continueDivider {
+    border-left: 0;
+    border-top: 2.5px dotted var(--progress-ink);
+  }
+
+  .recordHeading p {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .branch {
+    width: 1.5rem;
+  }
+
+  .lessonList {
+    --sub-trunk: 2.6rem;
+  }
+
+  .lessonList .branch {
+    width: 1.1rem;
+  }
+
+  .lessonDetail {
+    display: none;
   }
 }
 
 @keyframes phase-arrive {
   from {
     opacity: 0;
-    transform: translateY(0.3rem);
-  }
-}
-
-@keyframes current-node {
-  from {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-warm) 25%, transparent);
+    transform: translateY(6px);
   }
   to {
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-warm) 13%, transparent);
+    opacity: 1;
+    transform: none;
   }
 }
 
 @keyframes xp-gain {
   0% {
     opacity: 0;
-    transform: translateY(0.3rem);
+    transform: translateY(6px);
   }
-  18%,
-  70% {
+  25% {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+  }
+  80% {
+    opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translateY(-0.25rem);
+    transform: translateY(-6px);
   }
 }
 
 @keyframes check-draw {
   from {
-    stroke-dashoffset: 24;
+    stroke-dashoffset: 30;
   }
   to {
     stroke-dashoffset: 0;
@@ -757,11 +709,9 @@
 @media (prefers-reduced-motion: reduce) {
   .ringValue,
   .progressValue,
-  .timelineValue,
   .chevron,
   .phaseReveal,
   .phase,
-  .phaseNode,
   .lessonMarker[data-achievement="true"] svg path,
   .xpGain {
     animation: none !important;
@@ -771,11 +721,9 @@
 
 :global([data-reduced-motion="true"]) .ringValue,
 :global([data-reduced-motion="true"]) .progressValue,
-:global([data-reduced-motion="true"]) .timelineValue,
 :global([data-reduced-motion="true"]) .chevron,
 :global([data-reduced-motion="true"]) .phaseReveal,
 :global([data-reduced-motion="true"]) .phase,
-:global([data-reduced-motion="true"]) .phaseNode,
 :global([data-reduced-motion="true"]) .lessonMarker[data-achievement="true"] svg path,
 :global([data-reduced-motion="true"]) .xpGain {
   animation: none !important;

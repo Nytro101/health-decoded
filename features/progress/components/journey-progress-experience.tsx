@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowRight, Check, ChevronDown, Unlock } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Clock3, LockKeyhole, Unlock } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import sketch from "@/features/journeys/components/journey-sketch.module.css";
 import styles from "@/features/progress/components/journey-progress-experience.module.css";
 import type {
   CompletedLessonHistoryEntry,
@@ -126,6 +127,7 @@ function ProgressRing({
       role="progressbar"
     >
       <svg aria-hidden="true" className={styles.ringSvg} viewBox="0 0 180 180">
+        <circle className={styles.ringInner} cx="90" cy="90" fill="none" r="64" />
         <circle className={styles.ringTrack} cx="90" cy="90" fill="none" r="78" />
         <circle
           className={styles.ringValue}
@@ -159,6 +161,13 @@ function formatDate(value: string) {
   return formatDateSafely(value, { day: "numeric", month: "short", year: "numeric" });
 }
 
+const lessonStatus = {
+  available: { icon: Unlock, label: "Unlocked" },
+  completed: { icon: Check, label: "Complete" },
+  current: { icon: ArrowRight, label: "Next lesson" },
+  locked: { icon: LockKeyhole, label: "Locked" },
+} as const;
+
 function LessonRow({
   achievement,
   completion,
@@ -168,30 +177,15 @@ function LessonRow({
   completion: CompletedLessonHistoryEntry | undefined;
   milestone: ProgressMilestone;
 }) {
-  const completed = milestone.state === "completed";
-  const current = milestone.state === "current";
-  const available = milestone.state === "available";
+  const status = lessonStatus[milestone.state];
+  const StatusIcon = status.icon;
+  const canOpen = milestone.state !== "locked";
   const content = (
     <>
-      <span
-        className={cn(styles.lessonMarker, completed && styles.lessonMarkerComplete)}
-        data-achievement={achievement ? "true" : "false"}
-      >
-        {completed ? (
-          <Check aria-hidden="true" />
-        ) : current ? (
-          <ArrowRight aria-hidden="true" />
-        ) : available ? (
-          <Unlock aria-hidden="true" />
-        ) : null}
-      </span>
+      <span aria-hidden="true" className={styles.branch} />
       <span className={styles.lessonCopy}>
-        <span className={styles.lessonMeta}>
-          Day {milestone.dayNumber}
-          {current ? " · Next lesson" : ""}
-          {available ? " · Unlocked" : ""}
-        </span>
-        <span className={cn(styles.lessonTitle, milestone.state === "locked" && styles.quiet)}>
+        <span className={cn(styles.lessonTitle, !canOpen && styles.quiet)}>
+          <span className={styles.lessonDay}>Day {milestone.dayNumber}</span>
           {milestone.lessonTitle ?? "Future lesson"}
         </span>
         {completion ? (
@@ -200,17 +194,23 @@ function LessonRow({
           </span>
         ) : null}
       </span>
-      {(completed || current || available) && (
-        <ArrowRight aria-hidden="true" className={styles.rowArrow} />
-      )}
+      <span aria-hidden="true" className={styles.leader} />
+      <span
+        className={styles.lessonMarker}
+        data-achievement={achievement ? "true" : "false"}
+        data-state={milestone.state}
+      >
+        <StatusIcon aria-hidden="true" />
+        <span className="sr-only">{status.label}</span>
+      </span>
     </>
   );
 
   return (
     <li className={styles.lessonItem}>
-      {completed || current || available ? (
+      {canOpen ? (
         <Link
-          aria-label={`${completed ? "Review" : current ? "Continue" : "Open"} day ${milestone.dayNumber}: ${milestone.lessonTitle}`}
+          aria-label={`${milestone.state === "completed" ? "Review" : milestone.state === "current" ? "Continue" : "Open"} day ${milestone.dayNumber}: ${milestone.lessonTitle}`}
           className={styles.lessonLink}
           href={`/lessons/${milestone.dayNumber}`}
         >
@@ -262,25 +262,48 @@ export function JourneyProgressExperience({
   }, [achievement]);
 
   return (
-    <div className={styles.experience} data-achievement={achievement ? "true" : "false"}>
+    <div
+      className={cn(sketch.ink, styles.experience)}
+      data-achievement={achievement ? "true" : "false"}
+    >
       <section aria-labelledby="progress-overview" className={styles.overview}>
         <ProgressRing
           entered={entered}
           startValue={startPercentage}
           value={Math.round(data.percentage)}
         />
-        <div className={styles.overviewCopy}>
-          <p className="editorial-eyebrow">Your {data.totalLessons}-day journey</p>
-          <div className={styles.overviewHeadingRow}>
-            <div>
+        <div className={styles.overviewBody}>
+          <div className={styles.overviewTop}>
+            <div className={styles.overviewHeading}>
               <h2 className={styles.overviewTitle} id="progress-overview">
-                Journey overview
+                Your {data.totalLessons}-day journey
               </h2>
-              <p className={styles.journeyTitle}>{data.journeyTitle}</p>
+              <p aria-live={achievement ? "polite" : "off"} className={styles.lessonCount}>
+                {data.completedLessons} of {data.totalLessons} lessons complete ·{" "}
+                {data.journeyComplete
+                  ? "your full journey is ready to revisit."
+                  : lessonsLeftInPhase === 1
+                    ? `one lesson left in ${currentPhase?.title}.`
+                    : `${lessonsLeftInPhase} lessons remain in ${currentPhase?.title}.`}
+              </p>
             </div>
-            <p aria-live={achievement ? "polite" : "off"} className={styles.lessonCount}>
-              {data.completedLessons} of {data.totalLessons} lessons complete
-            </p>
+            <span aria-hidden="true" className={styles.overviewDivider} />
+            <div className={styles.xp}>
+              <AnimatedNumber
+                className={styles.xpNumber}
+                duration={950}
+                from={startXp}
+                live={Boolean(achievement)}
+                to={data.totalLearningXp}
+              />
+              <span className={styles.xpCopy}>
+                <strong>Learning XP</strong>
+                <small>Lesson progress, not medical progress.</small>
+              </span>
+              {achievement && achievement.xpAwarded > 0 ? (
+                <span className={styles.xpGain}>+{achievement.xpAwarded}</span>
+              ) : null}
+            </div>
           </div>
           <div
             aria-label={`${data.completedLessons} of ${data.totalLessons} lessons complete`}
@@ -295,62 +318,57 @@ export function JourneyProgressExperience({
               style={{ transform: `scaleX(${visiblePercentage / 100})` }}
             />
           </div>
-          <div className={styles.overviewFoot}>
-            <p>
-              {data.journeyComplete
-                ? "Your full learning journey is ready to revisit."
-                : lessonsLeftInPhase === 1
-                  ? `One lesson left in ${currentPhase?.title}.`
-                  : `${lessonsLeftInPhase} lessons remain in ${currentPhase?.title}.`}
-            </p>
-            <div className={styles.xp}>
-              <AnimatedNumber
-                className={styles.xpNumber}
-                duration={950}
-                from={startXp}
-                live={Boolean(achievement)}
-                to={data.totalLearningXp}
-              />
-              <span>
-                <strong>Learning XP</strong>
-                <small>Lesson progress, not medical progress.</small>
-              </span>
-              {achievement && achievement.xpAwarded > 0 ? (
-                <span className={styles.xpGain}>+{achievement.xpAwarded}</span>
-              ) : null}
-            </div>
-          </div>
+          <Link
+            aria-label="View all milestones"
+            className={cn(styles.pillLink, styles.milestonesLink)}
+            href="/milestones"
+          >
+            View milestones
+            <ArrowRight aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
+      <span aria-hidden="true" className={sketch.wavyLine} />
+
       {currentLesson ? (
-        <section aria-labelledby="continue-journey" className={styles.continueSection}>
-          <p className="editorial-eyebrow">Continue your journey</p>
-          <Link className={styles.continueRow} href={`/lessons/${currentLesson.dayNumber}`}>
-            <span className={styles.continueCopy}>
-              <span className={styles.continueMeta}>
+        <>
+          <section aria-labelledby="continue-journey" className={styles.continueSection}>
+            <div className={styles.continueCopy}>
+              <p className={styles.continueEyebrow}>Continue your journey</p>
+              <p className={styles.continueMeta}>
                 Day {currentLesson.dayNumber} · {currentPhase?.title}
-              </span>
-              <span className={styles.continueTitle} id="continue-journey">
+              </p>
+              <h2 className={styles.continueTitle} id="continue-journey">
                 {currentLesson.lessonTitle}
-              </span>
+              </h2>
               {currentLesson.subtitle ? (
-                <span className={styles.continueDescription}>{currentLesson.subtitle}</span>
+                <p className={styles.continueDescription}>{currentLesson.subtitle}</p>
               ) : null}
-            </span>
-            <span className={styles.continueAction}>
-              <span>About {currentLesson.estimatedMinutes} min</span>
-              <strong>
-                Continue <ArrowRight aria-hidden="true" />
-              </strong>
-            </span>
-          </Link>
-        </section>
+            </div>
+            <span aria-hidden="true" className={styles.continueDivider} />
+            <div className={styles.continueAction}>
+              <span className={styles.continueTime}>
+                <Clock3 aria-hidden="true" />
+                About {currentLesson.estimatedMinutes} min
+              </span>
+              <Link
+                aria-label={`Continue day ${currentLesson.dayNumber}: ${currentLesson.lessonTitle}`}
+                className={styles.pillLink}
+                href={`/lessons/${currentLesson.dayNumber}`}
+              >
+                Continue
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            </div>
+          </section>
+          <span aria-hidden="true" className={sketch.wavyLine} />
+        </>
       ) : null}
 
       {completedPhase && achievementPhase ? (
         <aside aria-live="polite" className={styles.phaseCompletion}>
-          <p className="editorial-eyebrow">{achievementPhase.title} complete</p>
+          <p className={styles.continueEyebrow}>{achievementPhase.title} complete</p>
           <p>
             {achievementPhase.number === 1
               ? "You’ve learned the essentials. Next, you’ll start applying them to everyday decisions."
@@ -368,21 +386,13 @@ export function JourneyProgressExperience({
 
       <section aria-labelledby="learning-record-title" className={styles.record}>
         <div className={styles.recordHeading}>
-          <div>
-            <h2 className={styles.recordTitle} id="learning-record-title">
-              Your learning record
-            </h2>
-            <p>Follow the path, revisit completed lessons, or open what comes next.</p>
-          </div>
+          <h2 className={styles.recordTitle} id="learning-record-title">
+            Your learning record
+          </h2>
+          <p>Follow the path, revisit completed lessons, or open what comes next.</p>
         </div>
 
-        <div className={styles.timeline}>
-          <span aria-hidden="true" className={styles.timelineTrack} />
-          <span
-            aria-hidden="true"
-            className={styles.timelineValue}
-            style={{ transform: `scaleY(${visiblePercentage / 100})` }}
-          />
+        <ol className={styles.tree}>
           {phases.map((phase, index) => {
             const phaseMilestones = data.milestones.filter(
               (milestone) =>
@@ -397,15 +407,12 @@ export function JourneyProgressExperience({
             const open = openPhase === phase.number;
 
             return (
-              <article
+              <li
                 className={styles.phase}
                 data-state={phaseComplete ? "completed" : phaseCurrent ? "current" : "future"}
                 key={phase.number}
                 style={{ animationDelay: `${index * 70}ms` }}
               >
-                <span aria-hidden="true" className={styles.phaseNode}>
-                  {phaseComplete ? <Check /> : null}
-                </span>
                 <button
                   aria-controls={`learning-phase-${phase.number}`}
                   aria-expanded={open}
@@ -413,7 +420,10 @@ export function JourneyProgressExperience({
                   onClick={() => setOpenPhase(open ? 0 : phase.number)}
                   type="button"
                 >
-                  <span className={styles.phaseNumber}>0{phase.number}</span>
+                  <span aria-hidden="true" className={styles.branch} />
+                  <span className={styles.phaseNumber}>
+                    {phaseComplete ? <Check aria-hidden="true" /> : `0${phase.number}`}
+                  </span>
                   <span className={styles.phaseHeadingCopy}>
                     <span className={styles.phaseTitle}>{phase.title}</span>
                     <span className={styles.phaseMeta}>
@@ -437,10 +447,10 @@ export function JourneyProgressExperience({
                     </ol>
                   </div>
                 </div>
-              </article>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </section>
     </div>
   );

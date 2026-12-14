@@ -68,40 +68,32 @@
 }
 
 .progressHeader {
-  align-items: end;
-  display: flex;
-  gap: 2rem;
-  justify-content: space-between;
+  display: grid;
 }
 
-.progressHeader > header {
-  flex: 1;
+.progressTitle {
+  color: var(--sketch-ink, #3f352f);
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  justify-self: start;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  padding-bottom: 0.5rem;
+  position: relative;
 }
 
-.milestonesLink {
-  flex: none;
-  margin-bottom: 0.15rem;
-}
-
-.milestonesLink svg {
-  height: 1rem;
-  transition: transform var(--duration-fast) var(--ease-standard);
-  width: 1rem;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .milestonesLink:hover svg {
-    transform: translateX(0.2rem);
-  }
+.progressTitle::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cpath d='M0 5 Q 6 0 12 5 T 24 5' fill='none' stroke='%233f352f' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")
+    repeat-x left center / 24px 10px;
+  bottom: -0.35rem;
+  content: "";
+  height: 10px;
+  left: 0;
+  position: absolute;
+  right: 0;
 }
 
 @media (max-width: 40rem) {
-  .progressHeader {
-    align-items: start;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
   .progressPage::before {
     --progress-art-height: 29.3rem;
 
