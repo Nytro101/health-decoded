@@ -347,7 +347,7 @@
 .freezeCount {
   background: var(--sketch-sage-tint);
   border: 2px solid var(--sketch-sage);
-  color: var(--sketch-ink);
+  color: #4f7259;
   border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
   display: inline-flex;
   flex-shrink: 0;

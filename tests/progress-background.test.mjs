@@ -47,8 +47,8 @@ test("progress follows the sketch: overview box, continue row, and a branching l
   assert.match(experience, /className=\{styles\.branch\}/);
   assert.match(experience, /className=\{styles\.leader\}/);
   assert.match(experience, /LockKeyhole/);
-  assert.match(journeyStyles, /\.tree::before\s*\{[^}]*border-left:\s*2px solid/);
-  assert.match(journeyStyles, /\.lessonList::before\s*\{[^}]*border-left:\s*2px solid/);
+  assert.match(journeyStyles, /\.tree::before\s*\{[^}]*repeat-y/);
+  assert.match(journeyStyles, /\.lessonList::before\s*\{[^}]*repeat-y/);
   assert.match(journeyStyles, /\.leader\s*\{[^}]*border-top:\s*2px dashed/);
   assert.match(journeyStyles, /prefers-reduced-motion: reduce/);
 });
