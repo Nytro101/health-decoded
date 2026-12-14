@@ -16,7 +16,6 @@ import { SketchSectionHeader } from "@/features/journeys/components/sketch-secti
 import { WhyThisMatters } from "@/features/journeys/components/why-this-matters";
 import { getJourneyHomeData } from "@/features/journeys/services/journey-home.server";
 import { getJourneyWeek } from "@/features/journeys/services/journey-week.server";
-import { ParchmentSheet } from "@/features/journeys/components/parchment-sheet";
 import { NextStepPanel } from "@/features/next-step/components/next-step-panel";
 import { getNextStep } from "@/features/next-step/services/next-step.server";
 import { fallbackNextStepForJourney } from "@/features/next-step/lib/recommend-next-step";
@@ -195,66 +194,59 @@ export default async function JourneyPage({
 
   return (
     <section className={styles.journeyPage}>
-      <div className={styles.journeyContent}>
-        <ParchmentSheet>
-          <div className="space-y-10 sm:space-y-12">
-            <JourneyGreeting
-              completedLessons={journey.data.progress.completedLessons}
-              currentLessonStatus={
-                journey.data.kind === "ready" ? journey.data.currentLesson.status : undefined
-              }
-              displayName={profile.data.display_name}
-              firstVisit={welcome === "1"}
-              journeyComplete={journey.data.kind === "complete"}
-              totalLessons={journey.data.progress.totalDays}
-            />
+      <div className={`${styles.journeyContent} space-y-12 sm:space-y-16`}>
+        <JourneyGreeting
+          completedLessons={journey.data.progress.completedLessons}
+          currentLessonStatus={
+            journey.data.kind === "ready" ? journey.data.currentLesson.status : undefined
+          }
+          displayName={profile.data.display_name}
+          firstVisit={welcome === "1"}
+          journeyComplete={journey.data.kind === "complete"}
+          totalLessons={journey.data.progress.totalDays}
+        />
 
-            <NextStepPanel
-              aside={
-                journey.data.kind === "ready" ? (
-                  <WhyThisMatters text={journey.data.currentLesson.whyItMatters} />
-                ) : undefined
-              }
-              selection={nextStepSelection}
-              visual={
-                journey.data.kind === "ready" &&
-                nextStepSelection.primary.route ===
-                  `/lessons/${journey.data.currentLesson.dayNumber}`
-                  ? lessonVisuals[journey.data.currentLesson.dayNumber]
-                  : undefined
-              }
-            />
+        <NextStepPanel
+          aside={
+            journey.data.kind === "ready" ? (
+              <WhyThisMatters text={journey.data.currentLesson.whyItMatters} />
+            ) : undefined
+          }
+          selection={nextStepSelection}
+          visual={
+            journey.data.kind === "ready" &&
+            nextStepSelection.primary.route === `/lessons/${journey.data.currentLesson.dayNumber}`
+              ? lessonVisuals[journey.data.currentLesson.dayNumber]
+              : undefined
+          }
+        />
 
-            {showCompletionArrival ? (
-              <LessonCompletionArrival
-                completedLessons={journey.data.progress.completedLessons}
-                dayNumber={completedDay}
-                journeyComplete={journey.data.kind === "complete"}
-              />
-            ) : null}
+        {showCompletionArrival ? (
+          <LessonCompletionArrival
+            completedLessons={journey.data.progress.completedLessons}
+            dayNumber={completedDay}
+            journeyComplete={journey.data.kind === "complete"}
+          />
+        ) : null}
 
-            {thisWeek}
+        {thisWeek}
 
-            {supportTools}
+        {supportTools}
 
-            {journey.data.kind === "complete" ? (
-              <JourneyCompleteState journey={journey.data} />
-            ) : null}
+        {journey.data.kind === "complete" ? <JourneyCompleteState journey={journey.data} /> : null}
 
-            <footer className="flex flex-col items-start gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-xl text-sm leading-6 text-muted-foreground">
-                Want to revisit the short introduction? Previewing it will not change your saved
-                starting preference or learning progress.
-              </p>
-              <Link
-                className={buttonVariants({ fullWidth: false, size: "sm", variant: "secondary" })}
-                href="/onboarding?mode=preview"
-              >
-                Preview onboarding
-              </Link>
-            </footer>
-          </div>
-        </ParchmentSheet>
+        <footer className="flex flex-col items-start gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-xl text-sm leading-6 text-muted-foreground">
+            Want to revisit the short introduction? Previewing it will not change your saved
+            starting preference or learning progress.
+          </p>
+          <Link
+            className={buttonVariants({ fullWidth: false, size: "sm", variant: "secondary" })}
+            href="/onboarding?mode=preview"
+          >
+            Preview onboarding
+          </Link>
+        </footer>
       </div>
     </section>
   );
