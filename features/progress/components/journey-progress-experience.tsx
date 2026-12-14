@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import sketch from "@/features/journeys/components/journey-sketch.module.css";
 import styles from "@/features/progress/components/journey-progress-experience.module.css";
+import { RoughArrow, RoughCoil } from "@/features/progress/components/rough-tree-lines";
 import type {
   CompletedLessonHistoryEntry,
   ProgressMilestone,
@@ -182,7 +183,7 @@ function LessonRow({
   const canOpen = milestone.state !== "locked";
   const content = (
     <>
-      <span aria-hidden="true" className={styles.branch} />
+      <RoughArrow className={styles.branch} />
       <span className={styles.lessonCopy}>
         <span className={cn(styles.lessonTitle, !canOpen && styles.quiet)}>
           <span className={styles.lessonDay}>Day {milestone.dayNumber}</span>
@@ -392,65 +393,72 @@ export function JourneyProgressExperience({
           <p>Follow the path, revisit completed lessons, or open what comes next.</p>
         </div>
 
-        <ol className={styles.tree}>
-          {phases.map((phase, index) => {
-            const phaseMilestones = data.milestones.filter(
-              (milestone) =>
-                milestone.dayNumber >= phase.minimumDay && milestone.dayNumber <= phase.maximumDay,
-            );
-            const completedInPhase = phaseMilestones.filter(
-              (milestone) => milestone.state === "completed",
-            ).length;
-            const phaseComplete = completedInPhase === phaseMilestones.length;
-            const phaseCurrent =
-              !phaseComplete && phaseMilestones.some((item) => item.state === "current");
-            const open = openPhase === phase.number;
+        <div className={styles.treeWrap}>
+          <RoughCoil className={styles.trunk} />
+          <ol className={styles.tree}>
+            {phases.map((phase, index) => {
+              const phaseMilestones = data.milestones.filter(
+                (milestone) =>
+                  milestone.dayNumber >= phase.minimumDay &&
+                  milestone.dayNumber <= phase.maximumDay,
+              );
+              const completedInPhase = phaseMilestones.filter(
+                (milestone) => milestone.state === "completed",
+              ).length;
+              const phaseComplete = completedInPhase === phaseMilestones.length;
+              const phaseCurrent =
+                !phaseComplete && phaseMilestones.some((item) => item.state === "current");
+              const open = openPhase === phase.number;
 
-            return (
-              <li
-                className={styles.phase}
-                data-state={phaseComplete ? "completed" : phaseCurrent ? "current" : "future"}
-                key={phase.number}
-                style={{ animationDelay: `${index * 70}ms` }}
-              >
-                <button
-                  aria-controls={`learning-phase-${phase.number}`}
-                  aria-expanded={open}
-                  className={styles.phaseButton}
-                  onClick={() => setOpenPhase(open ? 0 : phase.number)}
-                  type="button"
+              return (
+                <li
+                  className={styles.phase}
+                  data-state={phaseComplete ? "completed" : phaseCurrent ? "current" : "future"}
+                  key={phase.number}
+                  style={{ animationDelay: `${index * 70}ms` }}
                 >
-                  <span aria-hidden="true" className={styles.branch} />
-                  <span className={styles.phaseNumber}>
-                    {phaseComplete ? <Check aria-hidden="true" /> : `0${phase.number}`}
-                  </span>
-                  <span className={styles.phaseHeadingCopy}>
-                    <span className={styles.phaseTitle}>{phase.title}</span>
-                    <span className={styles.phaseMeta}>
-                      {phase.dayRange} · {completedInPhase} of {phaseMilestones.length} complete
-                      {phaseCurrent ? <em>Current</em> : null}
+                  <button
+                    aria-controls={`learning-phase-${phase.number}`}
+                    aria-expanded={open}
+                    className={styles.phaseButton}
+                    onClick={() => setOpenPhase(open ? 0 : phase.number)}
+                    type="button"
+                  >
+                    <RoughArrow className={styles.branch} />
+                    <span className={styles.phaseNumber}>
+                      {phaseComplete ? <Check aria-hidden="true" /> : `0${phase.number}`}
                     </span>
-                  </span>
-                  <ChevronDown aria-hidden="true" className={styles.chevron} />
-                </button>
-                <div className={styles.phaseReveal} data-open={open ? "true" : "false"}>
-                  <div>
-                    <ol className={styles.lessonList} id={`learning-phase-${phase.number}`}>
-                      {phaseMilestones.map((milestone) => (
-                        <LessonRow
-                          achievement={achievement?.dayNumber === milestone.dayNumber}
-                          completion={completionByDay.get(milestone.dayNumber)}
-                          key={milestone.dayNumber}
-                          milestone={milestone}
-                        />
-                      ))}
-                    </ol>
+                    <span className={styles.phaseHeadingCopy}>
+                      <span className={styles.phaseTitle}>{phase.title}</span>
+                      <span className={styles.phaseMeta}>
+                        {phase.dayRange} · {completedInPhase} of {phaseMilestones.length} complete
+                        {phaseCurrent ? <em>Current</em> : null}
+                      </span>
+                    </span>
+                    <ChevronDown aria-hidden="true" className={styles.chevron} />
+                  </button>
+                  <div className={styles.phaseReveal} data-open={open ? "true" : "false"}>
+                    <div>
+                      <div className={styles.lessonWrap}>
+                        <RoughCoil className={styles.subTrunk} />
+                        <ol className={styles.lessonList} id={`learning-phase-${phase.number}`}>
+                          {phaseMilestones.map((milestone) => (
+                            <LessonRow
+                              achievement={achievement?.dayNumber === milestone.dayNumber}
+                              completion={completionByDay.get(milestone.dayNumber)}
+                              key={milestone.dayNumber}
+                              milestone={milestone}
+                            />
+                          ))}
+                        </ol>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       </section>
     </div>
   );

@@ -366,37 +366,49 @@
 }
 
 .tree {
-  --trunk: 0.85rem;
-
   display: grid;
   gap: 0.5rem;
   padding-left: var(--trunk);
   position: relative;
 }
 
-/* The main trunk the phases branch off: a smooth coil, as in the sketch. */
-.tree::before {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='26' viewBox='0 0 16 26'%3E%3Cpath d='M8 0C14 3 14.5 14 8 14C4 14 4 9.5 8 10C12 10.5 11 20 8 26' fill='none' stroke='%236f947a' stroke-opacity='.8' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E")
-    repeat-y center top / 16px 26px;
-  bottom: 2.15rem;
-  content: "";
-  left: calc(var(--trunk) - 7px);
+/* The coiled trunk the phases branch off (drawn by RoughCoil). */
+.treeWrap {
+  --trunk: 0.85rem;
+
+  position: relative;
+}
+
+.trunk,
+.subTrunk {
+  display: block;
+  pointer-events: none;
   position: absolute;
   top: 0;
   width: 16px;
+}
+
+.trunk {
+  bottom: 2.15rem;
+  left: calc(var(--trunk) - 8px);
+}
+
+.trunk svg,
+.subTrunk svg {
+  display: block;
+  overflow: visible;
 }
 
 .phase {
   animation: phase-arrive 420ms var(--ease-standard, ease) both;
 }
 
-/* A soft, curved branch ending in an arrowhead, to match the coiled trunk. */
+/* A curved branch arrow (RoughArrow) from the trunk to a phase or lesson. */
 .branch {
   align-self: center;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='16' viewBox='0 0 44 16' preserveAspectRatio='none'%3E%3Cpath d='M1 4C10 14 26 14 41 8M35 3.5L41.5 8L35.5 13' fill='none' stroke='%233f352f' stroke-opacity='.85' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
-    no-repeat center / 100% 100%;
   flex: none;
   height: 1rem;
+  overflow: visible;
   width: 2.75rem;
 }
 
@@ -520,25 +532,22 @@
   opacity: 1;
 }
 
-/* Lessons branch off a second, smaller trunk under their phase. */
-.lessonList {
+/* Lessons branch off a second, smaller coiled trunk under their phase. */
+.lessonWrap {
   --sub-trunk: 4.2rem;
 
-  display: grid;
   margin: 0.15rem 0 0.75rem;
-  padding-left: var(--sub-trunk);
   position: relative;
 }
 
-.lessonList::before {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='26' viewBox='0 0 16 26'%3E%3Cpath d='M8 0C14 3 14.5 14 8 14C4 14 4 9.5 8 10C12 10.5 11 20 8 26' fill='none' stroke='%236f947a' stroke-opacity='.8' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E")
-    repeat-y center top / 16px 26px;
+.subTrunk {
   bottom: 1.6rem;
-  content: "";
-  left: calc(var(--sub-trunk) - 7px);
-  position: absolute;
-  top: 0;
-  width: 16px;
+  left: calc(var(--sub-trunk) - 8px);
+}
+
+.lessonList {
+  display: grid;
+  padding-left: var(--sub-trunk);
 }
 
 .lessonList .branch {
@@ -692,7 +701,7 @@
     width: 2rem;
   }
 
-  .lessonList {
+  .lessonWrap {
     --sub-trunk: 3rem;
   }
 

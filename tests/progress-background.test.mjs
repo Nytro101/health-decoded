@@ -44,11 +44,11 @@ test("progress follows the sketch: overview box, continue row, and a branching l
   assert.match(experience, /Continue your journey/);
   assert.match(experience, /Your learning record/);
   assert.match(experience, /Follow the path, revisit completed lessons, or open what comes next\./);
-  assert.match(experience, /className=\{styles\.branch\}/);
   assert.match(experience, /className=\{styles\.leader\}/);
   assert.match(experience, /LockKeyhole/);
-  assert.match(journeyStyles, /\.tree::before\s*\{[^}]*repeat-y/);
-  assert.match(journeyStyles, /\.lessonList::before\s*\{[^}]*repeat-y/);
+  assert.match(experience, /<RoughCoil className=\{styles\.trunk\} \/>/);
+  assert.match(experience, /<RoughCoil className=\{styles\.subTrunk\} \/>/);
+  assert.match(experience, /<RoughArrow className=\{styles\.branch\} \/>/);
   assert.match(journeyStyles, /\.leader\s*\{[^}]*border-top:\s*2px dashed/);
   assert.match(journeyStyles, /prefers-reduced-motion: reduce/);
 });
