@@ -12,8 +12,8 @@ import { useEffect, useRef, useState } from "react";
 const LINE_X = 3;
 const TRUNK_WIDTH = 18;
 
-/** Trunks and arrows share one soft sage line. */
-const LINE_COLOUR = "#6f947a";
+/** Trunks and arrows share one dusty-blue line. */
+const LINE_COLOUR = "#5e7896";
 const LINE_WIDTH = "2.4";
 
 /**

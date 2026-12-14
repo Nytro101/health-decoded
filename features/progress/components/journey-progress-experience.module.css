@@ -1,20 +1,20 @@
-/* Progress page in the Journey notebook language, kept clean: one ink colour,
+/* Progress page in the Journey notebook language, kept clean: ink with honey gold and dusty blue,
    serif headings, solid lines, smooth waves, and a branching record. */
 
 .experience {
   --progress-ink: var(--sketch-ink, #2b2320);
   --progress-soft: var(--sketch-soft, rgb(43 35 32 / 0.74));
   --progress-faint: var(--sketch-faint, rgb(43 35 32 / 0.45));
-  --progress-warm: var(--accent-warm, #b96c55);
-  --progress-warm-tint: #f6e4db;
-  /* Deeper terracotta for filled buttons and small text (contrast above 4.5:1). */
-  --progress-warm-strong: #a65a44;
-  --progress-warm-text: #9c523d;
-  --progress-sage: var(--success, #6f947a);
-  --progress-sage-tint: #e5ece4;
-  /* A soft wash so the overview card is not plain white. */
-  --progress-sage-wash: #edf3eb;
-  --progress-warm-wash: #fbefe7;
+  /* Progress uses honey gold and dusty blue with the ink, not the terracotta and sage. */
+  --progress-gold: #d9a441;
+  --progress-gold-tint: #f8ecd0;
+  /* Dark gold for small text (contrast above 4.5:1 on the paper). */
+  --progress-gold-text: #7f5418;
+  --progress-gold-wash: #fbf3e1;
+  --progress-blue: #5e7896;
+  --progress-blue-tint: #e1e8f1;
+  --progress-blue-wash: #eef2f7;
+  --progress-blue-text: #46607e;
   --progress-ochre: var(--warning, #c28a49);
   --progress-ochre-tint: #f7ead6;
   --progress-paper: #fffaf2;
@@ -28,11 +28,11 @@
 
 .overview {
   align-items: center;
-  background: var(--progress-sage-wash);
+  background: var(--progress-blue-wash);
   border: 2px solid var(--progress-ink);
   border-radius: 2.25rem;
   box-shadow:
-    0 0 0 6px var(--progress-sage-tint),
+    0 0 0 6px var(--progress-blue-tint),
     0 0 0 8px var(--progress-ink);
   display: grid;
   gap: clamp(1.25rem, 3vw, 2.5rem);
@@ -63,12 +63,12 @@
 }
 
 .ringTrack {
-  stroke: #d3e0d2;
+  stroke: #d2dbe7;
   stroke-width: 9;
 }
 
 .ringValue {
-  stroke: var(--progress-sage);
+  stroke: var(--progress-blue);
   stroke-dasharray: 100 100;
   stroke-linecap: round;
   stroke-width: 9;
@@ -174,7 +174,7 @@
 
 .xpGain {
   animation: xp-gain 1.6s var(--ease-standard, ease) both;
-  color: var(--progress-warm);
+  color: var(--progress-blue-text);
   font-weight: 700;
   left: 1.7rem;
   position: absolute;
@@ -190,7 +190,7 @@
 }
 
 .progressValue {
-  background: var(--progress-sage);
+  background: var(--progress-blue);
   display: block;
   height: 100%;
   transform-origin: left center;
@@ -240,12 +240,13 @@
 
 /* The main call to action: filled in the app's terracotta, outlined in ink. */
 .pillPrimary {
-  background: var(--progress-warm-strong);
-  color: var(--accent-warm-foreground, #fffaf3);
+  background: var(--progress-gold);
+  color: var(--progress-ink);
+  font-weight: 600;
 }
 
 .pillPrimary:hover {
-  background: color-mix(in srgb, var(--progress-warm-strong) 85%, #2b2320);
+  background: #cd952f;
 }
 
 .pillLink:focus-visible {
@@ -257,11 +258,19 @@
   justify-self: center;
 }
 
+/* Section waves in dusty blue. */
+.wavyLine {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8' viewBox='0 0 20 8'%3E%3Cpath d='M0 4 Q 5 0 10 4 T 20 4' fill='none' stroke='%235e7896' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")
+    repeat-x left center / 20px 8px;
+  height: 8px;
+  width: 100%;
+}
+
 /* ---------- Continue your journey ---------- */
 
 .continueSection {
   align-items: center;
-  background: var(--progress-warm-wash);
+  background: var(--progress-gold-wash);
   border: 2px solid var(--progress-ink);
   border-radius: 1.75rem;
   box-shadow: 3px 4px 0 var(--progress-ink);
@@ -276,7 +285,7 @@
 }
 
 .continueEyebrow {
-  color: var(--progress-warm-text);
+  color: var(--progress-gold-text);
   display: inline-block;
   font-size: 0.85rem;
   font-weight: 600;
@@ -326,14 +335,14 @@
 }
 
 .continueTime svg {
-  color: var(--progress-warm);
+  color: var(--progress-gold-text);
   height: 1.1rem;
   width: 1.1rem;
 }
 
 .phaseCompletion {
-  background: var(--progress-sage-tint);
-  border: 2px solid var(--progress-sage);
+  background: var(--progress-blue-tint);
+  border: 2px solid var(--progress-blue);
   border-radius: 1rem;
   display: grid;
   gap: 0.6rem;
@@ -477,15 +486,13 @@
 }
 
 .phase[data-state="completed"] .phaseNumber {
-  background: var(--progress-sage);
-  border-color: var(--progress-sage);
+  background: var(--progress-blue);
   color: var(--progress-paper);
 }
 
 .phase[data-state="current"] .phaseNumber {
-  background: var(--progress-warm-tint);
-  border-color: var(--progress-warm);
-  color: var(--progress-warm);
+  background: var(--progress-gold-tint);
+  color: var(--progress-gold-text);
   font-size: 1.5rem;
 }
 
@@ -512,7 +519,7 @@
 }
 
 .phaseMeta em {
-  color: var(--progress-warm-text);
+  color: var(--progress-gold-text);
   font-style: normal;
   font-weight: 600;
   text-decoration: underline;
@@ -593,7 +600,7 @@
 }
 
 .lessonLink:hover {
-  background: color-mix(in srgb, var(--progress-warm-tint) 60%, transparent);
+  background: color-mix(in srgb, var(--progress-gold-tint) 60%, transparent);
   transform: translateX(4px);
 }
 
@@ -663,18 +670,18 @@
 }
 
 .lessonMarker[data-state="completed"] {
-  background: var(--progress-sage);
+  background: var(--progress-blue);
   color: var(--progress-paper);
 }
 
 .lessonMarker[data-state="current"] {
-  background: var(--progress-warm-strong);
-  color: var(--progress-paper);
+  background: var(--progress-gold);
+  color: var(--progress-ink);
 }
 
 .lessonMarker[data-state="available"] {
-  background: var(--progress-ochre-tint);
-  color: #8a5a26;
+  background: var(--progress-paper);
+  color: var(--progress-ink);
 }
 
 .lessonMarker[data-state="locked"] {
