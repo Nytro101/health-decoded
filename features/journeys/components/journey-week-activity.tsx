@@ -3,8 +3,10 @@ import type { WeekDay } from "@/features/journeys/lib/learning-week";
 import type { JourneyWeek } from "@/features/journeys/types/journey-week";
 import {
   StreakFlame,
+  flameDropletPath,
   flameInnerPath,
   flameOuterPath,
+  flameViewBox,
 } from "@/features/streaks/components/streak-flame";
 
 const stateLabels: Record<WeekDay["state"], string> = {
@@ -16,16 +18,14 @@ const stateLabels: Record<WeekDay["state"], string> = {
 
 const outlineColours = {
   today: {
-    outerFill: "#fbe3d2",
-    outerStroke: "#e0682f",
-    innerFill: "#fff3dc",
-    innerStroke: "#f0a15a",
+    outerFill: "#fcf3d2",
+    outerStroke: "#e2b04a",
+    innerFill: "#f8e4ad",
   },
   upcoming: {
-    outerFill: "#efe5d7",
-    outerStroke: "#b5a594",
-    innerFill: "#f7f0e6",
-    innerStroke: "#cbbfb1",
+    outerFill: "#eee6da",
+    outerStroke: "#c9bcac",
+    innerFill: "#e5dbcd",
   },
 } as const;
 
@@ -33,7 +33,7 @@ function DayIcon({ state }: { state: WeekDay["state"] }) {
   if (state === "learned") return <StreakFlame active />;
   if (state === "missed") {
     return (
-      <svg aria-hidden="true" fill="none" viewBox="0 0 56 64">
+      <svg aria-hidden="true" fill="none" viewBox={flameViewBox}>
         <path
           d={flameOuterPath}
           stroke="#c4b6a6"
@@ -42,7 +42,7 @@ function DayIcon({ state }: { state: WeekDay["state"] }) {
           strokeWidth="2"
         />
         <path
-          d="M17 26L39 50M39 26L17 50"
+          d="M16 26L40 54M40 26L16 54"
           stroke="#6b5d52"
           strokeLinecap="round"
           strokeWidth="3.2"
@@ -52,21 +52,16 @@ function DayIcon({ state }: { state: WeekDay["state"] }) {
   }
   const colours = outlineColours[state];
   return (
-    <svg aria-hidden="true" fill="none" viewBox="0 0 56 64">
+    <svg aria-hidden="true" fill="none" viewBox={flameViewBox}>
+      <path d={flameDropletPath} fill={colours.innerFill} />
       <path
         d={flameOuterPath}
         fill={colours.outerFill}
         stroke={colours.outerStroke}
         strokeLinejoin="round"
-        strokeWidth="2.2"
+        strokeWidth="1.8"
       />
-      <path
-        d={flameInnerPath}
-        fill={colours.innerFill}
-        stroke={colours.innerStroke}
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-      />
+      <path d={flameInnerPath} fill={colours.innerFill} />
     </svg>
   );
 }

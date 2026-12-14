@@ -1,59 +1,60 @@
 .flame {
   display: block;
+  overflow: visible;
 }
 
 .active .outer {
-  animation: streak-flame-outer 1.9s ease-in-out infinite alternate;
-  transform-origin: center bottom;
-}
-
-.active .middle {
-  animation: streak-flame-middle 1.55s ease-in-out -0.35s infinite alternate;
-  transform-origin: center bottom;
+  animation: streak-flame-outer 2s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
 }
 
 .active .inner {
-  animation: streak-flame-inner 1.7s ease-in-out -0.75s infinite alternate;
-  transform-origin: center bottom;
+  animation: streak-flame-inner 1.6s ease-in-out -0.6s infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.active .droplet {
+  animation: streak-flame-droplet 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
 }
 
 @keyframes streak-flame-outer {
   from {
-    opacity: 0.88;
-    transform: translateY(1px) rotate(-1deg) scale(0.98);
+    transform: rotate(-1.2deg) scaleY(0.98);
   }
   to {
-    opacity: 1;
-    transform: translateY(-1px) rotate(1deg) scale(1.03);
-  }
-}
-
-@keyframes streak-flame-middle {
-  from {
-    opacity: 0.8;
-    transform: translate(-1px, 1px) rotate(1deg) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translate(1px, -1px) rotate(-1deg) scale(1.04);
+    transform: rotate(1.2deg) scaleY(1.03);
   }
 }
 
 @keyframes streak-flame-inner {
   from {
-    opacity: 0.7;
-    transform: translateY(1px) scale(0.92);
+    transform: rotate(1.5deg) scaleY(0.95);
   }
   to {
+    transform: rotate(-1.5deg) scaleY(1.05);
+  }
+}
+
+@keyframes streak-flame-droplet {
+  0%,
+  100% {
     opacity: 1;
-    transform: translateY(-1px) scale(1.06);
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.75;
+    transform: translateY(-2px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .active .outer,
-  .active .middle,
-  .active .inner {
+  .active .inner,
+  .active .droplet {
     animation: none;
   }
 }
