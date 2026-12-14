@@ -18,7 +18,7 @@
 /* The same kind of backdrop as Stories: a cream wash with small journey
    doodles (flames, calendars, books, drops) running down both margins. */
 .journeyPage::before {
-  background-image: url("/journey/journey-page-background-v8.webp");
+  background-image: url("/journey/journey-page-background-v9.webp");
   background-position: center top;
   background-repeat: repeat-y;
   background-size: 100% auto;
