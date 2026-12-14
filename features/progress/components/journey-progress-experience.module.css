@@ -1,20 +1,18 @@
-/* Progress page in the Journey notebook language, kept clean: ink with honey gold and dusty blue,
+/* Progress page in the Journey notebook language, kept clean: ink with sage green and dusty blue,
    serif headings, solid lines, smooth waves, and a branching record. */
 
 .experience {
   --progress-ink: var(--sketch-ink, #2b2320);
   --progress-soft: var(--sketch-soft, rgb(43 35 32 / 0.74));
   --progress-faint: var(--sketch-faint, rgb(43 35 32 / 0.45));
-  /* Progress uses honey gold and dusty blue with the ink, not the terracotta and sage. */
-  --progress-gold: #d9a441;
-  --progress-gold-tint: #f8ecd0;
-  /* Dark gold for small text (contrast above 4.5:1 on the paper). */
-  --progress-gold-text: #7f5418;
+  /* Progress uses sage green and dusty blue with the ink. */
+  --progress-green: var(--success, #6f947a);
+  --progress-green-tint: #e5ece4;
+  /* Dark green for small text (contrast above 4.5:1 on the paper). */
+  --progress-green-text: #4a6b53;
   --progress-blue: #5e7896;
   --progress-blue-tint: #e1e8f1;
   --progress-blue-text: #46607e;
-  --progress-ochre: var(--warning, #c28a49);
-  --progress-ochre-tint: #f7ead6;
   --progress-paper: #fffaf2;
 
   color: var(--progress-ink);
@@ -146,7 +144,7 @@
 
 .xpNumber {
   align-items: center;
-  background: var(--progress-ochre-tint);
+  background: var(--progress-green-tint);
   border: 2px solid var(--progress-ink);
   border-radius: 999px;
   display: inline-flex;
@@ -203,7 +201,7 @@
 
 .pillLink {
   align-items: center;
-  background: var(--progress-ochre-tint);
+  background: var(--progress-green-tint);
   border: 2px solid var(--progress-ink);
   border-radius: 999px;
   box-shadow: 2px 3px 0 var(--progress-ink);
@@ -227,7 +225,7 @@
 
 /* Hover leans the pill forward and nudges its arrow on, to say "this takes you onward". */
 .pillLink:hover {
-  background: #f3dfc2;
+  background: #d6e2d5;
   box-shadow: 1px 3px 0 var(--progress-ink);
   transform: translateX(3px);
 }
@@ -243,13 +241,13 @@
 
 /* The main call to action: filled in the app's terracotta, outlined in ink. */
 .pillPrimary {
-  background: var(--progress-gold);
+  background: var(--progress-green);
   color: var(--progress-ink);
   font-weight: 600;
 }
 
 .pillPrimary:hover {
-  background: #cd952f;
+  background: #628a6e;
 }
 
 .pillLink:focus-visible {
@@ -292,7 +290,7 @@
 }
 
 .continueEyebrow {
-  color: var(--progress-gold-text);
+  color: var(--progress-green-text);
   display: inline-block;
   font-size: 0.85rem;
   font-weight: 600;
@@ -342,7 +340,7 @@
 }
 
 .continueTime svg {
-  color: var(--progress-gold-text);
+  color: var(--progress-green-text);
   height: 1.1rem;
   width: 1.1rem;
 }
@@ -504,8 +502,8 @@
 }
 
 .phase[data-state="current"] .phaseNumber {
-  background: var(--progress-gold-tint);
-  color: var(--progress-gold-text);
+  background: var(--progress-green-tint);
+  color: var(--progress-green-text);
   font-size: 1.5rem;
 }
 
@@ -532,7 +530,7 @@
 }
 
 .phaseMeta em {
-  color: var(--progress-gold-text);
+  color: var(--progress-green-text);
   font-style: normal;
   font-weight: 600;
   text-decoration: underline;
@@ -613,7 +611,7 @@
 }
 
 .lessonLink:hover {
-  background: color-mix(in srgb, var(--progress-gold-tint) 60%, transparent);
+  background: color-mix(in srgb, var(--progress-green-tint) 60%, transparent);
   transform: translateX(4px);
 }
 
@@ -688,7 +686,7 @@
 }
 
 .lessonMarker[data-state="current"] {
-  background: var(--progress-gold);
+  background: var(--progress-green);
   color: var(--progress-ink);
 }
 
