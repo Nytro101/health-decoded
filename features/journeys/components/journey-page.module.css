@@ -1,15 +1,8 @@
 .journeyPage {
-  --journey-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --journey-gutter: clamp(1rem, 3vw, 3rem);
   --journey-shell-space: var(--shell-top-inset, clamp(1.5rem, 4vw, 3rem));
 
-  background-color: #f9f0e3;
-  /* Enlarge the blank middle of the artwork to carry paper texture behind text. */
-  background-image:
-    linear-gradient(rgb(249 240 227 / 0.5), rgb(249 240 227 / 0.5)),
-    url("/journey/journey-cream-paper-background-v5.webp");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: 200% 100%;
+  background-color: #f8efe1;
   isolation: isolate;
   margin-block-start: calc(0rem - var(--journey-shell-space));
   margin-block-end: calc(0rem - var(--shell-bottom-inset, 0rem));
@@ -22,29 +15,15 @@
   width: 100vw;
 }
 
+/* The same kind of backdrop as Stories: a cream wash with small journey
+   doodles (flames, calendars, books, drops) running down both margins. */
 .journeyPage::before {
-  --journey-art-gutter: max(
-    var(--journey-gutter),
-    calc((100vw - 87.5rem) / 2 + var(--journey-gutter))
-  );
-
-  /* Keep generated drawings strictly outside the content column at every width. */
-  background-image:
-    linear-gradient(rgb(249 240 227 / 0.5), rgb(249 240 227 / 0.5)),
-    url("/journey/journey-cream-paper-background-v5.webp");
+  background-image: url("/journey/journey-page-background-v7.webp");
   background-position: center top;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
+  background-repeat: repeat-y;
+  background-size: 100% auto;
   content: "";
   inset: 0;
-  mask-image: linear-gradient(
-    to right,
-    #000 0%,
-    transparent var(--journey-art-gutter),
-    transparent calc(100% - var(--journey-art-gutter)),
-    #000 100%
-  );
-  opacity: 0.6;
   pointer-events: none;
   position: absolute;
   z-index: 0;
@@ -52,18 +31,42 @@
 
 .journeyContent {
   margin-inline: auto;
-  max-width: calc(87.5rem - var(--journey-gutter) - var(--journey-gutter));
+  max-width: calc(80rem - var(--journey-gutter) - var(--journey-gutter));
   position: relative;
   width: calc(100% - var(--journey-gutter) - var(--journey-gutter));
   z-index: 1;
 }
 
+/* Translucent parchment: the doodled backdrop shows faintly through it. */
+.parchment {
+  background-color: rgb(251 242 223 / 0.7);
+  border-radius: 1.25rem;
+  padding: clamp(1.5rem, 4vw, 3.75rem) clamp(1.25rem, 4.5vw, 4.5rem);
+  position: relative;
+}
+
+.parchment[data-drawn] {
+  background-color: transparent;
+  border-radius: 0;
+}
+
+.parchmentArt {
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  position: absolute;
+}
+
+.parchmentBody {
+  position: relative;
+}
+
 @media (max-width: 48rem) {
   .journeyPage {
-    --journey-gutter: clamp(1rem, 5vw, 1.5rem);
+    --journey-gutter: clamp(0.5rem, 3vw, 1rem);
   }
 
   .journeyPage::before {
-    opacity: 0.25;
+    opacity: 0.6;
   }
 }
