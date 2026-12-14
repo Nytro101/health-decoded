@@ -5,14 +5,14 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[9px] px-5 py-3 text-sm font-semibold transition duration-[var(--duration-fast)] ease-[var(--ease-standard)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:translate-y-px active:scale-[0.98] active:shadow-none disabled:pointer-events-none disabled:opacity-50 sm:w-auto",
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[9px] px-5 py-3 text-sm font-semibold transition duration-[var(--duration-fast)] ease-[var(--ease-standard)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:translate-y-px active:scale-[0.98] active:shadow-none disabled:pointer-events-none disabled:opacity-50 sm:w-auto [&>svg:last-child]:transition-transform [&>svg:last-child]:duration-[var(--duration-fast)] hover:[&>svg:last-child]:translate-x-1 motion-reduce:hover:[&>svg:last-child]:translate-x-0",
   {
     variants: {
       variant: {
         primary:
           "border border-primary bg-primary text-primary-foreground shadow-[0_3px_0_#211814] hover:-translate-y-px hover:bg-[#4b3931] hover:shadow-[0_4px_0_#211814]",
         secondary:
-          "border border-border bg-card text-foreground shadow-[0_2px_0_rgb(61_47_41/0.12)] hover:-translate-y-px hover:border-foreground/25 hover:bg-[#fffdf8] hover:shadow-[0_3px_0_rgb(61_47_41/0.1)]",
+          "border-2 border-foreground bg-card text-foreground shadow-[0_2px_0_var(--foreground)] hover:-translate-y-px hover:bg-[#fffdf8] hover:shadow-[0_3px_0_var(--foreground)]",
         text: "rounded-none px-0 text-primary underline decoration-accent-warm/40 decoration-2 underline-offset-[6px] hover:decoration-accent-warm active:translate-y-0",
       },
       size: {

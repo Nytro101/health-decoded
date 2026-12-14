@@ -2,9 +2,9 @@
    serif headings, solid lines, smooth waves, and a branching record. */
 
 .experience {
-  --progress-ink: var(--sketch-ink, #3f352f);
-  --progress-soft: var(--sketch-soft, rgb(63 53 47 / 0.55));
-  --progress-faint: var(--sketch-faint, rgb(63 53 47 / 0.28));
+  --progress-ink: var(--sketch-ink, #2b2320);
+  --progress-soft: var(--sketch-soft, rgb(43 35 32 / 0.74));
+  --progress-faint: var(--sketch-faint, rgb(43 35 32 / 0.45));
   --progress-warm: var(--accent-warm, #b96c55);
   --progress-warm-tint: #f6e4db;
   /* Deeper terracotta for filled buttons and small text (contrast above 4.5:1). */
@@ -12,6 +12,9 @@
   --progress-warm-text: #9c523d;
   --progress-sage: var(--success, #6f947a);
   --progress-sage-tint: #e5ece4;
+  /* A soft wash so the overview card is not plain white. */
+  --progress-sage-wash: #edf3eb;
+  --progress-warm-wash: #fbefe7;
   --progress-ochre: var(--warning, #c28a49);
   --progress-ochre-tint: #f7ead6;
   --progress-paper: #fffaf2;
@@ -25,12 +28,12 @@
 
 .overview {
   align-items: center;
-  background: color-mix(in srgb, var(--progress-paper) 85%, transparent);
+  background: var(--progress-sage-wash);
   border: 2px solid var(--progress-ink);
   border-radius: 2.25rem;
   box-shadow:
-    0 0 0 6px color-mix(in srgb, var(--progress-sage-tint) 80%, transparent),
-    0 0 0 7.5px color-mix(in srgb, var(--progress-sage) 45%, transparent);
+    0 0 0 6px var(--progress-sage-tint),
+    0 0 0 8px var(--progress-ink);
   display: grid;
   gap: clamp(1.25rem, 3vw, 2.5rem);
   grid-template-columns: auto minmax(0, 1fr);
@@ -60,7 +63,7 @@
 }
 
 .ringTrack {
-  stroke: var(--progress-sage-tint);
+  stroke: #d3e0d2;
   stroke-width: 9;
 }
 
@@ -69,7 +72,7 @@
   stroke-dasharray: 100 100;
   stroke-linecap: round;
   stroke-width: 9;
-  transition: stroke-dashoffset 950ms var(--ease-standard, ease);
+  transition: stroke-dashoffset 1600ms var(--ease-standard, ease);
 }
 
 .ringNumber {
@@ -141,7 +144,7 @@
 .xpNumber {
   align-items: center;
   background: var(--progress-ochre-tint);
-  border: 2px solid var(--progress-ochre);
+  border: 2px solid var(--progress-ink);
   border-radius: 999px;
   display: inline-flex;
   font-family: var(--font-serif);
@@ -191,15 +194,17 @@
   display: block;
   height: 100%;
   transform-origin: left center;
-  transition: transform 950ms var(--ease-standard, ease);
+  transition: transform 1600ms var(--ease-standard, ease);
   width: 100%;
 }
 
 .pillLink {
   align-items: center;
-  background: var(--progress-paper);
+  background: var(--progress-ochre-tint);
   border: 2px solid var(--progress-ink);
   border-radius: 999px;
+  box-shadow: 2px 3px 0 var(--progress-ink);
+  color: var(--progress-ink);
   display: inline-flex;
   font-family: var(--font-serif);
   font-size: 1.05rem;
@@ -208,32 +213,39 @@
   padding: 0.4rem 1.4rem;
   transition:
     background-color var(--duration-fast, 150ms) ease,
+    box-shadow var(--duration-fast, 150ms) ease,
     transform var(--duration-fast, 150ms) ease;
 }
 
 .pillLink svg {
   height: 1rem;
-  transition: transform var(--duration-fast, 150ms) ease;
   width: 1rem;
 }
 
+/* Hover leans the pill forward and nudges its arrow on, to say "this takes you onward". */
 .pillLink:hover {
-  background: var(--progress-warm-tint);
+  background: #f3dfc2;
+  box-shadow: 1px 3px 0 var(--progress-ink);
+  transform: translateX(3px);
 }
 
-/* The main call to action: filled in the app's terracotta. */
+.pillLink:hover svg {
+  animation: nudge-forward 0.9s var(--ease-standard, ease) infinite;
+}
+
+.pillLink:active {
+  box-shadow: 0 1px 0 var(--progress-ink);
+  transform: translate(3px, 2px);
+}
+
+/* The main call to action: filled in the app's terracotta, outlined in ink. */
 .pillPrimary {
   background: var(--progress-warm-strong);
-  border-color: var(--progress-warm-strong);
   color: var(--accent-warm-foreground, #fffaf3);
 }
 
 .pillPrimary:hover {
-  background: color-mix(in srgb, var(--progress-warm-strong) 85%, #3f352f);
-}
-
-.pillLink:hover svg {
-  transform: translateX(0.2rem);
+  background: color-mix(in srgb, var(--progress-warm-strong) 85%, #2b2320);
 }
 
 .pillLink:focus-visible {
@@ -249,10 +261,14 @@
 
 .continueSection {
   align-items: center;
+  background: var(--progress-warm-wash);
+  border: 2px solid var(--progress-ink);
+  border-radius: 1.75rem;
+  box-shadow: 3px 4px 0 var(--progress-ink);
   display: grid;
   gap: 1.25rem 2.5rem;
   grid-template-columns: minmax(0, 1fr) auto auto;
-  padding-inline: clamp(0rem, 2vw, 1rem);
+  padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 3.5vw, 2.25rem);
 }
 
 .continueCopy {
@@ -570,8 +586,24 @@
   transition: background-color var(--duration-fast, 150ms) ease;
 }
 
+.lessonLink {
+  transition:
+    background-color var(--duration-fast, 150ms) ease,
+    transform var(--duration-fast, 150ms) ease;
+}
+
 .lessonLink:hover {
   background: color-mix(in srgb, var(--progress-warm-tint) 60%, transparent);
+  transform: translateX(4px);
+}
+
+.lessonLink:hover .lessonMarker {
+  box-shadow: 1px 2px 0 var(--progress-ink);
+}
+
+.lessonLink:hover .lessonMarker[data-state="current"] svg,
+.lessonLink:hover .lessonMarker[data-state="available"] svg {
+  animation: nudge-forward 0.9s var(--ease-standard, ease) infinite;
 }
 
 .lessonLink:focus-visible {
@@ -615,6 +647,7 @@
 
 .lessonMarker {
   align-items: center;
+  transition: box-shadow var(--duration-fast, 150ms) ease;
   border: 2px solid var(--progress-ink);
   border-radius: 999px;
   display: inline-flex;
@@ -631,20 +664,17 @@
 
 .lessonMarker[data-state="completed"] {
   background: var(--progress-sage);
-  border-color: var(--progress-sage);
   color: var(--progress-paper);
 }
 
 .lessonMarker[data-state="current"] {
-  background: var(--progress-warm);
-  border-color: var(--progress-warm);
+  background: var(--progress-warm-strong);
   color: var(--progress-paper);
 }
 
 .lessonMarker[data-state="available"] {
   background: var(--progress-ochre-tint);
-  border-color: var(--progress-ochre);
-  color: var(--progress-ochre);
+  color: #8a5a26;
 }
 
 .lessonMarker[data-state="locked"] {
@@ -715,6 +745,16 @@
   }
 }
 
+@keyframes nudge-forward {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
 @keyframes phase-arrive {
   from {
     opacity: 0;
@@ -759,9 +799,18 @@
   .phaseReveal,
   .phase,
   .lessonMarker[data-achievement="true"] svg path,
-  .xpGain {
+  .xpGain,
+  .pillLink,
+  .pillLink svg,
+  .lessonLink,
+  .lessonMarker svg {
     animation: none !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .pillLink:hover,
+  .lessonLink:hover {
+    transform: none;
   }
 }
 
@@ -771,7 +820,11 @@
 :global([data-reduced-motion="true"]) .phaseReveal,
 :global([data-reduced-motion="true"]) .phase,
 :global([data-reduced-motion="true"]) .lessonMarker[data-achievement="true"] svg path,
-:global([data-reduced-motion="true"]) .xpGain {
+:global([data-reduced-motion="true"]) .xpGain,
+:global([data-reduced-motion="true"]) .pillLink,
+:global([data-reduced-motion="true"]) .pillLink svg,
+:global([data-reduced-motion="true"]) .lessonLink,
+:global([data-reduced-motion="true"]) .lessonMarker svg {
   animation: none !important;
   transition-duration: 0.01ms !important;
 }

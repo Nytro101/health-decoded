@@ -1,9 +1,9 @@
 /* Hand-drawn notebook language for the Journey page: boxed tags, dotted section rules, solid boxes, wavy lines. */
 
 .ink {
-  --sketch-ink: #3f352f;
-  --sketch-soft: color-mix(in srgb, #3f352f 55%, transparent);
-  --sketch-faint: color-mix(in srgb, #3f352f 28%, transparent);
+  --sketch-ink: #2b2320;
+  --sketch-soft: color-mix(in srgb, #2b2320 74%, transparent);
+  --sketch-faint: color-mix(in srgb, #2b2320 45%, transparent);
   --sketch-warm: var(--accent-warm, #b96c55);
   --sketch-warm-tint: #f6e4db;
   /* Deeper terracotta for filled buttons and small text, so contrast stays above 4.5:1. */
@@ -178,9 +178,9 @@
 .continueButton {
   align-items: center;
   background: var(--sketch-warm-strong);
-  border: 2px solid var(--sketch-warm-strong);
+  border: 2px solid var(--sketch-ink);
   border-radius: 999px 960px 999px 940px / 60px 70px 60px 66px;
-  box-shadow: 2px 3px 0 var(--sketch-faint);
+  box-shadow: 2px 3px 0 var(--sketch-ink);
   color: var(--accent-warm-foreground, #fffaf3);
   display: inline-flex;
   font-family: var(--font-serif);
@@ -194,10 +194,25 @@
     background-color var(--duration-fast, 150ms) var(--ease-standard, ease);
 }
 
+/* Hover leans the button forward and nudges its arrow on, to say "this takes you onward". */
 .continueButton:hover {
-  background: color-mix(in srgb, var(--sketch-warm-strong) 85%, #3f352f);
-  box-shadow: 3px 4px 0 var(--sketch-soft);
-  transform: translate(-1px, -1px);
+  background: color-mix(in srgb, var(--sketch-warm-strong) 85%, #2b2320);
+  box-shadow: 1px 3px 0 var(--sketch-ink);
+  transform: translateX(3px);
+}
+
+.continueButton:hover svg {
+  animation: sketch-nudge-forward 0.9s var(--ease-standard, ease) infinite;
+}
+
+@keyframes sketch-nudge-forward {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
 }
 
 .continueButton:focus-visible {
@@ -446,5 +461,9 @@
   .continueButton:hover,
   .supportLink:hover .supportArrow {
     transform: none;
+  }
+
+  .continueButton:hover svg {
+    animation: none;
   }
 }

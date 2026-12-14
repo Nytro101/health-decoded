@@ -143,7 +143,7 @@ function ProgressRing({
       <span className={styles.ringNumber}>
         <AnimatedNumber
           className={styles.ringNumberValue}
-          duration={950}
+          duration={1600}
           from={startValue}
           to={value}
         />
@@ -292,7 +292,7 @@ export function JourneyProgressExperience({
             <div className={styles.xp}>
               <AnimatedNumber
                 className={styles.xpNumber}
-                duration={950}
+                duration={1600}
                 from={startXp}
                 live={Boolean(achievement)}
                 to={data.totalLearningXp}
