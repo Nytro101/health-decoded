@@ -1440,7 +1440,11 @@ export function DayElevenExperience({ lesson: experience }: { lesson: LessonPlay
       >
         <dl className="max-h-[56dvh] space-y-5 overflow-y-auto pr-2">
           {glossary.map((item) => (
-            <div className="border-b border-border pb-4 last:border-0" key={item.term}>
+            <div
+              className="border-b border-border pb-4 last:border-0"
+              key={item.term}
+              data-definition-term={item.term}
+            >
               <dt className="font-serif-display text-xl">{item.term}</dt>
               <dd className="mt-1 leading-7 text-muted-foreground">{item.definition}</dd>
             </div>

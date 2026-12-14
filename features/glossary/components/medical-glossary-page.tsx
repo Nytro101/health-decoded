@@ -23,7 +23,13 @@ function GlossaryEntry({ entry }: { entry: MedicalGlossaryEntry }) {
   const continuation = getNextLearningAction({ sourceType: "glossary", sourceId: entry.id });
 
   return (
-    <div className={styles.entry} data-glossary-entry id={entry.slug} tabIndex={-1}>
+    <div
+      className={styles.entry}
+      data-definition-term={entry.term}
+      data-glossary-entry
+      id={entry.slug}
+      tabIndex={-1}
+    >
       <dt>
         {entry.term}
         {entry.abbreviation ? <span> ({entry.abbreviation})</span> : null}

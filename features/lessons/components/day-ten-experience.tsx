@@ -1431,7 +1431,7 @@ export function DayTenExperience({ lesson: experience }: { lesson: LessonPlayerV
       >
         <div className="max-h-[60dvh] space-y-5 overflow-y-auto pr-2">
           {glossary.map((entry) => (
-            <section key={entry.term}>
+            <section key={entry.term} data-definition-term={entry.term}>
               <h2 className="font-serif-display text-xl font-semibold">{entry.term}</h2>
               <p className="mt-1 text-sm leading-6 text-muted-foreground">{entry.definition}</p>
             </section>

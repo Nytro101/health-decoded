@@ -69,7 +69,19 @@ export default function PrivacyPage() {
             <li>Learning milestones</li>
             <li>Journey start or completion information</li>
             <li>Dates and times associated with learning activity</li>
+            <li>
+              Weekly activity counts shown only to you on your Journey page: active minutes in the
+              app, trusted resources opened, practice games finished, glossary terms read, and the
+              number of questions answered by the AI guide
+            </li>
           </LegalList>
+          <p>
+            Weekly activity counts record which public Health Decoded content you used (for example,
+            a glossary term or a resource name) and when. They never include anything you type,
+            including the wording of questions you ask the AI guide. Active minutes are measured
+            only while the app is open in front of you and you have interacted with it in the last
+            two minutes. These counts are automatically deleted after eight weeks.
+          </p>
           <p>
             This information is used to provide your personalized learning experience and preserve
             your progress.

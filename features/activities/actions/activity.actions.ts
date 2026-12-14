@@ -2,6 +2,7 @@
 
 import { getAuthenticatedUser } from "@/features/auth/services/auth.server";
 import { matchPairResponseSchema } from "@/features/activities/schemas/activity-response.schema";
+import { recordLearningEvent } from "@/features/journeys/services/learning-events.server";
 import { getServerDatabaseClient } from "@/lib/database/server";
 import { createServerLogger } from "@/lib/logging/server";
 import { settleOptional } from "@/lib/reliability/dependency-boundary";
@@ -42,6 +43,13 @@ export async function evaluateMatchPairAction(input: unknown): Promise<ActivityE
   if (response.error || !evaluated || !evaluated.feedback_message) {
     logger.error("activities.evaluation_failed");
     return { ok: false, message: "We could not check that response right now. Please try again." };
+  }
+
+  if (evaluated.is_complete) {
+    await recordLearningEvent(
+      "game_played",
+      `lesson-activity:${parsed.data.activityId.toLowerCase()}`,
+    );
   }
 
   return {

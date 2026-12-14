@@ -34,6 +34,7 @@ import {
   fingerprintAiRequest,
 } from "@/features/ai/services/ai-rate-limit.server";
 import { assessAiSafety, buildAiSafetyInput } from "@/features/ai/services/ai-safety.server";
+import { recordLearningEvent } from "@/features/journeys/services/learning-events.server";
 import { recordQualifyingLearningActivity } from "@/features/streaks/services/learning-streak.server";
 import type {
   AiChatFailureCategory,
@@ -152,6 +153,12 @@ async function recordLearningExchangeSafely(
     await recordQualifyingLearningActivity("ai_learning_exchange_completed");
   } catch {
     // Streak recording is optional and must never invalidate a completed answer.
+    logAiOperation({ ...loggingContext, outcome: "unexpected" });
+  }
+  try {
+    // Counts that a question was answered for the weekly panel; the question itself is never stored.
+    await recordLearningEvent("question_asked");
+  } catch {
     logAiOperation({ ...loggingContext, outcome: "unexpected" });
   }
 }

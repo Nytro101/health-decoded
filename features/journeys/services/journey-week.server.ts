@@ -3,12 +3,6 @@ import "server-only";
 import { unstable_noStore as noStore } from "next/cache";
 
 import { getAuthenticatedUser } from "@/features/auth/services/auth.server";
-import { dayFiveGlossary } from "@/features/glossary/data/day-five-glossary";
-import { dayFourGlossary } from "@/features/glossary/data/day-four-glossary";
-import { daySevenGlossary } from "@/features/glossary/data/day-seven-glossary";
-import { daySixGlossary } from "@/features/glossary/data/day-six-glossary";
-import { dayThreeGlossary } from "@/features/glossary/data/day-three-glossary";
-import { dayTwoGlossary } from "@/features/glossary/data/day-two-glossary";
 import {
   buildLearningWeek,
   calendarDateIn,
@@ -23,18 +17,11 @@ import { err, ok, type Result } from "@/lib/result/result";
 
 const logger = createServerLogger();
 
-/** Terms each lesson defines, so "words defined" follows the lessons finished this week. */
-const glossaryTermsByDay = new Map<number, number>([
-  [2, dayTwoGlossary.length],
-  [3, dayThreeGlossary.length],
-  [4, dayFourGlossary.length],
-  [5, dayFiveGlossary.length],
-  [6, daySixGlossary.length],
-  [7, daySevenGlossary.length],
-]);
-
-const gameActivityTypes = ["interactive_story", "explain_it_back"];
-
+/**
+ * Everything on the "This week" panel comes from something the learner actually did:
+ * measured active time, lessons completed, resources opened, questions answered by the AI guide,
+ * practice games finished, and definitions read on screen.
+ */
 export async function getJourneyWeek(timezone: string | null): Promise<Result<JourneyWeek>> {
   noStore();
   const user = await getAuthenticatedUser();
@@ -54,15 +41,7 @@ export async function getJourneyWeek(timezone: string | null): Promise<Result<Jo
   };
 
   const database = await getServerDatabaseClient();
-  const [
-    activityDays,
-    learningTime,
-    lessons,
-    questions,
-    resourceOpens,
-    milestoneActivities,
-    lessonGames,
-  ] = await Promise.all([
+  const [activityDays, learningTime, lessons, resourceOpens, events] = await Promise.all([
     database
       .from("user_learning_activity_days")
       .select("activity_date")
@@ -77,25 +56,19 @@ export async function getJourneyWeek(timezone: string | null): Promise<Result<Jo
       .lte("activity_date", sunday),
     database
       .from("lesson_progress")
-      .select("journey_lesson_id, completed_at, journey_lessons!inner(day_number)")
+      .select("journey_lesson_id, completed_at")
       .eq("status", "completed")
       .gte("completed_at", since),
-    database.from("ai_messages").select("created_at").eq("role", "user").gte("created_at", since),
     database
       .from("user_resource_opens")
       .select("opened_at")
       .eq("user_id", user.data.id)
       .gte("opened_at", since),
     database
-      .from("user_milestone_activity_progress")
-      .select("activity_type, completed_at")
+      .from("user_learning_events")
+      .select("event_type, item_key, occurred_at")
       .eq("user_id", user.data.id)
-      .gte("completed_at", since),
-    database
-      .from("activity_progress")
-      .select("completed_at")
-      .eq("status", "completed")
-      .gte("completed_at", since),
+      .gte("occurred_at", since),
   ]);
 
   if (activityDays.error) {
@@ -119,7 +92,8 @@ export async function getJourneyWeek(timezone: string | null): Promise<Result<Jo
     return count(response.data);
   };
 
-  const lessonsThisWeek = lessons.data?.filter((row) => inWeek(row.completed_at)) ?? [];
+  const eventsThisWeek = (type: string) =>
+    events.data?.filter((row) => row.event_type === type && inWeek(row.occurred_at)) ?? [];
 
   return ok({
     days: buildLearningWeek(today, new Set(activityDays.data.map((row) => row.activity_date))),
@@ -130,30 +104,26 @@ export async function getJourneyWeek(timezone: string | null): Promise<Result<Jo
       lessonsLearned: countOrNull(
         lessons,
         "lessons",
-        () => new Set(lessonsThisWeek.map((row) => row.journey_lesson_id)).size,
+        (rows) =>
+          new Set(
+            rows.filter((row) => inWeek(row.completed_at)).map((row) => row.journey_lesson_id),
+          ).size,
       ),
       questionsAsked: countOrNull(
-        questions,
+        events,
         "questions",
-        (rows) => rows.filter((row) => inWeek(row.created_at)).length,
+        () => eventsThisWeek("question_asked").length,
       ),
       resourcesChecked: countOrNull(
         resourceOpens,
         "resources",
         (rows) => rows.filter((row) => inWeek(row.opened_at)).length,
       ),
-      gamesPlayed:
-        lessonGames.error || milestoneActivities.error
-          ? null
-          : lessonGames.data.filter((row) => inWeek(row.completed_at)).length +
-            milestoneActivities.data.filter(
-              (row) => inWeek(row.completed_at) && gameActivityTypes.includes(row.activity_type),
-            ).length,
-      wordsDefined: countOrNull(lessons, "words", () =>
-        lessonsThisWeek.reduce(
-          (total, row) => total + (glossaryTermsByDay.get(row.journey_lessons.day_number) ?? 0),
-          0,
-        ),
+      gamesPlayed: countOrNull(events, "games", () => eventsThisWeek("game_played").length),
+      wordsDefined: countOrNull(
+        events,
+        "words",
+        () => new Set(eventsThisWeek("word_defined").map((row) => row.item_key)).size,
       ),
     },
   });

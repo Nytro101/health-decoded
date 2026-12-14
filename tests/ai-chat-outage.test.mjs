@@ -44,6 +44,7 @@ function chatWithProvider(provider, overrides = {}) {
     recordAiProviderSuccess: () => {},
     logAiOperation: () => {},
     recordQualifyingLearningActivity: async () => {},
+    recordLearningEvent: async () => {},
     sanitizeAiConversationHistory: (messages) => messages,
     loadTrustedAiContext: async ({ message }) => {
       const sources = [...diabetesKnowledgeFor(message), ...credibleSourcesForQuestion(message)];

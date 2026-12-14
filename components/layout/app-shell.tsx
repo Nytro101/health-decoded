@@ -7,6 +7,7 @@ import { PageContainer } from "@/components/layout/page-container";
 import { RouteMotion } from "@/components/motion/route-motion";
 import { AiTutorDrawer } from "@/features/ai/components/ai-tutor-drawer";
 import { FloatingAiTutorTrigger } from "@/features/ai/components/ai-tutor-trigger";
+import { DefinitionReadTracker } from "@/features/journeys/components/definition-read-tracker";
 import { LearningTimeTracker } from "@/features/journeys/components/learning-time-tracker";
 import { type ApplicationRoute } from "@/lib/routes";
 import type { ProfileSettings } from "@/features/profile/types/profile-settings";
@@ -45,6 +46,7 @@ function AppShell({
       {routes ? <BottomNavigation preferences={preferences} routes={routes} /> : null}
       {routes ? <FloatingAiTutorTrigger /> : null}
       {routes ? <LearningTimeTracker /> : null}
+      {routes ? <DefinitionReadTracker /> : null}
       {routes ? (
         <Suspense fallback={null}>
           <AiTutorDrawer preferences={preferences} />

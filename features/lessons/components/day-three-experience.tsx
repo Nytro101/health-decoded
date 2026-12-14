@@ -1750,7 +1750,7 @@ export function DayThreeExperience({ lesson: experience }: { lesson: LessonPlaye
       >
         <div className="max-h-[60dvh] space-y-5 overflow-y-auto pr-2">
           {dayThreeGlossary.map((entry) => (
-            <section key={entry.id}>
+            <section key={entry.id} data-definition-term={entry.term}>
               <h2 className="font-serif-display text-xl font-semibold">{entry.term}</h2>
               <p className="mt-1 text-sm leading-6">{entry.definition}</p>
               <p className="mt-1 text-sm leading-6 text-muted-foreground">

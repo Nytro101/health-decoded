@@ -1,4 +1,4 @@
-/* Hand-drawn notebook language for the Journey page: boxed tags, ruled lines, wavy lines. */
+/* Hand-drawn notebook language for the Journey page: boxed tags, dotted section rules, solid boxes, wavy lines. */
 
 .ink {
   --sketch-ink: #3f352f;
@@ -56,7 +56,7 @@
 }
 
 .rule {
-  border-top: 2px solid var(--sketch-ink);
+  border-top: 2.5px dotted var(--sketch-ink);
   flex: 1;
   min-width: 2rem;
 }
@@ -95,6 +95,7 @@
 }
 
 .whyCalendar {
+  align-self: center;
   grid-area: calendar;
 }
 

@@ -869,6 +869,30 @@ export type Database = {
         };
         Relationships: [];
       };
+      user_learning_events: {
+        Row: {
+          event_type: string;
+          id: number;
+          item_key: string | null;
+          occurred_at: string;
+          user_id: string;
+        };
+        Insert: {
+          event_type: string;
+          id?: never;
+          item_key?: string | null;
+          occurred_at?: string;
+          user_id: string;
+        };
+        Update: {
+          event_type?: string;
+          id?: never;
+          item_key?: string | null;
+          occurred_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       user_learning_streaks: {
         Row: {
           created_at: string;
@@ -1133,6 +1157,10 @@ export type Database = {
           newly_unlocked_ids: string[];
           progress_count: number;
         }[];
+      };
+      record_learning_event: {
+        Args: { p_event_type: string; p_item_key?: string };
+        Returns: undefined;
       };
       record_learning_time: {
         Args: { p_seconds: number };

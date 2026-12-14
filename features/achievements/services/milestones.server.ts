@@ -19,6 +19,7 @@ import { recordQualifyingLearningActivity } from "@/features/streaks/services/le
 import type { QualifyingLearningEvent } from "@/features/streaks/types/learning-streak";
 import { getServerDatabaseClient } from "@/lib/database/server";
 import { unexpectedError } from "@/lib/errors/application-error";
+import { recordLearningEvent } from "@/features/journeys/services/learning-events.server";
 import { createServerLogger } from "@/lib/logging/server";
 import { err, ok, type Result } from "@/lib/result/result";
 
@@ -97,6 +98,25 @@ function idsForEvent(event: Exclude<MilestoneEvent, { event: "lesson_completed" 
   }
 }
 
+/** Finished practice games count toward "games played this week". */
+function gameKeyForEvent(event: MilestoneEvent) {
+  switch (event.event) {
+    case "myth_round_completed":
+    case "myth_replay_completed":
+      return "myth-check";
+    case "decode_label_completed":
+      return "decode-the-label";
+    case "spaced_review_completed":
+      return "spaced-review";
+    case "explain_it_back_completed":
+      return `explain-it-back:${event.challengeId}`;
+    case "interactive_story_completed":
+      return `story:${event.storyId}`;
+    default:
+      return null;
+  }
+}
+
 export async function recognizeMilestoneEvent(
   event: MilestoneEvent,
   options: { recordStreak?: boolean } = {},
@@ -104,6 +124,8 @@ export async function recognizeMilestoneEvent(
   const user = await getAuthenticatedUser();
   if (!user.ok) return err(user.error);
   const streakEvent = qualifyingStreakEvent(event);
+  const gameKey = gameKeyForEvent(event);
+  if (gameKey) await recordLearningEvent("game_played", gameKey);
   const database = await getServerDatabaseClient();
   const streakPromise =
     options.recordStreak && streakEvent

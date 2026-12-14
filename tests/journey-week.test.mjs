@@ -48,11 +48,62 @@ test("weekly minutes and resource opens come from real tracking, not estimates",
   ]);
   assert.match(service, /from\("user_learning_time_days"\)/);
   assert.match(service, /from\("user_resource_opens"\)/);
-  assert.doesNotMatch(service, /estimated_minutes/);
+  assert.doesNotMatch(service, /estimated_minutes|ai_messages|Glossary|activity_progress/);
+  assert.match(service, /from\("user_learning_events"\)/);
   assert.match(migration, /least\(\s*p_seconds,/);
   assert.match(migration, /enable row level security/);
   assert.match(milestones, /record_resource_open/);
   assert.match(shell, /<LearningTimeTracker \/>/);
   assert.match(tracker, /visibilityState === "visible"/);
   assert.match(tracker, /idleAfterMs/);
+});
+
+test("words, games and questions are counted from real actions without storing content", async () => {
+  const [migration, events, tracker, glossaryPage, aiChat, milestones, activities, privacy] =
+    await Promise.all([
+      read("supabase/migrations/20261214000002_weekly_learning_events_and_retention.sql"),
+      read("features/journeys/services/learning-events.server.ts"),
+      read("features/journeys/components/definition-read-tracker.tsx"),
+      read("features/glossary/components/medical-glossary-page.tsx"),
+      read("features/ai/services/ai-chat.server.ts"),
+      read("features/achievements/services/milestones.server.ts"),
+      read("features/activities/actions/activity.actions.ts"),
+      read("app/(public)/privacy/page.tsx"),
+    ]);
+  // Questions are a bare count: the database refuses any key on them.
+  assert.match(migration, /event_type = 'question_asked' and item_key is null/);
+  assert.match(migration, /item_key ~ '\^\[a-z0-9\]\[a-z0-9:-\]\{0,79\}\$'/);
+  assert.match(migration, /interval '56 days'/);
+  assert.match(migration, /revoke insert, update, delete on public\.user_learning_events/);
+  assert.match(events, /never anything the learner typed/);
+  assert.match(tracker, /dwellMs = 2_500/);
+  assert.match(glossaryPage, /data-definition-term=\{entry\.term\}/);
+  assert.match(aiChat, /recordLearningEvent\("question_asked"\)/);
+  assert.match(milestones, /recordLearningEvent\("game_played", gameKey\)/);
+  assert.match(activities, /lesson-activity:/);
+  assert.match(privacy, /automatically deleted after eight weeks/);
+  for (const day of [
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+  ]) {
+    const lesson = await read(`features/lessons/components/day-${day}-experience.tsx`);
+    assert.match(lesson, /data-definition-term=\{(entry|item)\.term\}/, day);
+  }
+});
+
+test("definition keys are public slugs", async () => {
+  const { definitionTermKey } = await import("../features/journeys/lib/definition-term-key.ts");
+  assert.equal(definitionTermKey("Hypoglycemia (low blood sugar)"), "hypoglycemia-low-blood-sugar");
+  assert.equal(definitionTermKey("A1C"), "a1c");
+  assert.match(definitionTermKey("x".repeat(200)), /^[a-z0-9][a-z0-9:-]{0,79}$/);
 });
