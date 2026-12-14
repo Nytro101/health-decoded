@@ -4,33 +4,20 @@ import { useEffect, useRef, useState } from "react";
 
 /*
  * The learning record's trunks and branch arrows:
- *  - each trunk is a gentle wavy line that ends where its last arrow turns off;
+ *  - each trunk is a straight line that ends where its last arrow turns off;
  *  - the arrow is Lucide's "corner-down-right" (ISC, lucide.dev) with a longer run.
  */
 
 /** Where the trunk runs across its column. */
 const LINE_X = 3;
-/** How far the wave swings either side of the line. */
-const WAVE_AMPLITUDE = 2.5;
-/** Length of one half-wave down the trunk. */
-const HALF_WAVE = 18;
 const TRUNK_WIDTH = 18;
 
-const SAGE = "#6f947a";
-const INK = "#3f352f";
-
-/** A smooth wave straight down from the top to `height`. */
-function wavePath(height: number): string {
-  const halves = Math.floor(height / HALF_WAVE);
-  if (halves === 0) return `M${LINE_X} 0V${height}`;
-  let d = `M${LINE_X} 0q${WAVE_AMPLITUDE * 2} ${HALF_WAVE / 2} 0 ${HALF_WAVE}`;
-  for (let i = 1; i < halves; i++) d += `t0 ${HALF_WAVE}`;
-  const rest = height - halves * HALF_WAVE;
-  return rest > 0 ? `${d}v${rest}` : d;
-}
+/** Trunks and arrows share one soft sage line. */
+const LINE_COLOUR = "#6f947a";
+const LINE_WIDTH = "1.6";
 
 /**
- * One wavy trunk. It finds the arrows of its `group` inside its parent and
+ * One straight trunk. It finds the arrows of its `group` inside its parent and
  * ends where the last one turns off.
  */
 export function TreeTrunk({ className, group }: { className?: string | undefined; group: string }) {
@@ -71,14 +58,14 @@ export function TreeTrunk({ className, group }: { className?: string | undefined
           fill="none"
           height={layout.height}
           overflow="visible"
-          stroke={SAGE}
+          stroke={LINE_COLOUR}
           strokeLinecap="round"
           strokeLinejoin="round"
-          strokeWidth="1.8"
+          strokeWidth={LINE_WIDTH}
           viewBox={`0 0 ${TRUNK_WIDTH} ${layout.height}`}
           width={TRUNK_WIDTH}
         >
-          <path d={wavePath(layout.height)} />
+          <path d={`M${LINE_X} 0V${layout.height}`} />
         </svg>
       ) : null}
     </span>
@@ -96,15 +83,17 @@ export function TreeArrow({ className, group }: { className?: string | undefined
       className={className}
       data-branch={group}
       fill="none"
-      stroke={INK}
+      stroke={LINE_COLOUR}
       strokeLinecap="round"
       strokeLinejoin="round"
-      strokeOpacity="0.85"
-      strokeWidth="1.8"
-      viewBox="0 0 44 26"
+      strokeWidth={LINE_WIDTH}
     >
-      <path d="M3 0v8a5 5 0 0 0 5 5h33" />
-      <path d="m35 7 6 6-6 6" />
+      {/* Drawn in pixels so the stem always meets the trunk; the run stretches to the arrow's width. */}
+      <path d="M3 0v8a5 5 0 0 0 5 5" />
+      <line x1="8" x2="100%" y1="13" y2="13" />
+      <svg overflow="visible" x="100%" y="13">
+        <path d="m-6-6 6 6-6 6" />
+      </svg>
     </svg>
   );
 }
