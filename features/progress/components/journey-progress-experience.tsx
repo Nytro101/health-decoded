@@ -330,8 +330,6 @@ export function JourneyProgressExperience({
         </div>
       </section>
 
-      <span aria-hidden="true" className={styles.wavyLine} />
-
       {currentLesson ? (
         <>
           <section aria-labelledby="continue-journey" className={styles.continueSection}>
@@ -363,7 +361,6 @@ export function JourneyProgressExperience({
               </Link>
             </div>
           </section>
-          <span aria-hidden="true" className={styles.wavyLine} />
         </>
       ) : null}
 

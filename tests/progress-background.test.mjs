@@ -49,7 +49,7 @@ test("progress follows the sketch: overview box, continue row, and a branching l
   assert.match(experience, /<TreeTrunk className=\{styles\.trunk\} group="phase" \/>/);
   assert.match(experience, /<TreeTrunk className=\{styles\.subTrunk\} group="lesson" \/>/);
   assert.match(experience, /<TreeArrow className=\{styles\.branch\} group="lesson" \/>/);
-  assert.match(journeyStyles, /\.leader\s*\{[^}]*border-top:\s*2px dashed/);
+  assert.match(journeyStyles, /\.leader\s*\{[^}]*border-top:\s*2px dotted/);
   assert.match(journeyStyles, /prefers-reduced-motion: reduce/);
 });
 

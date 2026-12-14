@@ -30,7 +30,7 @@
   backdrop-filter: blur(14px) saturate(1.35);
   background: linear-gradient(160deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.22));
   border: 2px solid var(--progress-ink);
-  border-radius: 2.25rem;
+  border-radius: 2rem;
   box-shadow:
     inset 0 1.5px 0 rgb(255 255 255 / 0.85),
     inset 0 -10px 24px rgb(255 255 255 / 0.18),
@@ -259,14 +259,6 @@
   justify-self: center;
 }
 
-/* Section waves in sage. */
-.wavyLine {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8' viewBox='0 0 20 8'%3E%3Cpath d='M0 4 Q 5 0 10 4 T 20 4' fill='none' stroke='%236f947a' stroke-opacity='.85' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E")
-    repeat-x left center / 20px 8px;
-  height: 8px;
-  width: 100%;
-}
-
 /* ---------- Continue your journey ---------- */
 
 .continueSection {
@@ -275,7 +267,7 @@
   backdrop-filter: blur(14px) saturate(1.35);
   background: linear-gradient(160deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.22));
   border: 2px solid var(--progress-ink);
-  border-radius: 1.75rem;
+  border-radius: 2rem;
   box-shadow:
     inset 0 1.5px 0 rgb(255 255 255 / 0.85),
     3px 4px 0 var(--progress-ink);
@@ -374,7 +366,7 @@
    open, because each phase's reveal animates its own height. */
 .record {
   background: rgb(255 255 255 / 0.18);
-  border: 2.5px dotted var(--progress-ink);
+  border: 2px dashed var(--progress-ink);
   border-radius: 2rem;
   display: grid;
   gap: 1.75rem;
@@ -655,10 +647,10 @@
   color: var(--progress-soft);
 }
 
-/* The dashed leader that runs from a lesson to its status. */
+/* The dotted leader that runs from a lesson to its status. */
 .leader {
   align-self: center;
-  border-top: 2px dashed var(--progress-faint);
+  border-top: 2px dotted var(--progress-faint);
   flex: 1;
   min-width: 1.5rem;
 }
