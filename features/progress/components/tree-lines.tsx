@@ -14,7 +14,7 @@ const TRUNK_WIDTH = 18;
 
 /** Trunks and arrows share one soft sage line. */
 const LINE_COLOUR = "#6f947a";
-const LINE_WIDTH = "1.6";
+const LINE_WIDTH = "2.4";
 
 /**
  * One straight trunk. It finds the arrows of its `group` inside its parent and
