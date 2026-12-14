@@ -3,7 +3,7 @@ import { LiveCalendar } from "@/features/journeys/components/live-calendar";
 
 export function WhyThisMatters({ text }: { text: string }) {
   return (
-    <section aria-labelledby="why-this-matters" className={styles.whyGrid}>
+    <section aria-labelledby="why-this-matters" className={`${styles.ink} ${styles.whyGrid}`}>
       <h3
         className={`${styles.whyHeading} ${styles.plainUnderline} self-start pt-1 text-sm font-bold uppercase tracking-[0.14em] text-[#3f352f]`}
         id="why-this-matters"

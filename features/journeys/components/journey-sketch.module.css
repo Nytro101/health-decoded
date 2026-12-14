@@ -192,8 +192,74 @@
   color: var(--sketch-ink);
   flex-shrink: 0;
   padding: 0.5rem 0.6rem 0.6rem;
-  transform: rotate(1deg);
   width: 11.5rem;
+}
+
+/* The calendar hangs from a nail by a cord and swings on its hinge when hovered. */
+.calendarMount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.calendarNail {
+  background: radial-gradient(circle at 35% 35%, #8a7b6e, var(--sketch-ink) 70%);
+  border-radius: 999px;
+  box-shadow: 1px 1px 0 var(--sketch-faint);
+  height: 0.6rem;
+  position: relative;
+  width: 0.6rem;
+  z-index: 2;
+}
+
+.calendarSwing {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  margin-top: -0.3rem;
+  transform: rotate(1.5deg);
+  transform-origin: 50% 0;
+}
+
+.calendarCord {
+  display: block;
+  height: 1.1rem;
+  width: 6rem;
+}
+
+.calendarMount:hover .calendarSwing {
+  animation: calendar-swing 2.2s cubic-bezier(0.36, 0.05, 0.3, 1) both;
+}
+
+@keyframes calendar-swing {
+  0% {
+    transform: rotate(1.5deg);
+  }
+  14% {
+    transform: rotate(9deg);
+  }
+  32% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(4.5deg);
+  }
+  66% {
+    transform: rotate(-2.5deg);
+  }
+  82% {
+    transform: rotate(1.8deg);
+  }
+  100% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendarMount:hover .calendarSwing {
+    animation: none;
+  }
 }
 
 .calendarGrid {

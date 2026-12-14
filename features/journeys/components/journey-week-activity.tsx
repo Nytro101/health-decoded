@@ -1,10 +1,11 @@
 import styles from "@/features/journeys/components/journey-sketch.module.css";
 import type { WeekDay } from "@/features/journeys/lib/learning-week";
 import type { JourneyWeek } from "@/features/journeys/types/journey-week";
-import { StreakFlame } from "@/features/streaks/components/streak-flame";
-
-const flameOutline =
-  "M28 2c4 12-7 16-3 27 3-5 10-8 11-17 12 13 17 25 11 39-3 8-10 11-19 11C12 62 5 51 8 38c2-10 10-15 13-25 1 9 3 12 7 16 4-9-2-17 0-27Z";
+import {
+  StreakFlame,
+  flameInnerPath,
+  flameOuterPath,
+} from "@/features/streaks/components/streak-flame";
 
 const stateLabels: Record<WeekDay["state"], string> = {
   learned: "learned",
@@ -13,30 +14,58 @@ const stateLabels: Record<WeekDay["state"], string> = {
   upcoming: "still ahead",
 };
 
+const outlineColours = {
+  today: {
+    outerFill: "#fbe3d2",
+    outerStroke: "#e0682f",
+    innerFill: "#fff3dc",
+    innerStroke: "#f0a15a",
+  },
+  upcoming: {
+    outerFill: "#efe5d7",
+    outerStroke: "#b5a594",
+    innerFill: "#f7f0e6",
+    innerStroke: "#cbbfb1",
+  },
+} as const;
+
 function DayIcon({ state }: { state: WeekDay["state"] }) {
   if (state === "learned") return <StreakFlame active />;
   if (state === "missed") {
     return (
-      <svg aria-hidden="true" fill="none" viewBox="0 0 48 48">
+      <svg aria-hidden="true" fill="none" viewBox="0 0 56 64">
         <path
-          d="M10 11c9 8 19 18 28 27M38 10C28 19 19 28 10 38"
-          stroke="#3f352f"
+          d={flameOuterPath}
+          stroke="#c4b6a6"
+          strokeDasharray="4 4"
+          strokeLinejoin="round"
+          strokeWidth="2"
+        />
+        <path
+          d="M17 26L39 50M39 26L17 50"
+          stroke="#6b5d52"
           strokeLinecap="round"
-          strokeOpacity=".7"
-          strokeWidth="4"
+          strokeWidth="3.2"
         />
       </svg>
     );
   }
+  const colours = outlineColours[state];
   return (
     <svg aria-hidden="true" fill="none" viewBox="0 0 56 64">
       <path
-        d={flameOutline}
-        stroke={state === "today" ? "#d95d28" : "#3f352f"}
-        strokeDasharray={state === "today" ? "5 4" : undefined}
+        d={flameOuterPath}
+        fill={colours.outerFill}
+        stroke={colours.outerStroke}
         strokeLinejoin="round"
-        strokeOpacity={state === "today" ? 0.9 : 0.45}
-        strokeWidth="2.5"
+        strokeWidth="2.2"
+      />
+      <path
+        d={flameInnerPath}
+        fill={colours.innerFill}
+        stroke={colours.innerStroke}
+        strokeLinejoin="round"
+        strokeWidth="1.5"
       />
     </svg>
   );

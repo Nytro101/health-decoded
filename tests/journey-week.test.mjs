@@ -107,3 +107,17 @@ test("definition keys are public slugs", async () => {
   assert.equal(definitionTermKey("A1C"), "a1c");
   assert.match(definitionTermKey("x".repeat(200)), /^[a-z0-9][a-z0-9:-]{0,79}$/);
 });
+
+test("the calendar hangs from a nail and swings on hover, except with reduced motion", async () => {
+  const [calendar, css] = await Promise.all([
+    read("features/journeys/components/live-calendar.tsx"),
+    read("features/journeys/components/journey-sketch.module.css"),
+  ]);
+  assert.match(calendar, /calendarNail/);
+  assert.match(css, /\.calendarMount:hover \.calendarSwing \{\s*animation: calendar-swing/);
+  assert.match(css, /transform-origin: 50% 0/);
+  assert.match(
+    css,
+    /prefers-reduced-motion: reduce\) \{\s*\.calendarMount:hover \.calendarSwing \{\s*animation: none/,
+  );
+});
