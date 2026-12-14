@@ -385,12 +385,11 @@
   pointer-events: none;
   position: absolute;
   top: 0;
-  width: 16px;
+  width: 18px;
 }
 
 .trunk {
-  bottom: 2.15rem;
-  left: calc(var(--trunk) - 8px);
+  left: calc(var(--trunk) - 6px);
 }
 
 .trunk svg,
@@ -407,7 +406,7 @@
 .branch {
   align-self: center;
   flex: none;
-  height: 1rem;
+  height: 1.05rem;
   overflow: visible;
   width: 2.75rem;
 }
@@ -468,7 +467,8 @@
 .phase[data-state="current"] .phaseNumber {
   background: var(--progress-warm-tint);
   border-color: var(--progress-warm);
-  color: var(--progress-warm-text);
+  color: var(--progress-warm);
+  font-size: 1.5rem;
 }
 
 .phaseHeadingCopy {
@@ -541,8 +541,7 @@
 }
 
 .subTrunk {
-  bottom: 1.6rem;
-  left: calc(var(--sub-trunk) - 8px);
+  left: calc(var(--sub-trunk) - 6px);
 }
 
 .lessonList {
