@@ -29,13 +29,13 @@ test("journey background is full-bleed while page content remains centered and r
   assert.doesNotMatch(styles, /\.journeyContent::before/);
 });
 
-test("journey content sits on translucent parchment with a hand-drawn wavy edge", async () => {
+test("journey content sits on translucent parchment with a smooth wavy edge", async () => {
   assert.match(page, /<ParchmentSheet>/);
   assert.match(sheet, /fillOpacity="0\.[0-6]\d*"/);
   assert.doesNotMatch(sheet, /Gradient|feTurbulence/);
   assert.match(sheet, /ResizeObserver/);
   assert.match(sheet, /aria-hidden="true"/);
-  assert.match(styles, /\.parchment\s*\{[\s\S]*background-color:\s*rgb\(251 242 223 \/ 0\.\d+\)/);
+  assert.match(styles, /\.parchment\s*\{[\s\S]*background-color:\s*rgb\(251 243 226 \/ 0\.[0-6]\d*\)/);
 
   const { wavyOutline } = await import("../features/journeys/lib/wavy-outline.ts");
   const first = wavyOutline(800, 1200);
