@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import sketch from "@/features/journeys/components/journey-sketch.module.css";
 import styles from "@/features/progress/components/journey-progress-experience.module.css";
-import { TreeArrow, TreeCoil } from "@/features/progress/components/tree-lines";
+import { TreeArrow, TreeTrunk } from "@/features/progress/components/tree-lines";
 import type {
   CompletedLessonHistoryEntry,
   ProgressMilestone,
@@ -394,7 +394,7 @@ export function JourneyProgressExperience({
         </div>
 
         <div className={styles.treeWrap}>
-          <TreeCoil className={styles.trunk} group="phase" />
+          <TreeTrunk className={styles.trunk} group="phase" />
           <ol className={styles.tree}>
             {phases.map((phase, index) => {
               const phaseMilestones = data.milestones.filter(
@@ -440,7 +440,7 @@ export function JourneyProgressExperience({
                   <div className={styles.phaseReveal} data-open={open ? "true" : "false"}>
                     <div>
                       <div className={styles.lessonWrap}>
-                        <TreeCoil className={styles.subTrunk} group="lesson" />
+                        <TreeTrunk className={styles.subTrunk} group="lesson" />
                         <ol className={styles.lessonList} id={`learning-phase-${phase.number}`}>
                           {phaseMilestones.map((milestone) => (
                             <LessonRow
