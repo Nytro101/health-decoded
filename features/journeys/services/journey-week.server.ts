@@ -54,7 +54,15 @@ export async function getJourneyWeek(timezone: string | null): Promise<Result<Jo
   };
 
   const database = await getServerDatabaseClient();
-  const [activityDays, lessons, questions, milestoneActivities, lessonGames] = await Promise.all([
+  const [
+    activityDays,
+    learningTime,
+    lessons,
+    questions,
+    resourceOpens,
+    milestoneActivities,
+    lessonGames,
+  ] = await Promise.all([
     database
       .from("user_learning_activity_days")
       .select("activity_date")
@@ -62,11 +70,22 @@ export async function getJourneyWeek(timezone: string | null): Promise<Result<Jo
       .gte("activity_date", monday)
       .lte("activity_date", sunday),
     database
+      .from("user_learning_time_days")
+      .select("active_seconds")
+      .eq("user_id", user.data.id)
+      .gte("activity_date", monday)
+      .lte("activity_date", sunday),
+    database
       .from("lesson_progress")
-      .select("completed_at, journey_lessons!inner(day_number, lessons!inner(estimated_minutes))")
+      .select("journey_lesson_id, completed_at, journey_lessons!inner(day_number)")
       .eq("status", "completed")
       .gte("completed_at", since),
     database.from("ai_messages").select("created_at").eq("role", "user").gte("created_at", since),
+    database
+      .from("user_resource_opens")
+      .select("opened_at")
+      .eq("user_id", user.data.id)
+      .gte("opened_at", since),
     database
       .from("user_milestone_activity_progress")
       .select("activity_type, completed_at")
@@ -79,37 +98,62 @@ export async function getJourneyWeek(timezone: string | null): Promise<Result<Jo
       .gte("completed_at", since),
   ]);
 
-  if (
-    activityDays.error ||
-    lessons.error ||
-    questions.error ||
-    milestoneActivities.error ||
-    lessonGames.error
-  ) {
-    logger.error("journey_week.data_unavailable");
+  if (activityDays.error) {
+    logger.error("journey_week.activity_days_unavailable");
     return err(unexpectedError());
   }
 
-  const lessonsThisWeek = lessons.data.filter((row) => inWeek(row.completed_at));
-  const milestonesThisWeek = milestoneActivities.data.filter((row) => inWeek(row.completed_at));
+  /** A stat whose source failed shows as unknown rather than a misleading zero. */
+  const countOrNull = <Row>(
+    response: { data: Row[] | null; error: { code?: string } | null },
+    name: string,
+    count: (rows: Row[]) => number,
+  ) => {
+    if (response.error || !response.data) {
+      logger.error("journey_week.stat_unavailable", {
+        stat: name,
+        error_code: response.error?.code,
+      });
+      return null;
+    }
+    return count(response.data);
+  };
+
+  const lessonsThisWeek = lessons.data?.filter((row) => inWeek(row.completed_at)) ?? [];
 
   return ok({
     days: buildLearningWeek(today, new Set(activityDays.data.map((row) => row.activity_date))),
     stats: {
-      minutesSpent: lessonsThisWeek.reduce(
-        (total, row) => total + row.journey_lessons.lessons.estimated_minutes,
-        0,
+      minutesSpent: countOrNull(learningTime, "minutes", (rows) =>
+        Math.floor(rows.reduce((total, row) => total + row.active_seconds, 0) / 60),
       ),
-      lessonsLearned: lessonsThisWeek.length,
-      questionsAsked: questions.data.filter((row) => inWeek(row.created_at)).length,
-      resourcesChecked: milestonesThisWeek.filter((row) => row.activity_type === "trusted_resource")
-        .length,
+      lessonsLearned: countOrNull(
+        lessons,
+        "lessons",
+        () => new Set(lessonsThisWeek.map((row) => row.journey_lesson_id)).size,
+      ),
+      questionsAsked: countOrNull(
+        questions,
+        "questions",
+        (rows) => rows.filter((row) => inWeek(row.created_at)).length,
+      ),
+      resourcesChecked: countOrNull(
+        resourceOpens,
+        "resources",
+        (rows) => rows.filter((row) => inWeek(row.opened_at)).length,
+      ),
       gamesPlayed:
-        lessonGames.data.filter((row) => inWeek(row.completed_at)).length +
-        milestonesThisWeek.filter((row) => gameActivityTypes.includes(row.activity_type)).length,
-      wordsDefined: lessonsThisWeek.reduce(
-        (total, row) => total + (glossaryTermsByDay.get(row.journey_lessons.day_number) ?? 0),
-        0,
+        lessonGames.error || milestoneActivities.error
+          ? null
+          : lessonGames.data.filter((row) => inWeek(row.completed_at)).length +
+            milestoneActivities.data.filter(
+              (row) => inWeek(row.completed_at) && gameActivityTypes.includes(row.activity_type),
+            ).length,
+      wordsDefined: countOrNull(lessons, "words", () =>
+        lessonsThisWeek.reduce(
+          (total, row) => total + (glossaryTermsByDay.get(row.journey_lessons.day_number) ?? 0),
+          0,
+        ),
       ),
     },
   });

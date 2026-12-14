@@ -827,6 +827,48 @@ export type Database = {
         };
         Relationships: [];
       };
+      user_learning_time_days: {
+        Row: {
+          active_seconds: number;
+          activity_date: string;
+          last_recorded_at: string;
+          user_id: string;
+        };
+        Insert: {
+          active_seconds?: number;
+          activity_date: string;
+          last_recorded_at?: string;
+          user_id: string;
+        };
+        Update: {
+          active_seconds?: number;
+          activity_date?: string;
+          last_recorded_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      user_resource_opens: {
+        Row: {
+          id: number;
+          opened_at: string;
+          resource_id: string;
+          user_id: string;
+        };
+        Insert: {
+          id?: never;
+          opened_at?: string;
+          resource_id: string;
+          user_id: string;
+        };
+        Update: {
+          id?: never;
+          opened_at?: string;
+          resource_id?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       user_learning_streaks: {
         Row: {
           created_at: string;
@@ -1091,6 +1133,14 @@ export type Database = {
           newly_unlocked_ids: string[];
           progress_count: number;
         }[];
+      };
+      record_learning_time: {
+        Args: { p_seconds: number };
+        Returns: undefined;
+      };
+      record_resource_open: {
+        Args: { p_resource_id: string };
+        Returns: undefined;
       };
       record_learning_activity: {
         Args: { p_event_type: string };

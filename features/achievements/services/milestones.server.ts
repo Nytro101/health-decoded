@@ -159,13 +159,20 @@ export async function recognizeMilestoneEvent(
         : event.event === "interactive_story_completed"
           ? { type: "interactive_story", itemId: event.storyId }
           : { type: "trusted_resource", itemId: event.resourceId };
-    const [recorded] = await Promise.all([
+    const [recorded, resourceOpen] = await Promise.all([
       database.rpc("record_milestone_activity", {
         p_activity_type: activity.type,
         p_item_id: activity.itemId,
       }),
+      // Every opening counts toward "resources checked this week", not only the first.
+      activity.type === "trusted_resource"
+        ? database.rpc("record_resource_open", { p_resource_id: activity.itemId })
+        : null,
       streakPromise,
     ]);
+    if (resourceOpen?.error) {
+      logger.error("milestones.resource_open_failed", { error_code: resourceOpen.error.code });
+    }
     const row = recorded.data?.[0];
     if (recorded.error || !row) {
       logger.error("milestones.activity_progress_failed", {

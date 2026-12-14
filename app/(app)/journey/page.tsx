@@ -10,6 +10,7 @@ import styles from "@/features/journeys/components/journey-page.module.css";
 import sketch from "@/features/journeys/components/journey-sketch.module.css";
 import { JourneyUnavailableState } from "@/features/journeys/components/journey-unavailable-state";
 import { JourneyWeekActivity } from "@/features/journeys/components/journey-week-activity";
+import { lessonVisuals } from "@/features/journeys/lib/lesson-visuals";
 import { LessonCompletionArrival } from "@/features/journeys/components/lesson-completion-arrival";
 import { SketchSectionHeader } from "@/features/journeys/components/sketch-section-header";
 import { WhyThisMatters } from "@/features/journeys/components/why-this-matters";
@@ -212,6 +213,12 @@ export default async function JourneyPage({
             ) : undefined
           }
           selection={nextStepSelection}
+          visual={
+            journey.data.kind === "ready" &&
+            nextStepSelection.primary.route === `/lessons/${journey.data.currentLesson.dayNumber}`
+              ? lessonVisuals[journey.data.currentLesson.dayNumber]
+              : undefined
+          }
         />
 
         {showCompletionArrival ? (

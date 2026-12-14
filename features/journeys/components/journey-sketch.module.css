@@ -1,4 +1,4 @@
-/* Hand-drawn notebook language for the Journey page: boxed tags, dashed rules, wavy lines. */
+/* Hand-drawn notebook language for the Journey page: boxed tags, ruled lines, wavy lines. */
 
 .ink {
   --sketch-ink: #3f352f;
@@ -55,28 +55,70 @@
   transform: rotate(-0.6deg);
 }
 
-.dashRule {
-  border-top: 2px dashed var(--sketch-soft);
+.rule {
+  border-top: 2px solid var(--sketch-ink);
   flex: 1;
   min-width: 2rem;
 }
 
 /* ---------- Dashed boxes and dividers ---------- */
 
-.dashedBox {
-  border: 2px dashed var(--sketch-soft);
+.box {
+  border: 2px solid var(--sketch-ink);
   border-radius: 6px;
 }
 
-.dashedDivider {
-  border-top: 2px dashed var(--sketch-soft);
+.divider {
+  border-top: 2px solid var(--sketch-ink);
 }
 
 @media (min-width: 64rem) {
-  .dashedDivider {
-    border-left: 2px dashed var(--sketch-soft);
+  .divider {
+    border-left: 2px solid var(--sketch-ink);
     border-top: 0;
   }
+}
+
+/* "Why this matters today": heading and text sit beside the calendar, with no gap under it. */
+.whyGrid {
+  display: grid;
+  gap: 1rem 1.5rem;
+  grid-template-areas:
+    "heading calendar"
+    "text calendar";
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+}
+
+.whyHeading {
+  grid-area: heading;
+}
+
+.whyCalendar {
+  grid-area: calendar;
+}
+
+.whyText {
+  grid-area: text;
+}
+
+@media (max-width: 30rem) {
+  .whyGrid {
+    grid-template-areas:
+      "heading"
+      "calendar"
+      "text";
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.lessonVisual {
+  border: 2px solid var(--sketch-ink);
+  border-radius: 14px 20px 16px 22px / 20px 14px 22px 16px;
+  box-shadow: 2px 3px 0 var(--sketch-faint);
+  overflow: hidden;
+  position: relative;
+  transform: rotate(-0.8deg);
 }
 
 .wavyLine {
@@ -191,7 +233,7 @@
 }
 
 .calendarPast > span {
-  opacity: 0.35;
+  opacity: 0.18;
 }
 
 .calendarToday {

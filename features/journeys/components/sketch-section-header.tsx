@@ -8,7 +8,7 @@ export function SketchSectionHeader({ children, id }: { children: ReactNode; id:
       <h2 className={styles.tag} id={id}>
         {children}
       </h2>
-      <span aria-hidden="true" className={styles.dashRule} />
+      <span aria-hidden="true" className={styles.rule} />
     </div>
   );
 }

@@ -64,14 +64,16 @@ export function JourneyWeekActivity({ week }: { week: JourneyWeek }) {
             {column.map(([label, value]) => (
               <div className="flex items-baseline justify-between gap-4" key={label}>
                 <dt className="text-base sm:text-lg">{label}:</dt>
-                <dd className="font-serif-display text-2xl tabular-nums">{value}</dd>
+                <dd className="font-serif-display text-2xl tabular-nums">
+                  {value ?? <span aria-label="Not available right now">–</span>}
+                </dd>
               </div>
             ))}
           </dl>
         ))}
         <span
           aria-hidden="true"
-          className="hidden border-l-2 border-dashed border-[#3f352f]/55 sm:order-2 sm:block"
+          className="hidden border-l-2 border-[#3f352f] sm:order-2 sm:block"
         />
       </div>
       <span aria-hidden="true" className={styles.wavyLine} />
