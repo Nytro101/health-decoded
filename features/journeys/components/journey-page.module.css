@@ -1,5 +1,5 @@
 .journeyPage {
-  --journey-gutter: clamp(1rem, 3vw, 3rem);
+  --journey-gutter: clamp(0.75rem, 2vw, 2rem);
   --journey-shell-space: var(--shell-top-inset, clamp(1.5rem, 4vw, 3rem));
 
   background-color: #f8efe1;
@@ -31,7 +31,7 @@
 
 .journeyContent {
   margin-inline: auto;
-  max-width: calc(80rem - var(--journey-gutter) - var(--journey-gutter));
+  max-width: calc(108rem - var(--journey-gutter) - var(--journey-gutter));
   position: relative;
   width: calc(100% - var(--journey-gutter) - var(--journey-gutter));
   z-index: 1;
@@ -41,7 +41,7 @@
 .parchment {
   background-color: rgb(251 243 226 / 0.58);
   border-radius: 1.25rem;
-  padding: clamp(1.5rem, 4vw, 3.75rem) clamp(1.25rem, 4.5vw, 4.5rem);
+  padding: clamp(1.25rem, 3vw, 2.75rem) clamp(1.25rem, 4vw, 4.5rem);
   position: relative;
 }
 

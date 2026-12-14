@@ -197,7 +197,7 @@ export default async function JourneyPage({
     <section className={styles.journeyPage}>
       <div className={styles.journeyContent}>
         <ParchmentSheet>
-          <div className="space-y-12 sm:space-y-16">
+          <div className="space-y-10 sm:space-y-12">
             <JourneyGreeting
               completedLessons={journey.data.progress.completedLessons}
               currentLessonStatus={
