@@ -376,39 +376,28 @@
 
 /* The main trunk the phases branch off: a smooth coil, as in the sketch. */
 .tree::before {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='16' viewBox='0 0 14 16'%3E%3Cpath d='M7 0C12.5 2 13 9.5 7 9.5C3.5 9.5 3.5 6 7 6.5C10.5 7 10 13 7 16' fill='none' stroke='%236f947a' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E")
-    repeat-y center top / 14px 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='26' viewBox='0 0 16 26'%3E%3Cpath d='M8 0C14 3 14.5 14 8 14C4 14 4 9.5 8 10C12 10.5 11 20 8 26' fill='none' stroke='%236f947a' stroke-opacity='.8' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E")
+    repeat-y center top / 16px 26px;
   bottom: 2.15rem;
   content: "";
-  left: calc(var(--trunk) - 6px);
+  left: calc(var(--trunk) - 7px);
   position: absolute;
   top: 0;
-  width: 14px;
+  width: 16px;
 }
 
 .phase {
   animation: phase-arrive 420ms var(--ease-standard, ease) both;
 }
 
-/* A horizontal branch ending in an arrowhead. */
+/* A soft, curved branch ending in an arrowhead, to match the coiled trunk. */
 .branch {
   align-self: center;
-  border-top: 2px solid var(--progress-ink);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='16' viewBox='0 0 44 16' preserveAspectRatio='none'%3E%3Cpath d='M1 4C10 14 26 14 41 8M35 3.5L41.5 8L35.5 13' fill='none' stroke='%233f352f' stroke-opacity='.85' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    no-repeat center / 100% 100%;
   flex: none;
-  position: relative;
+  height: 1rem;
   width: 2.75rem;
-}
-
-.branch::after {
-  border-right: 2px solid var(--progress-ink);
-  border-top: 2px solid var(--progress-ink);
-  content: "";
-  height: 0.5rem;
-  position: absolute;
-  right: 0;
-  top: -1px;
-  transform: translateY(-50%) rotate(45deg);
-  width: 0.5rem;
 }
 
 .phaseButton {
@@ -542,14 +531,14 @@
 }
 
 .lessonList::before {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='16' viewBox='0 0 14 16'%3E%3Cpath d='M7 0C12.5 2 13 9.5 7 9.5C3.5 9.5 3.5 6 7 6.5C10.5 7 10 13 7 16' fill='none' stroke='%236f947a' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E")
-    repeat-y center top / 14px 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='26' viewBox='0 0 16 26'%3E%3Cpath d='M8 0C14 3 14.5 14 8 14C4 14 4 9.5 8 10C12 10.5 11 20 8 26' fill='none' stroke='%236f947a' stroke-opacity='.8' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E")
+    repeat-y center top / 16px 26px;
   bottom: 1.6rem;
   content: "";
-  left: calc(var(--sub-trunk) - 6px);
+  left: calc(var(--sub-trunk) - 7px);
   position: absolute;
   top: 0;
-  width: 14px;
+  width: 16px;
 }
 
 .lessonList .branch {
@@ -700,15 +689,15 @@
   }
 
   .branch {
-    width: 1.5rem;
+    width: 2rem;
   }
 
   .lessonList {
-    --sub-trunk: 2.6rem;
+    --sub-trunk: 3rem;
   }
 
   .lessonList .branch {
-    width: 1.1rem;
+    width: 1.75rem;
   }
 
   .lessonDetail {
