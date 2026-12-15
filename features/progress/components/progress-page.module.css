@@ -20,7 +20,7 @@
    Made by scripts/backgrounds/generate-margin-backgrounds.py. */
 .progressPage::before {
   background-color: #f8efe1;
-  background-image: url("/progress/progress-page-background-v3.webp");
+  background-image: url("/progress/progress-page-background-v4.webp");
   background-position: center top;
   background-repeat: repeat-y;
   background-size: 100% auto;

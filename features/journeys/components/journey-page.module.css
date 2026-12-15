@@ -19,7 +19,7 @@
    (maps, compasses, mountains, flags) from Tabler Icons (MIT) down both margins.
    Made by scripts/backgrounds/generate-margin-backgrounds.py. */
 .journeyPage::before {
-  background-image: url("/journey/journey-page-background-v10.webp");
+  background-image: url("/journey/journey-page-background-v11.webp");
   background-position: center top;
   background-repeat: repeat-y;
   background-size: 100% auto;

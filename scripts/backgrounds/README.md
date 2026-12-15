@@ -1,7 +1,9 @@
 # Page backgrounds
 
-The Stories, Journey and Progress backgrounds are soft margin patterns built from
-[Tabler Icons](https://tabler.io/icons) (MIT licence), drawn on flat cream with no gradients.
+The Stories, Journey and Progress backgrounds are artistic margin patterns: icons from
+[Tabler Icons](https://tabler.io/icons) (MIT licence), inked with a slight hand-drawn wobble and
+set on flat, offset colour dabs (a risograph look), beside a leafy vine running down each
+margin. Flat cream, flat colours, no gradients.
 
 To rebuild one:
 

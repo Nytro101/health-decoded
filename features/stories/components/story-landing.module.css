@@ -13,10 +13,10 @@
 }
 
 .page::before {
-  /* Soft margin icons from Tabler Icons (MIT) on flat cream; the tile repeats seamlessly.
+  /* Inked margin vignettes and a leafy vine (icons: Tabler Icons, MIT) on flat cream; the tile repeats seamlessly.
      Made by scripts/backgrounds/generate-margin-backgrounds.py. */
   background-color: #f7ebda;
-  background-image: url("/stories/landing/stories-page-background-v5.webp");
+  background-image: url("/stories/landing/stories-page-background-v6.webp");
   background-position: center top;
   background-repeat: repeat-y;
   background-size: 100% auto;
@@ -1056,7 +1056,7 @@
   .page::before {
     background-image:
       linear-gradient(rgb(249 240 227 / 35%), rgb(249 240 227 / 35%)),
-      url("/stories/landing/stories-page-background-v5.webp");
+      url("/stories/landing/stories-page-background-v6.webp");
     background-size: 100% auto;
   }
 
