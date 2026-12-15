@@ -11,9 +11,9 @@ const [page, styles, journeyStyles, experience] = await Promise.all([
 ]);
 
 test("progress uses a soft, original doodled backdrop like Journey", async () => {
-  const artwork = new URL("../public/progress/progress-page-background-v2.webp", import.meta.url);
+  const artwork = new URL("../public/progress/progress-page-background-v3.webp", import.meta.url);
   assert.ok((await stat(artwork)).size < 250_000);
-  assert.match(styles, /url\("\/progress\/progress-page-background-v2\.webp"\)/);
+  assert.match(styles, /url\("\/progress\/progress-page-background-v3\.webp"\)/);
   assert.match(styles, /background-position:\s*center top/);
   assert.match(styles, /background-repeat:\s*repeat-y/);
   assert.match(styles, /background-size:\s*100% auto/);
@@ -25,7 +25,8 @@ test("progress artwork fills the viewport without distortion or blocked interact
   assert.match(styles, /\.progressPage::before\s*\{[\s\S]*inset:\s*0/);
   assert.match(styles, /\.progressPage::before\s*\{[\s\S]*pointer-events:\s*none/);
   assert.match(styles, /\.progressContent\s*\{[\s\S]*max-width:\s*74rem/);
-  assert.match(styles, /\.progressContent::before\s*\{[\s\S]*var\(--background\) 92%/);
+  // Flat background, no gradient veil over the content.
+  assert.doesNotMatch(styles, /gradient/);
   assert.doesNotMatch(styles, /background-size:\s*100% 100%/);
 });
 

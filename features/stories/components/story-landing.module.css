@@ -13,11 +13,12 @@
 }
 
 .page::before {
-  /* Matches the bottom edge of the artwork so long pages run on seamlessly. */
+  /* Soft margin icons from Tabler Icons (MIT) on flat cream; the tile repeats seamlessly.
+     Made by scripts/backgrounds/generate-margin-backgrounds.py. */
   background-color: #f7ebda;
-  background-image: url("/stories/landing/stories-page-background-v4.webp");
+  background-image: url("/stories/landing/stories-page-background-v5.webp");
   background-position: center top;
-  background-repeat: no-repeat;
+  background-repeat: repeat-y;
   background-size: 100% auto;
   content: "";
   inset-block-end: calc(0rem - var(--shell-bottom-inset, var(--stories-shell-bleed)));
@@ -1055,7 +1056,7 @@
   .page::before {
     background-image:
       linear-gradient(rgb(249 240 227 / 35%), rgb(249 240 227 / 35%)),
-      url("/stories/landing/stories-page-background-v4.webp");
+      url("/stories/landing/stories-page-background-v5.webp");
     background-size: 100% auto;
   }
 

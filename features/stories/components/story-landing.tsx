@@ -16,7 +16,7 @@ import {
   parseStoryProgress,
 } from "@/features/stories/lib/story-progress";
 import { getRecommendedStorySlug } from "@/features/stories/lib/story-recommendation";
-import { getUnlockedStorySlugs } from "@/features/stories/lib/story-unlocks";
+import { getStoryUnlocks, type StoryUnlock } from "@/features/stories/lib/story-unlocks";
 import type {
   InteractiveStory,
   StoryPreviewStatus,
@@ -66,12 +66,14 @@ const CLOUD_PATH =
   "M112 252C58 254 26 214 44 180 18 158 26 106 72 100 70 54 122 28 166 50 190 14 252 4 290 36 322 4 392 6 416 46 458 24 522 40 526 92 576 102 590 152 560 182 582 222 544 264 494 256 470 286 410 290 380 270 352 292 250 292 220 270 190 290 130 286 112 252Z";
 
 type PreviewState = {
+  completionDate: string | null;
   status: StoryPreviewStatus;
   scene: number;
   lastOpenedAt: number | null;
 };
 
 const defaultPreviewState: PreviewState = {
+  completionDate: null,
   status: "not-started",
   scene: 1,
   lastOpenedAt: null,
@@ -80,6 +82,7 @@ const defaultPreviewState: PreviewState = {
 function loadPreviewState(slug: string): PreviewState {
   const progress = parseStoryProgress(safeGetLocalStorage(getStoryStorageKey(slug)));
   return {
+    completionDate: progress.completionDate ?? null,
     status: getStoryPreviewStatus(progress),
     scene: progress.currentScene + 1,
     lastOpenedAt: progress.lastOpenedAt,
@@ -127,15 +130,25 @@ function StoryBulb() {
   );
 }
 
+/** "Opens tomorrow", or the weekday when the next story opens later than that. */
+function opensLabel(opensAt: Date) {
+  const tomorrow = new Date();
+  tomorrow.setHours(24, 0, 0, 0);
+  if (opensAt.getTime() <= tomorrow.getTime()) return "Opens tomorrow";
+  return `Opens ${opensAt.toLocaleDateString(undefined, { weekday: "long" })}`;
+}
+
 function StoryPreview({
   locked,
   lockedBehind,
+  opensAt,
   progress,
   story,
   variant,
 }: {
   locked: boolean;
   lockedBehind: string | undefined;
+  opensAt: Date | undefined;
   progress: PreviewState;
   story: InteractiveStory;
   variant: "featured" | "row" | "row-reverse";
@@ -220,7 +233,9 @@ function StoryPreview({
         {locked ? (
           <p className={styles.lockedNote}>
             <Lock aria-hidden="true" size={16} />
-            Finish {lockedBehind ? `“${lockedBehind}”` : "the story before"} to unlock
+            {opensAt
+              ? `${opensLabel(opensAt)}: one new story a day`
+              : `Finish ${lockedBehind ? `“${lockedBehind}”` : "the story before"} to unlock`}
           </p>
         ) : (
           <Link
@@ -262,10 +277,32 @@ export function StoryLanding() {
     }
   }, []);
 
-  // Stories follow one path in a fixed order; each unlocks once the one before is finished.
+  // Stories follow one path in a fixed order, one a day: each opens the day after the one
+  // before it is finished.
+  const [now, setNow] = useState(() => new Date());
   const storySlugs = stories.map((story) => story.slug);
-  const unlockedSlugs = getUnlockedStorySlugs(storySlugs, progressByStory);
+  const unlocks = getStoryUnlocks(storySlugs, progressByStory, now);
+  const unlockedSlugs = new Set(storySlugs.filter((slug) => unlocks.get(slug)?.state === "open"));
   const isLocked = (slug: string) => !unlockedSlugs.has(slug);
+  const opensAtFor = (slug: string) => {
+    const unlock: StoryUnlock | undefined = unlocks.get(slug);
+    return unlock?.state === "waiting" ? unlock.opensAt : undefined;
+  };
+  const nextOpening = storySlugs
+    .map(opensAtFor)
+    .filter((date): date is Date => date !== undefined)
+    .sort((a, b) => a.getTime() - b.getTime())[0]
+    ?.getTime();
+
+  // If the page stays open past the moment a story opens, unlock it then.
+  useEffect(() => {
+    if (nextOpening === undefined) return;
+    const timer = window.setTimeout(
+      () => setNow(new Date()),
+      Math.min(Math.max(0, nextOpening - Date.now()) + 1000, 2 ** 31 - 1),
+    );
+    return () => window.clearTimeout(timer);
+  }, [nextOpening]);
   const recommendedSlug = getRecommendedStorySlug(
     storySlugs.filter((slug) => unlockedSlugs.has(slug)),
     progressByStory,
@@ -342,6 +379,7 @@ export function StoryLanding() {
           <StoryPreview
             locked={false}
             lockedBehind={undefined}
+            opensAt={undefined}
             progress={firstProgress}
             story={firstStory}
             variant="featured"
@@ -358,6 +396,7 @@ export function StoryLanding() {
                 <StoryPreview
                   locked={isLocked(story.slug)}
                   lockedBehind={previousTitle(story.slug)}
+                  opensAt={opensAtFor(story.slug)}
                   progress={progressByStory[story.slug] ?? defaultPreviewState}
                   story={story}
                   variant={index % 2 === 0 ? "row" : "row-reverse"}
