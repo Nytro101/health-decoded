@@ -11,7 +11,7 @@ const styles = readFileSync("features/resources/components/resources.module.css"
 
 test("the reading room background stays decorative and clear of the text column", () => {
   assert.ok(
-    statSync("public/resources/resources-whimsical-shapes-v3-transparent.png").size < 5_000_000,
+    statSync("public/resources/resources-page-background-v4.webp").size < 500_000,
     "The generated background should stay reasonably sized for delivery",
   );
 
@@ -23,10 +23,10 @@ test("the reading room background stays decorative and clear of the text column"
   );
   assert.match(
     styles,
-    /\.resourcesPage::before \{[\s\S]*resources-whimsical-shapes-v3-transparent\.png[\s\S]*background-position: center top;[\s\S]*background-repeat: repeat-y;[\s\S]*background-size: max\(100%, 96rem\) auto;/,
+    /\.resourcesPage::before \{[\s\S]*resources-page-background-v4\.webp[\s\S]*background-position: center top;[\s\S]*background-repeat: repeat-y;[\s\S]*background-size: 100% auto;/,
   );
   assert.doesNotMatch(styles, /resources-reading-room-continuous-v29/);
-  assert.match(styles, /opacity: 0\.68;/);
+  assert.doesNotMatch(styles, /\.resourcesPage::before \{[^}]*opacity/);
   assert.doesNotMatch(styles, /resources-reading-room-segment-/);
   assert.doesNotMatch(styles, /background-size: 100% 100%/);
   assert.doesNotMatch(styles, /resources-reading-room-background-v10\.png/);
@@ -34,10 +34,6 @@ test("the reading room background stays decorative and clear of the text column"
   assert.doesNotMatch(styles, /\.resourcesPage::after/);
   assert.doesNotMatch(styles, /\.resourcesContent::before/);
   assert.doesNotMatch(styles, /linear-gradient/);
-  assert.match(
-    styles,
-    /@media \(max-width: 68rem\) \{[\s\S]*\.resourcesPage::before \{[\s\S]*background-size: 100% auto;/,
-  );
 });
 
 test("the reading room publishes 18 distinct reviewed guides", () => {

@@ -15,13 +15,15 @@
   width: 100vw;
 }
 
+/* Flat cream with original hand-drawn reference doodles (magnifiers, books, links, tags) and a leafy vine down both
+   margins, in the same style as Stories, Journey and Progress.
+   Made by scripts/backgrounds/generate-margin-backgrounds.py. */
 .resourcesPage::before {
-  background-image: url("/resources/resources-whimsical-shapes-v3-transparent.png");
+  background-image: url("/resources/resources-page-background-v4.webp");
   background-position: center top;
   background-repeat: repeat-y;
-  background-size: max(100%, 96rem) auto;
+  background-size: 100% auto;
   content: "";
-  opacity: 0.68;
   pointer-events: none;
   position: absolute;
   inset: 0;
@@ -1064,11 +1066,6 @@
 }
 
 @media (max-width: 68rem) {
-  .resourcesPage::before {
-    background-size: 100% auto;
-    opacity: 0.58;
-  }
-
   .mastheadCopy {
     align-items: start;
     grid-template-columns: 1fr;

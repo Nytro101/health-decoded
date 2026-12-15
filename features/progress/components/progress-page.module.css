@@ -15,12 +15,12 @@
   width: 100vw;
 }
 
-/* Flat cream with small progress icons (trophies, medals, targets, checks)
-   from Tabler Icons (MIT) down both margins, in the same style as Stories.
+/* Flat cream with original hand-drawn progress doodles (trophies, medals, targets,
+   stairs) and a leafy vine down both margins, in the same style as Stories.
    Made by scripts/backgrounds/generate-margin-backgrounds.py. */
 .progressPage::before {
   background-color: #f8efe1;
-  background-image: url("/progress/progress-page-background-v4.webp");
+  background-image: url("/progress/progress-page-background-v5.webp");
   background-position: center top;
   background-repeat: repeat-y;
   background-size: 100% auto;

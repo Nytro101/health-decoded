@@ -9,9 +9,9 @@ const [page, styles] = await Promise.all([
 ]);
 
 test("journey uses a lightweight doodled backdrop like Stories, without blocking content", async () => {
-  const artwork = new URL("../public/journey/journey-page-background-v11.webp", import.meta.url);
+  const artwork = new URL("../public/journey/journey-page-background-v12.webp", import.meta.url);
   assert.ok((await stat(artwork)).size < 250_000);
-  assert.match(styles, /journey-page-background-v11\.webp/);
+  assert.match(styles, /journey-page-background-v12\.webp/);
   assert.doesNotMatch(styles, /animation:|filter:/);
   assert.match(styles, /background-size:\s*100% auto/);
   assert.match(styles, /background-position:\s*center top/);

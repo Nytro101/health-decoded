@@ -40,6 +40,9 @@
   line-height: 1.65;
 }
 
+/* Flat cream with original hand-drawn care doodles (cupped hands, teacups, home, a phone) and a leafy vine down both
+   margins, in the same style as Stories, Journey and Progress.
+   Made by scripts/backgrounds/generate-margin-backgrounds.py. */
 .landing::before {
   position: absolute;
   z-index: -1;
@@ -47,12 +50,10 @@
   inset-block: 0;
   inset-inline-start: 50%;
   background-color: var(--caregiver-canvas);
-  background-image:
-    linear-gradient(rgb(247 241 231 / 72%), rgb(247 241 231 / 72%)),
-    url("/caregiver/landing/caregiver-whimsy-v1.webp");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100% 100%;
+  background-image: url("/caregiver/landing/caregiver-page-background-v2.webp");
+  background-repeat: repeat-y;
+  background-position: center top;
+  background-size: 100% auto;
   content: "";
   pointer-events: none;
   transform: translateX(-50%);

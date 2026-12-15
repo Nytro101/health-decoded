@@ -13,12 +13,15 @@
   width: 100vw;
 }
 
+/* Flat cream with original hand-drawn personal doodles (a fingerprint, ID card, plants, tea) and a leafy vine down both
+   margins, in the same style as Stories, Journey and Progress.
+   Made by scripts/backgrounds/generate-margin-backgrounds.py. */
 .page::before {
   background-color: var(--profile-paper);
-  background-image: url("/profile/profile-page-background-v3.png");
+  background-image: url("/profile/profile-page-background-v4.webp");
   background-position: center top;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
+  background-repeat: repeat-y;
+  background-size: 100% auto;
   content: "";
   inset-block-end: calc(0rem - var(--shell-bottom-inset, var(--profile-shell-bleed)));
   inset-block-start: calc(0rem - var(--shell-top-inset, var(--profile-shell-bleed)));

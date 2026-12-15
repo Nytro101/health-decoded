@@ -15,11 +15,11 @@
   width: 100vw;
 }
 
-/* The same kind of backdrop as Stories: flat cream with small journey icons
-   (maps, compasses, mountains, flags) from Tabler Icons (MIT) down both margins.
+/* The same kind of backdrop as Stories: flat cream with original hand-drawn journey
+   doodles (maps, compasses, mountains, trainers) and a leafy vine down both margins.
    Made by scripts/backgrounds/generate-margin-backgrounds.py. */
 .journeyPage::before {
-  background-image: url("/journey/journey-page-background-v11.webp");
+  background-image: url("/journey/journey-page-background-v12.webp");
   background-position: center top;
   background-repeat: repeat-y;
   background-size: 100% auto;

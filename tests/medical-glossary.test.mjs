@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import test from "node:test";
 import ts from "typescript";
 
@@ -315,34 +316,32 @@ test("glossary results use a bounded desktop viewport with sticky letter heading
   assert.match(styles, /@keyframes scroll-cue-float/);
 });
 
-test("glossary artwork keeps its native aspect ratio and cannot intercept the page", () => {
-  assert.match(page, /src="\/glossary\/glossary-background-wide-v2\.png"/);
-  assert.match(page, /height=\{941\}/);
-  assert.match(page, /width=\{1672\}/);
-  assert.match(page, /sizes="100vw"/);
+test("glossary artwork tiles down the margins and cannot intercept the page", () => {
+  assert.ok(existsSync("public/glossary/glossary-page-background-v3.webp"));
+  assert.doesNotMatch(page, /glossaryBackdrop/);
   assert.match(page, /className=\{styles\.glossaryContent\}/);
-  assert.match(styles, /\.glossaryBackdrop\s*\{[\s\S]*height:\s*100%/);
-  assert.match(styles, /\.glossaryBackdrop\s*\{[\s\S]*object-fit:\s*cover/);
-  assert.match(styles, /\.glossaryBackdrop\s*\{[\s\S]*object-position:\s*center bottom/);
+  assert.match(
+    styles,
+    /\.glossary::before\s*\{[^}]*url\("\/glossary\/glossary-page-background-v3\.webp"\)[^}]*background-repeat:\s*repeat-y;[^}]*background-size:\s*100% auto;[^}]*pointer-events:\s*none/,
+  );
   assert.match(
     styles,
     /\.glossary\s*\{[\s\S]*margin-block-start:\s*calc\(0rem - var\(--glossary-shell-top\)\)/,
   );
   assert.match(styles, /\.glossary\s*\{[\s\S]*margin-inline:\s*calc\(50% - 50vw\)/);
   assert.match(styles, /\.glossary\s*\{[\s\S]*width:\s*100vw/);
-  assert.match(styles, /\.glossaryBackdrop\s*\{[\s\S]*max-width:\s*none/);
   assert.match(styles, /\.glossaryContent\s*\{[\s\S]*max-width:\s*80\.5rem/);
   assert.match(
     styles,
     /width:\s*min\(calc\(100% - var\(--glossary-gutter\) - var\(--glossary-gutter\)\),\s*80\.5rem\)/,
   );
   assert.match(styles, /pointer-events:\s*none/);
-  assert.doesNotMatch(styles, /\.glossaryBackdrop\s*\{[^}]*object-fit:\s*fill/);
-  assert.doesNotMatch(styles, /\.glossaryBackdrop\s*\{[^}]*mask-image:/);
 });
 
-test("glossary artwork uses a Next.js-allowed image quality", () => {
-  assert.match(page, /quality=\{90\}/);
+test("glossary images use a Next.js-allowed image quality", () => {
+  for (const [, quality] of page.matchAll(/quality=\{(\d+)\}/g)) {
+    assert.match(quality, /^(75|90)$/);
+  }
   assert.match(nextConfig, /qualities:\s*\[75,\s*90\]/);
 });
 

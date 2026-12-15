@@ -75,8 +75,8 @@ test("the profile uses the Stories watercolor language instead of a dashboard", 
   assert.match(component, /src="\/profile\/profile-journal-watercolor\.png"/);
   assert.doesNotMatch(component, /StoryJourneyPath|journeyPath|markerClassName|strokeDasharray/);
   assert.doesNotMatch(styles, /\.journeyPath|\.journeyMarker/);
-  assert.match(styles, /profile-page-background-v3\.png/);
-  assert.match(styles, /background-size: 100% 100%/);
+  assert.match(styles, /profile-page-background-v4\.webp/);
+  assert.match(styles, /background-repeat: repeat-y;\s*background-size: 100% auto;/);
   assert.match(styles, /\.heroIllustration/);
   assert.match(styles, /\.heroImage/);
   assert.match(styles, /\.page \{[\s\S]*margin-inline: calc\(50% - 50vw\)[\s\S]*width: 100vw/);
@@ -117,7 +117,7 @@ test("the profile uses the Stories watercolor language instead of a dashboard", 
   assert.doesNotMatch(component, /orbitPath|orbitAvatar|ProfileOrbitScene/);
   assert.doesNotMatch(styles, /@keyframes profile-orbit|@keyframes profile-counter-orbit/);
   assert.ok(existsSync("public/profile/profile-journal-watercolor.png"));
-  assert.ok(existsSync("public/profile/profile-page-background-v3.png"));
+  assert.ok(existsSync("public/profile/profile-page-background-v4.webp"));
   assert.ok(existsSync("public/profile/profile-sugar-shield-watercolor-v8.webp"));
   assert.ok(statSync("public/profile/profile-sugar-shield-watercolor-v8.webp").size < 500_000);
   assert.ok(existsSync("public/profile/profile-dna-watercolor-v5.png"));

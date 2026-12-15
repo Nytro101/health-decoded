@@ -110,18 +110,6 @@ export function MedicalGlossaryPage() {
 
   return (
     <div className={styles.glossary}>
-      <Image
-        alt=""
-        aria-hidden="true"
-        className={styles.glossaryBackdrop}
-        draggable={false}
-        height={941}
-        priority
-        quality={90}
-        sizes="100vw"
-        src="/glossary/glossary-background-wide-v2.png"
-        width={1672}
-      />
       <div className={styles.glossaryContent}>
         <header className={styles.header}>
           <p className="editorial-eyebrow">Plain-language reference</p>
