@@ -18,8 +18,9 @@ SEEDS = {"stories": 11, "journey": 5, "progress": 23}
 BG = {"stories": "#f7ebda", "journey": "#f8efe1", "progress": "#f8efe1"}
 # (vine centre from the edge, vine sway, widest an icon may reach in from the edge, icon size)
 # Journey's content runs almost edge to edge, so its margin art stays tight to the sides.
-MARGIN = {"stories": (104, 44, 200, (44, 54)), "journey": (34, 14, 64, (30, 36)),
-          "progress": (80, 34, 124, (40, 48))}
+# Everything stays inside `reach`, leaving a clear gap before the page content.
+MARGIN = {"stories": (92, 26, 170, (40, 48)), "journey": (34, 12, 62, (28, 34)),
+          "progress": (58, 14, 104, (32, 38))}
 
 W, H = 1440, 2880
 # (line colour, flat dab colour)
@@ -91,18 +92,23 @@ for side, x0 in (("left", inset), ("right", W - inset)):
         y += rng.uniform(40, 62)
     # Little inked vignettes sitting beside the vine.
     y = rng.uniform(90, 170)
+    # Icons alternate sides of the vine: one outside, the next inside.
+    turn = 1 if side == "left" else -1
     while y < H - 70:
         name = names[k % len(names)]; k += 1
         line, dab = PALETTE[k % 3]
         size = rng.uniform(smin, smax)
-        off = rng.choice((-1, 1)) * rng.uniform(size * .8, size * 1.1)
+        turn = -turn
+        off = turn * rng.uniform(size * .8, size * 1.0)
         x = xs(y) + off
         low, high = (size * .7 + 6, reach - size * .7) if side == "left" else (W - reach + size * .7, W - size * .7 - 6)
         x = min(max(x, low), high)
         parts.append(f'<path d="{blob(x + rng.uniform(3, 6), y + rng.uniform(2, 5), size * .62)}" fill="{dab}"/>')
         parts.append(icon(name, x, y, size, line, rng.uniform(-10, 10)))
         for _ in range(rng.randint(1, 2)):
-            parts.append(sparkle(x + rng.uniform(-48, 48), y + rng.uniform(-56, 56), rng.uniform(3, 5),
+            sx = min(max(x + rng.uniform(-40, 40), 8), reach - 8) if side == "left" else \
+                min(max(x + rng.uniform(-40, 40), W - reach + 8), W - 8)
+            parts.append(sparkle(sx, y + rng.uniform(-56, 56), rng.uniform(3, 5),
                                  rng.choice(("#b9785d", "#6f8f78"))))
         y += rng.uniform(230, 290)
 
