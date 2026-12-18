@@ -11,7 +11,7 @@ const styles = readFileSync("features/resources/components/resources.module.css"
 
 test("the reading room background stays decorative and clear of the text column", () => {
   assert.ok(
-    statSync("public/resources/resources-page-background-v4.webp").size < 500_000,
+    statSync("public/resources/resources-page-background-v5.webp").size < 500_000,
     "The generated background should stay reasonably sized for delivery",
   );
 
@@ -23,7 +23,7 @@ test("the reading room background stays decorative and clear of the text column"
   );
   assert.match(
     styles,
-    /\.resourcesPage::before \{[\s\S]*resources-page-background-v4\.webp[\s\S]*background-position: center top;[\s\S]*background-repeat: repeat-y;[\s\S]*background-size: 100% auto;/,
+    /\.resourcesPage::before \{[\s\S]*resources-page-background-v5\.webp[\s\S]*background-position: center top;[\s\S]*background-repeat: repeat-y;[\s\S]*background-size: 100% auto;/,
   );
   assert.doesNotMatch(styles, /resources-reading-room-continuous-v29/);
   assert.doesNotMatch(styles, /\.resourcesPage::before \{[^}]*opacity/);

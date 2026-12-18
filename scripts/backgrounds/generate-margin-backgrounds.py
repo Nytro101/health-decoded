@@ -12,8 +12,8 @@ page, out = sys.argv[1], sys.argv[2]
 
 SEEDS = {"stories": 11, "journey": 5, "progress": 23, "caregiver": 31, "resources": 17,
          "glossary": 41, "profile": 29}
-BG = {"stories": "#f7ebda", "journey": "#f8efe1", "progress": "#f8efe1", "caregiver": "#f7f1e7",
-      "resources": "#f8f1e6", "glossary": "#f8efe1", "profile": "#f9f0e3"}
+# One shared cream for every page: only the vines and doodles change from page to page.
+BG = {page: "#f8efe1" for page in THEMES}
 # (vine centre from the edge, vine sway, widest a doodle may reach in from the edge, doodle size)
 # Everything stays inside `reach`, leaving a clear gap before the page content.
 MARGIN = {"stories": (92, 26, 170, (40, 48)), "journey": (34, 12, 62, (28, 34)),

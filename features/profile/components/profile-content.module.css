@@ -2,7 +2,7 @@
   --profile-shell-bleed: 2rem;
   --profile-ink: var(--info-foreground);
   --profile-muted: #617069;
-  --profile-paper: #f9f0e3;
+  --profile-paper: #f8efe1;
   --profile-rule: rgb(63 96 85 / 0.2);
   isolation: isolate;
   margin-inline: calc(50% - 50vw);
@@ -18,7 +18,7 @@
    Made by scripts/backgrounds/generate-margin-backgrounds.py. */
 .page::before {
   background-color: var(--profile-paper);
-  background-image: url("/profile/profile-page-background-v4.webp");
+  background-image: url("/profile/profile-page-background-v5.webp");
   background-position: center top;
   background-repeat: repeat-y;
   background-size: 100% auto;

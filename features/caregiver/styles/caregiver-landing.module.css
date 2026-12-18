@@ -1,7 +1,7 @@
 .routeFrame,
 .landing,
 .urgentPage {
-  --caregiver-canvas: #f7f1e7;
+  --caregiver-canvas: #f8efe1;
   --caregiver-raised: #fffaf2;
   --caregiver-ink: #284c41;
   --caregiver-body: #59655f;
@@ -50,7 +50,7 @@
   inset-block: 0;
   inset-inline-start: 50%;
   background-color: var(--caregiver-canvas);
-  background-image: url("/caregiver/landing/caregiver-page-background-v2.webp");
+  background-image: url("/caregiver/landing/caregiver-page-background-v3.webp");
   background-repeat: repeat-y;
   background-position: center top;
   background-size: 100% auto;
@@ -799,7 +799,7 @@
 }
 
 .urgentRecovery {
-  --caregiver-canvas: #f7f1e7;
+  --caregiver-canvas: #f8efe1;
   --caregiver-raised: #fffaf2;
   --caregiver-ink: #284c41;
   --caregiver-sans: var(--font-inter), Arial, sans-serif;
@@ -1108,10 +1108,7 @@
   margin-inline: auto;
   overflow: visible;
   isolation: isolate;
-  background:
-    radial-gradient(circle at 50% 62%, rgb(255 250 242 / 92%) 0 18%, transparent 39%),
-    radial-gradient(circle at 20% 22%, rgb(220 231 220 / 32%), transparent 23%),
-    radial-gradient(circle at 82% 74%, rgb(226 237 237 / 42%), transparent 24%);
+  background: transparent;
 }
 
 .orbitExperience::before {
@@ -1559,9 +1556,6 @@
     min-height: 0;
     grid-template-rows: none;
     padding-block-end: 2rem;
-    background:
-      radial-gradient(circle at 20% 14%, rgb(220 231 220 / 38%), transparent 24%),
-      radial-gradient(circle at 88% 45%, rgb(226 237 237 / 46%), transparent 27%);
   }
 
   .landing {

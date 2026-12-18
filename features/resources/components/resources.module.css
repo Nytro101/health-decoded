@@ -2,7 +2,7 @@
   --resources-gutter: clamp(1.25rem, 4vw, 3.5rem);
   --resources-shell-top: var(--shell-top-inset, clamp(1.5rem, 4vw, 3rem));
 
-  background-color: color-mix(in srgb, #f8f3e9 46%, var(--background));
+  background-color: #f8efe1;
   isolation: isolate;
   margin-block-end: calc(0rem - var(--shell-bottom-inset, 0rem));
   margin-block-start: calc(0rem - var(--resources-shell-top));
@@ -19,7 +19,7 @@
    margins, in the same style as Stories, Journey and Progress.
    Made by scripts/backgrounds/generate-margin-backgrounds.py. */
 .resourcesPage::before {
-  background-image: url("/resources/resources-page-background-v4.webp");
+  background-image: url("/resources/resources-page-background-v5.webp");
   background-position: center top;
   background-repeat: repeat-y;
   background-size: 100% auto;
